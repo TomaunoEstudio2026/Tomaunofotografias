@@ -1723,6 +1723,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
   /* V224: comenzar a pedir los álbumes apenas existe el DOM. Antes se esperaba
      a window.onload, demorando el inicio por recursos secundarios de la página. */
   document.addEventListener('DOMContentLoaded', function(){
+    if(/[?&]casting=/.test(location.search)){ window.__quickCast=true; return; }
     try{ if(typeof window.loadEvents==='function') window.loadEvents(); }catch(e){}
   }, {once:true});
 
@@ -13911,7 +13912,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V247</div>
+<div id="v110Version">TOMAUNO FOTOS · V248</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -14736,7 +14737,7 @@ document.addEventListener('click',function(){setTimeout(kick,100)},true);
   'use strict';
   window.addEventListener('load',function(){
     try{
-      var hasDirect=!!(new URLSearchParams(location.search).get('album'));
+      var hasDirect=!!(new URLSearchParams(location.search).get('album'))||!!window.__quickCast;
       if(!hasDirect && typeof window.loadEvents==='function'){
         window.loadEvents();
       }
@@ -15322,6 +15323,7 @@ a.sp-wa:hover{transform:scale(1.2)}
 #spLb .lb-f{display:flex;justify-content:center}
 #spCadmTabs{align-items:center}
 .sp-asearch{background:#050505;border:1px solid #444;color:#fff;border-radius:999px;padding:7px 14px;font:600 12px Montserrat,Arial;min-width:210px}.sp-asearch:focus{border-color:var(--rojo,#ff0000);outline:0}
+#spCastAdmBody>.sp-gcards{grid-column:1/-1}.sp-gcards .ph{aspect-ratio:3/4;cursor:zoom-in;position:relative;overflow:hidden}.sp-gcards .ph img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -15584,7 +15586,7 @@ a.sp-wa:hover{transform:scale(1.2)}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V247';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V248';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={name:'Orden: nombre de archivo',recent:'Orden: más recientes',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
@@ -15912,7 +15914,7 @@ async function loadPhotos(o){
   return true;
 }
 function closeGallery(){
-  stopPlay();hideBackBar();closeLayer('spViewer');closeLayer('spPodium');closeLayer('spGallery');closeLayer('spCast');closeLayer('spCastPro');closeLayer('spCastAdm');if(CAST.key&&S.gallery)delete CACHE[ckey(S.gallery.id)];CAST.key='';CAST.pro=null;CAST.view=null;CAST.list=[];CAST.gid='';S.gallery=null;S.photos=[];S.view=[];S.seq++;
+  quickRestore();stopPlay();hideBackBar();closeLayer('spViewer');closeLayer('spPodium');closeLayer('spGallery');closeLayer('spCast');closeLayer('spCastPro');closeLayer('spCastAdm');if(CAST.key&&S.gallery)delete CACHE[ckey(S.gallery.id)];CAST.key='';CAST.pro=null;CAST.view=null;CAST.list=[];CAST.gid='';S.gallery=null;S.photos=[];S.view=[];S.seq++;
   ensureHome();refreshHome();
   if(S.fromAdmin){S.fromAdmin=false;openLayer('spAdmin')}
 }
@@ -16931,7 +16933,7 @@ function castCard(c){
   if(adm){
     h+='<div class="ln keyln">🔑 Clave de profesionales: <b>'+esc(c.key||'')+'</b> <button type="button" class="sp-btn sm" data-ca="copykey">COPIAR</button> <button type="button" class="sp-btn sm red" data-ca="invite">📨 INVITACIÓN</button></div>';
     h+='<div class="sts">👥 '+c.applicants+' postuladas · 👔 '+(c.pros||0)+' profesionales · ✅ '+(c.selected||0)+' elegidas'+(c.doubles?' · <b class="warn">⚠ '+c.doubles+' doble'+(c.doubles===1?'':'s')+'</b>':'')+(c.pendingReplace?' · <b class="warn">🔁 '+c.pendingReplace+' por reemplazar</b>':'')+'</div>';
-    h+='<div class="acts"><button type="button" class="sp-btn sm red" data-ca="panel">📋 ABRIR PANEL</button><button type="button" class="sp-btn sm red" data-ca="conv">📣 CONVOCATORIA</button><button type="button" class="sp-btn sm" data-ca="flyer">🖼 FLYER</button><button type="button" class="sp-btn sm" data-ca="edit">✏️ EDITAR</button><button type="button" class="sp-btn sm" data-ca="status">'+(c.status==='ACTIVO'?'🔒 CERRAR CASTING':'🔓 REABRIR')+'</button><button type="button" class="sp-btn sm danger" data-ca="del">🗑 ELIMINAR</button></div>';
+    h+='<div class="acts"><button type="button" class="sp-btn sm red" data-ca="panel">📋 ABRIR PANEL</button><button type="button" class="sp-btn sm red" data-ca="conv">📣 CONVOCATORIA</button><button type="button" class="sp-btn sm" data-ca="flyer">🖼 FLYER</button><button type="button" class="sp-btn sm" data-ca="qr">▦ QR</button><button type="button" class="sp-btn sm" data-ca="edit">✏️ EDITAR</button><button type="button" class="sp-btn sm" data-ca="status">'+(c.status==='ACTIVO'?'🔒 CERRAR CASTING':'🔓 REABRIR')+'</button><button type="button" class="sp-btn sm danger" data-ca="del">🗑 ELIMINAR</button></div>';
   }else{
     if(c.isPro)h+='<div class="acts"><button type="button" class="sp-btn red" data-ca="pro">🎬 ELEGIR MODELOS</button></div>';
     else{
@@ -16995,6 +16997,7 @@ await post({action:'applyToCasting',castingId:c.id,pid:me.pid,token:me.token});t
     if(a==='pro'){await proEnter();return}
     if(a==='conv'){await copyText(castConvText(c));toast('✓ Convocatoria copiada. Pegala en tus grupos o historias.',4500);return}
     if(a==='flyer'){await castFlyerFlow(c);return}
+    if(a==='qr'){await castQrFlow(c);return}
     if(a==='copykey'){await copyText(c.key);toast('✓ Clave copiada: '+c.key,3500);return}
     if(a==='invite'){await copyText(proInviteC(c));toast('✓ Invitación copiada. Pegala en WhatsApp.',4000);return}
     if(a==='panel'){openCastAdm(c.id);return}
@@ -17011,7 +17014,7 @@ function shrinkImage(file,max,cb){
 var CEV={cover:'',removeCover:false};
 function proInviteC(c){
   var g=S.gallery;
-  return '🎬 *'+c.title+'*\n'+(c.date?'📅 '+c.date+'\n':'')+(c.place?'📍 '+c.place+'\n':'')+'\nEntrá a ver las modelos y elegir:\n'+linkFor(g)+'\n🔑 Clave de profesionales: *'+c.key+'*\n\n📷 '+BRAND.ig+'\n— Gentileza Tomauno';
+  return '🎬 *'+c.title+'*\n'+(c.date?'📅 '+c.date+'\n':'')+(c.place?'📍 '+c.place+'\n':'')+'\nEntrá a ver las modelos y elegir:\n'+castLink(c)+'\n🔑 Clave de profesionales: *'+c.key+'*\n\n📷 '+BRAND.ig+'\n— Gentileza Tomauno';
 }
 async function castKeyDialog(c){
   for(var guard=0;guard<6;guard++){
@@ -17081,7 +17084,7 @@ function renderPro(){
   var mine=v.models.filter(function(m){return m.mine});
   h+='<div class="sp-muted" style="margin:6px 0">Tus elegidas: <b>'+mine.length+'</b>'+(mine.length?' · '+mine.map(function(m){return (m.number?'#'+m.number+' ':'')+esc(m.name)}).join(', '):'')+'</div>';
   h+='<div class="sp-mgrid">'+v.models.map(function(m){
-    var ph=S.photos.filter(function(p){return String(p.photographerId)===m.pid})[0],cls=m.mine?(m.others?' dbl':' mine'):(m.others?' oth':'');
+    var ph=castPhoto(m.pid),cls=m.mine?(m.others?' dbl':' mine'):(m.others?' oth':'');
     var ig=String(m.instagram||'').replace(/^@/,'');
     return '<div class="sp-mcard'+cls+'" data-pid="'+esc(m.pid)+'"><div class="ph">'+(ph?'<img alt="" loading="lazy" src="'+esc(thumb(ph,500))+'">':'<div class="nof">👤</div>')+(m.number?'<span class="tg num">N° '+esc(m.number)+'</span>':'')+(m.mine?'<span class="tg ok">✓ ELEGIDA POR VOS</span>':(m.others?'<span class="tg wa">⚠ YA ELEGIDA</span>':''))+(m.mine&&m.others?'<span class="tg dbl">DOBLE</span>':'')+'</div><div class="in"><b>'+(m.number?'<span class="sp-num">#'+esc(m.number)+'</span> ':'')+esc(m.name)+'</b>'+(ig?' <a href="'+igLink(ig)+'" target="_blank" rel="noopener">@'+esc(ig)+'</a>':'')+'<div class="sp-prof">'+esc(modTextM(m.model))+'</div><div class="acts"><button type="button" class="sp-btn sm" data-pa="view">👁 VER FOTOS</button>'+(c.status==='CERRADO'?'':(m.mine?'<button type="button" class="sp-btn sm danger" data-pa="unpick">QUITAR</button>':'<button type="button" class="sp-btn sm red" data-pa="pick">ELEGIR</button>'))+'</div></div></div>'}).join('')+'</div>';
   if(!v.models.length)h+='<div class="sp-state"><span class="big">⏳</span>Todavía no hay modelos postuladas.</div>';
@@ -17168,9 +17171,10 @@ function proInvite(d){if(d&&d.casting)return proInviteC(d.casting);
   return '🎬 *'+c.title+'*\n'+(c.date?'📅 '+c.date+'\n':'')+(c.place?'📍 '+c.place+'\n':'')+'\nEntrá a elegir modelos para el proyecto:\n'+linkFor(g)+'\n🔑 Clave de profesionales: *'+c.key+'*\n\n📷 '+BRAND.ig+'\n— Gentileza Tomauno';
 }
 function castLink(c){var o=location.origin;if(!/^https?:/.test(o))o='https://'+BRAND.host;return OG.on?o+'/c/'+encodeURIComponent(c.id):o+'/?casting='+encodeURIComponent(c.id)}
+function quickRestore(){if(!window.__quickCast)return;window.__quickCast=false;try{if(typeof window.loadEvents==='function')window.loadEvents()}catch(e){}try{refreshHome()}catch(e){}}
 async function openCastingLink(cid){
   try{var r=await get({action:'castingPreview',id:cid},0);CAST.focus=cid;await openGallery(r.galleryId,{});openCast()}
-  catch(e){toast('Ese casting ya no está disponible.',5000)}
+  catch(e){toast('Ese casting ya no está disponible.',5000);quickRestore()}
 }
 function castConvText(c){
   var L=['🎬 *CASTING ABIERTO · '+c.title+'*',''];
@@ -17208,6 +17212,28 @@ function renderFlyer(cv,c,im,fmt){
   if(c.requirements){x.font='600 30px Arial, sans-serif';x.fillStyle='#d8d8d8';var mx=Math.max(0,Math.floor((lim-34-y)/42));if(mx)wrapLines(x,c.requirements,992,Math.min(mx,fmt==='p'?4:9)).forEach(function(l){x.fillText(l,44,y+34);y+=42})}
   x.fillStyle='#ff0000';x.fillRect(44,H-84,992,4);
   toneLine(x,540,H-34,34,BRAND.slogan);
+}
+function renderQrPoster(cv,c){
+  var W=1080,H=1350,x=cv.getContext('2d'),link=castLink(c);window.__qrText=link;cv.width=W;cv.height=H;
+  x.fillStyle='#050505';x.fillRect(0,0,W,H);x.fillStyle='#ff0000';x.fillRect(0,0,W,14);
+  brand(x,44,96,68);T(x,'🎬 CASTING ABIERTO',44,160,992,44,24,'900','#ffcf4a');
+  x.textAlign='left';x.fillStyle='#fff';x.font='900 58px Arial, sans-serif';var y=196;
+  wrapLines(x,String(c.title||'').toUpperCase(),992,2).forEach(function(l){x.fillText(l,44,y+50);y+=66});
+  var q=document.createElement('canvas');qrToCanvas(q,link,760);var s=700,qx=(W-s)/2,qy=y+30;
+  x.fillStyle='#fff';x.fillRect(qx-16,qy-16,s+32,s+32);x.drawImage(q,qx,qy,s,s);
+  x.strokeStyle='#ff0000';x.lineWidth=8;x.strokeRect(qx-16,qy-16,s+32,s+32);
+  x.textAlign='center';x.fillStyle='#fff';x.font='900 54px Arial, sans-serif';x.fillText('ESCANEÁ Y POSTULATE',W/2,qy+s+96);
+  x.font='700 32px Arial, sans-serif';x.fillStyle='#d8d8d8';var l2=[cleanDate(c.date),c.place].filter(Boolean).join('  ·  ');if(l2)x.fillText(l2.length>60?l2.slice(0,58)+'…':l2,W/2,qy+s+148);
+  x.fillStyle='#ff0000';x.fillRect(44,H-84,992,4);toneLine(x,540,H-34,34,BRAND.slogan);
+}
+async function castQrFlow(c){
+  var cv=document.createElement('canvas');renderQrPoster(cv,c);window.__qrCv=cv;
+  var blob=await new Promise(function(r){cv.toBlob(r,'image/png')});if(!blob){toast('No se pudo armar el QR.');return}
+  var nm='qr-casting.png',url=URL.createObjectURL(blob);
+  var h='<div style="text-align:center"><img id="spQrImg" alt="QR del casting" src="'+url+'" style="max-width:100%;max-height:58vh;border:1px solid #333;border-radius:10px"></div><div class="fl-acts"><button type="button" class="sp-btn red" data-fl="dl">⬇ DESCARGAR</button><button type="button" class="sp-btn" data-fl="cp">📋 COPIAR IMAGEN</button></div><div class="sp-muted" style="font-size:11px;text-align:center">Imprimilo o pegalo donde quieras: al escanearlo abre este casting.<br>Link: <b>'+esc(castLink(c))+'</b></div>';
+  var pr=dlg({title:'▦ QR DEL CASTING',prev:true,html:h,buttons:[{t:'CERRAR',v:'no'}]});
+  $('spDlgB').onclick=async function(e){var b=e.target.closest('[data-fl]');if(!b)return;if(b.dataset.fl==='dl'){saveBlob(blob,nm);toast('✓ QR descargado.',3500)}else{var ok=await copyImageBlob(blob);toast(ok?'✓ Imagen copiada.':'Tu navegador no permitió copiar. Clic derecho sobre la imagen → Copiar imagen.',5000)}};
+  await pr;$('spDlgB').onclick=null;try{URL.revokeObjectURL(url)}catch(e){}
 }
 async function castFlyerFlow(c){
   var pick=await dlg({title:'🖼 FLYER DEL CASTING',stack:true,html:'Se arma con la portada, el título, la fecha, el lugar y los requisitos. <b>Sin link</b> y con un espacio libre abajo para tu botón de Instagram.',buttons:[{t:'📱 PARA HISTORIAS (1080×1920)',v:'s',cls:'red'},{t:'🖼 PARA PUBLICACIÓN (1080×1350)',v:'p'},{t:'CANCELAR',v:'no'}]});
@@ -17257,18 +17283,24 @@ async function notifyAll(){
   }
   toast(done?('✓ Avisaste a '+done+' modelo'+(done===1?'':'s')+(sinwa?' · '+sinwa+' sin WhatsApp válido':'')):'Cancelado.',5000);
 }
+function galCards(d,kind){
+  var src=kind==='sel'?d.selections.map(function(x){var a=d.applicants.filter(function(y){return y.pid===x.pid})[0]||{};return {pid:x.pid,name:x.name,number:a.number,model:a.model,state:'POSTULADA',selectedBy:x.pros.map(function(p){return p.name})}}):d.applicants;
+  return '<div class="sp-mgrid sp-gcards">'+src.map(function(a){var ph=castPhoto(a.pid),ch=a.selectedBy&&a.selectedBy.length;
+    return '<div class="sp-mcard'+(ch?' mine':'')+(a.state==='BAJA'?' oth':'')+'" data-pid="'+esc(a.pid)+'"><div class="ph" data-cb="zoom" title="Tocá para verla grande">'+(ph?'<img alt="" loading="lazy" src="'+esc(thumb(ph,700))+'">':'<div class="nof">👤</div>')+(a.number?'<span class="tg num">N° '+esc(a.number)+'</span>':'')+(ch?'<span class="tg ok">✓ ELEGIDA</span>':'')+(a.state==='BAJA'?'<span class="tg wa">DE BAJA</span>':'')+'</div><div class="in"><b>'+esc(a.name)+'</b><div class="sp-prof">'+esc(modTextM(a.model))+'</div>'+(ch?'<div class="sp-muted" style="font-size:10px">Elegida por: '+esc(a.selectedBy.join(' + '))+'</div>':'')+'<div class="acts"><button type="button" class="sp-btn sm" data-cb="view">👁 VER FOTOS</button>'+(kind==='post'&&a.state==='POSTULADA'&&!ch?'<button type="button" class="sp-btn sm red" data-cb="pick">⭐ ELEGIR</button>':'')+(ch?'<button type="button" class="sp-btn sm danger" data-cb="unsel">🚫 QUITAR</button>':'')+(kind==='post'&&a.state==='POSTULADA'?'<button type="button" class="sp-btn sm danger" data-cb="baja">⛔ BAJA</button>':'')+'</div></div></div>'}).join('')+'</div>';
+}
 function castNum(a){return a&&a.number?'<span class="sp-num">#'+esc(a.number)+'</span> ':''}
 function notifyIcons(a){
   return '<span class="sp-nt"><span class="sp-nnum">📞 '+esc(a.whatsapp||'sin WhatsApp')+'</span><button type="button" class="sp-ico" data-cb="cpnum" title="Copiar el número">⧉</button><button type="button" class="sp-ico" data-cb="nwa" title="Avisar por WhatsApp">💬</button><button type="button" class="sp-ico" data-cb="ncopy" title="Copiar el mensaje (para WhatsApp Web)">📋</button>'+(a.notified?'<button type="button" class="sp-ok" data-cb="nunmark" title="Tocá para quitar la marca">✅ avisada</button>':'')+'</span>';
 }
 function renderCastAdm(){
-  var P=CAST.panel,d=P.data,c=d.casting,tab=P.tab,h='';
+  var P=CAST.panel,d=P.data,c=d.casting,tab=P.tab,h='';if(!P.vw){try{P.vw=localStorage.getItem('TOMAUNO_SP_CVIEW')||'list'}catch(e){P.vw='list'}}
   $('spCadmT').textContent='🎬 '+c.title;$('spCadmS').textContent=(c.status==='ACTIVO'?'🟢 ACTIVO':'⚫ CERRADO')+(c.date?' · '+c.date:'');
   var np=d.applicants.filter(function(a){return a.state==='POSTULADA'}).length;
-  $('spCadmTabs').innerHTML=[['post','🙋 POSTULADAS ('+np+')'],['pros','👔 PROFESIONALES ('+d.pros.length+')'],['sel','✅ ELEGIDAS ('+d.selections.length+')'+(d.doubles?' ⚠':'')+(d.pendingReplace.length?' 🔁':'')],['info','ℹ DATOS Y EXPORTAR']].map(function(t){return '<button type="button" class="sp-btn sm'+(tab===t[0]?' on':'')+'" data-cb="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+((tab==='post'||tab==='sel')?'<button type="button" class="sp-btn sm red" data-cb="gal" style="margin-left:auto">👁 VER '+(tab==='sel'?'ELEGIDAS':'POSTULADAS')+' EN LA GALERÍA</button>':'');
+  $('spCadmTabs').innerHTML=[['post','🙋 POSTULADAS ('+np+')'],['pros','👔 PROFESIONALES ('+d.pros.length+')'],['sel','✅ ELEGIDAS ('+d.selections.length+')'+(d.doubles?' ⚠':'')+(d.pendingReplace.length?' 🔁':'')],['info','ℹ DATOS Y EXPORTAR']].map(function(t){return '<button type="button" class="sp-btn sm'+(tab===t[0]?' on':'')+'" data-cb="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+((tab==='post'||tab==='sel')?'<button type="button" class="sp-btn sm" data-cb="vw" style="margin-left:auto">'+(P.vw==='gal'?'☰ LISTA':'🖼 GALERÍA')+'</button><button type="button" class="sp-btn sm red" data-cb="gal">👁 VER '+(tab==='sel'?'ELEGIDAS':'POSTULADAS')+' EN LA GALERÍA</button>':'');
   if(tab==='post'){
     h+=d.applicants.length?'':'<div class="sp-state"><span class="big">⏳</span>Todavía no hay postulaciones.</div>';
-    d.applicants.forEach(function(a){
+    if(P.vw==='gal')h+=galCards(d,'post');
+    (P.vw==='gal'?[]:d.applicants).forEach(function(a){
       var ig=String(a.instagram||'').replace(/^@/,''),wn=waNum(a.whatsapp),chosen=a.state==='POSTULADA'&&a.selectedBy.length>0;
       h+='<div class="sp-irow'+(a.state==='BAJA'?' baja':'')+'"><div class="rw" data-pid="'+esc(a.pid)+'">'+castTh(a.pid)+'<div class="rb"><div class="who"><b>'+castNum(a)+esc(a.name)+'</b>'+(a.state==='BAJA'?' <span class="sp-badge">DE BAJA</span>':'')+(a.double?' <span class="sp-badge dbl">⚠ DOBLE</span>':'')+'<small>'+esc(modTextM(a.model))+'</small><small>'+[ig?'<a href="'+igLink(ig)+'" target="_blank" rel="noopener">@'+esc(ig)+'</a>':'',wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(a.whatsapp)+'</a>':'<span style="color:#777">📞 sin WhatsApp</span>'].filter(Boolean).join(' · ')+'</small>'+(a.selectedBy.length?'<small>✅ Elegida por: <b>'+esc(a.selectedBy.join(' + '))+'</b></small>':'')+'</div><div class="acts" data-pid="'+esc(a.pid)+'"><button type="button" class="sp-btn sm" data-cb="view">👁 VER FOTOS</button>'+(a.state==='POSTULADA'?'<button type="button" class="sp-btn sm red" data-cb="pick">⭐ ELEGIR (ADM)</button><button type="button" class="sp-btn sm danger" data-cb="baja">⛔ DAR DE BAJA</button>':'')+(chosen?'<button type="button" class="sp-btn sm danger" data-cb="unsel">🚫 QUITAR ELEGIDA</button>'+notifyIcons(a):'')+'</div></div></div></div>';
     });
@@ -17279,11 +17311,12 @@ function renderCastAdm(){
   }else if(tab==='sel'){
     if(d.pendingReplace.length)h+='<div class="sp-replace">🔁 <b>Por reemplazar:</b><br>'+d.pendingReplace.map(function(x){return esc(x.pro)+' necesita reemplazar a <b>'+esc(x.model)+'</b> (se dio de baja)'}).join('<br>')+'</div>';
     h+=d.selections.length?selTools():'<div class="sp-state"><span class="big">✅</span>Todavía no hay modelos elegidas.</div>';
-    d.selections.forEach(function(x){var wn=waNum(x.whatsapp),ap=d.applicants.filter(function(y){return y.pid===x.pid})[0]||{};
+    if(P.vw==='gal')h+=galCards(d,'sel');
+    (P.vw==='gal'?[]:d.selections).forEach(function(x){var wn=waNum(x.whatsapp),ap=d.applicants.filter(function(y){return y.pid===x.pid})[0]||{};
       h+='<div class="sp-irow'+(x.double?' dbl':'')+'"><div class="rw" data-pid="'+esc(x.pid)+'">'+castTh(x.pid)+'<div class="rb"><div class="who"><b>'+castNum(ap)+esc(x.name)+'</b>'+(x.double?' <span class="sp-badge dbl">⚠ DOBLE SELECCIÓN</span>':'')+'<small>Elegida por: <b>'+esc(x.pros.map(function(p){return p.name}).join(' + '))+'</b></small><small>'+(wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(x.whatsapp)+'</a>':'')+(x.instagram?' · <a href="'+igLink(x.instagram)+'" target="_blank" rel="noopener">'+esc(x.instagram)+'</a>':'')+'</small></div><div class="acts" data-pid="'+esc(x.pid)+'"><button type="button" class="sp-btn sm" data-cb="view">👁 VER FOTOS</button>'+'<button type="button" class="sp-btn sm danger" data-cb="unsel">🚫 QUITAR</button>'+notifyIcons({whatsapp:x.whatsapp,notified:ap.notified})+'</div></div></div></div>'});
   }else{
     h+='<div class="sp-ccard">'+covHtml(c.coverUrl)+(c.date?'<div class="ln">📅 '+esc(c.date)+'</div>':'')+(c.place?'<div class="ln">📍 '+(c.mapsUrl?'<a href="'+esc(c.mapsUrl)+'" target="_blank" rel="noopener">'+esc(c.place)+' <small>· ver mapa</small></a>':esc(c.place))+'</div>':'')+(c.group?'<div class="ln">👥 <a href="'+esc(c.group)+'" target="_blank" rel="noopener">Abrir grupo de WhatsApp</a></div>':'<div class="ln sp-muted">👥 Sin grupo de WhatsApp cargado (agregalo en ✏️ EDITAR)</div>')+'<div class="ln">🔑 Clave de profesionales: <b>'+esc(c.key)+'</b></div></div>'
-      +'<div class="sp-row" style="margin-top:10px"><button type="button" class="sp-btn red" data-cb="conv">📣 COPIAR CONVOCATORIA PARA MODELOS</button><button type="button" class="sp-btn" data-cb="flyer">🖼 FLYER (HISTORIAS / POST)</button><button type="button" class="sp-btn red" data-cb="invite">📨 COPIAR INVITACIÓN PARA PROFESIONALES</button><button type="button" class="sp-btn red" data-cb="wa">💬 COPIAR PARA EL GRUPO DE WHATSAPP</button><button type="button" class="sp-btn" data-cb="copy">📋 COPIAR LISTA COMPLETA</button><button type="button" class="sp-btn" data-cb="selcopy">✅ COPIAR SOLO ELEGIDAS (para el grupo)</button><button type="button" class="sp-btn" data-cb="selcopyig">✅ ELEGIDAS + INSTAGRAM</button><button type="button" class="sp-btn" data-cb="selphone">📞 ELEGIDAS CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdf">📄 PDF CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdf0">📄 PDF SIN TELÉFONOS</button><button type="button" class="sp-btn red" data-cb="pdfph">📄 PDF CON FOTOS · POSTULADAS</button><button type="button" class="sp-btn red" data-cb="pdfsel">📄 PDF CON FOTOS · ELEGIDAS</button><button type="button" class="sp-btn" data-cb="cover">🖼 COPIAR PORTADA</button><button type="button" class="sp-btn" data-cb="csv">⬇ DESCARGAR EXCEL (CSV)</button></div>';
+      +'<div class="sp-row" style="margin-top:10px"><button type="button" class="sp-btn red" data-cb="conv">📣 COPIAR CONVOCATORIA PARA MODELOS</button><button type="button" class="sp-btn" data-cb="flyer">🖼 FLYER (HISTORIAS / POST)</button><button type="button" class="sp-btn" data-cb="qr">▦ QR DEL CASTING</button><button type="button" class="sp-btn red" data-cb="invite">📨 COPIAR INVITACIÓN PARA PROFESIONALES</button><button type="button" class="sp-btn red" data-cb="wa">💬 COPIAR PARA EL GRUPO DE WHATSAPP</button><button type="button" class="sp-btn" data-cb="copy">📋 COPIAR LISTA COMPLETA</button><button type="button" class="sp-btn" data-cb="selcopy">✅ COPIAR SOLO ELEGIDAS (para el grupo)</button><button type="button" class="sp-btn" data-cb="selcopyig">✅ ELEGIDAS + INSTAGRAM</button><button type="button" class="sp-btn" data-cb="selphone">📞 ELEGIDAS CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdf">📄 PDF CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdf0">📄 PDF SIN TELÉFONOS</button><button type="button" class="sp-btn red" data-cb="pdfph">📄 PDF CON FOTOS · POSTULADAS</button><button type="button" class="sp-btn red" data-cb="pdfsel">📄 PDF CON FOTOS · ELEGIDAS</button><button type="button" class="sp-btn" data-cb="cover">🖼 COPIAR PORTADA</button><button type="button" class="sp-btn" data-cb="csv">⬇ DESCARGAR EXCEL (CSV)</button></div>';
   }
   $('spCastAdmBody').innerHTML=h;
 }
@@ -17312,6 +17345,8 @@ async function cadmClick(e){
     if(a==='tab'){P.tab=b.dataset.t;renderCastAdm();return}
     if(a==='copy'){await copyText(castAdmText(d));toast('✓ Lista copiada. Pegala donde necesites.');return}
     if(a==='wa'){await copyText(castWaText(d));toast('✓ Lista para WhatsApp copiada (con emojis y por profesional). Pegala en el grupo.',5000);return}
+    if(a==='vw'){P.vw=P.vw==='gal'?'list':'gal';try{localStorage.setItem('TOMAUNO_SP_CVIEW',P.vw)}catch(e){}renderCastAdm();return}
+    if(a==='qr'){await castQrFlow(d.casting);return}
     if(a==='zoom'){lbOpen(pid);return}
     if(a==='gal'){castOnly(P.tab==='sel'?'sel':'post');return}
     if(a==='cover'){var imc=await castCoverImg(d.casting);if(!imc){toast('Este casting no tiene portada.',3500);return}var okc=await copyImageBlob(await blobFromImg(imc));toast(okc?'✓ Portada copiada. Pegala en WhatsApp Web (Ctrl+V) antes de enviar el mensaje.':'Tu navegador no permitió copiar la imagen.',5000);return}
@@ -17985,7 +18020,7 @@ function init(){
   $('spNotify').addEventListener('click',function(e){var n=this,id=n.dataset.gid,tab=n.dataset.tab||'',nm=n.dataset.name||'';if(e.target.closest('[data-nx]')){ackNotify();return}if(!id)return;ackNotify();if(tab==='cast'){openGallery(id,{fromAdmin:true}).then(function(){openCast()})}else if(tab==='upl'){checkUnread().then(function(){openNew()})}else openInbox(findAdm(id)||{id:id,name:nm},tab||'tags')});
   secretField($('spuKey'),true);var pw=$('spcPass');if(pw){secretField(pw,false);pw.setAttribute('autocomplete','off');pw.setAttribute('data-lpignore','true');pw.setAttribute('data-1p-ignore','true');pw.setAttribute('data-form-type','other');pw.name='tomauno_code_'+Math.random().toString(36).slice(2)}
   $('splRole').innerHTML=LEAD_ROLES.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');
-  ensureHome();syncEntry();injectPin();bind();stamp();refreshHome();
+  ensureHome();syncEntry();injectPin();bind();stamp();if(!window.__quickCast)refreshHome();
   var qs=new URLSearchParams(location.search),id=qs.get('especial');
   if(id)setTimeout(function(){openGallery(id,{photoId:qs.get('foto')||''})},400);
   var cq=qs.get('casting');if(cq&&!id)setTimeout(function(){openCastingLink(cq)},500);
