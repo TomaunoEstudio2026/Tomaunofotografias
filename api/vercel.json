@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/g/:id", "destination": "/api/galeria?id=:id" },
+    { "source": "/c/:id", "destination": "/api/casting?id=:id" }
+  ]
+}
