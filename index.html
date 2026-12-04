@@ -13912,7 +13912,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V250</div>
+<div id="v110Version">TOMAUNO FOTOS · V251</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -15586,7 +15586,7 @@ a.sp-wa:hover{transform:scale(1.2)}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V250';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V251';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={name:'Orden: nombre de archivo',recent:'Orden: más recientes',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
@@ -17177,12 +17177,12 @@ async function openCastingLink(cid){
   catch(e){toast('Ese casting ya no está disponible.',5000);quickRestore()}
 }
 function castConvText(c){
-  var L=['🎬 *CASTING ABIERTO · '+c.title+'*',''];
+  var L=['🎬 *CASTING ABIERTO · '+c.title+'*','','👉🏻 *Postulate acá:* '+castLink(c),''];
   if(c.date)L.push('📅 '+cleanDate(c.date));
-  if(c.place)L.push('📍 '+c.place+((c.mapsUrl&&c.mapsUrl.indexOf('google.com/maps/search')<0)?'\n🗺 '+c.mapsUrl:''));
+  if(c.place)L.push('📍 '+c.place);
+  if(c.mapsUrl&&c.mapsUrl.indexOf('google.com/maps/search')<0)L.push('🗺 Mapa: '+c.mapsUrl);
   if(c.requirements)L.push('','📝 '+c.requirements);
-  L.push('','👉🏻 *Postulate acá:* '+castLink(c));
-  if(c.instagram)L.push('📷 Consultas: @'+String(c.instagram).replace(/^@/,''));
+  if(c.instagram)L.push('','📷 Consultas: @'+String(c.instagram).replace(/^@/,''));
   L.push('','— Tomauno Estudio');return L.join('\n');
 }
 async function castCoverImg(c){var im=null;if(c.coverUrl){try{im=await loadImg(c.coverUrl.replace(/sz=w\d+/,'sz=w1200'),true);if(!untainted(im))im=null}catch(e){im=null}
@@ -17330,10 +17330,9 @@ function castChosenList(d,pid){
 }
 function castNotifyText(d,pid){
   var c=d.casting,a=d.applicants.filter(function(y){return y.pid===pid})[0]||{},first=String(a.name||'').split(' ')[0],sel=a.sex==='HOMBRE'?'seleccionado':'seleccionada';
-  var L=['Hola '+first+'! 🎉','¡Fuiste '+sel+' para el casting *'+c.title+'*!',''];
-  if(c.date)L.push('📅 '+cleanDate(c.date));if(c.place)L.push('📍 '+c.place+(c.mapsUrl?' → '+c.mapsUrl:''));
-  L.push('','🎬 *Mirá el casting:* '+castLink(c));
-  if(c.group)L.push('👥 *Ingresá al Grupo de WhatsApp:* 👉🏻 '+c.group);
+  var L=['Hola '+first+'! 🎉','¡Fuiste '+sel+' para el casting *'+c.title+'*!','','🎬 *Mirá el casting:* '+castLink(c),''];
+  if(c.date)L.push('📅 '+cleanDate(c.date));if(c.place)L.push('📍 '+c.place);if(c.mapsUrl)L.push('🗺 Mapa: '+c.mapsUrl);
+  if(c.group)L.push('','👥 *Ingresá al Grupo de WhatsApp:* 👉🏻 '+c.group);
   var who=castChosenList(d,pid);if(who.length)L.push('','👔 Te eligió '+who.join(' y '));
   L.push('','— Gentileza Tomauno','📷 '+BRAND.ig);
   return L.join('\n');
