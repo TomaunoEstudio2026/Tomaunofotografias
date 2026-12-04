@@ -13912,7 +13912,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V249</div>
+<div id="v110Version">TOMAUNO FOTOS · V250</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -15586,7 +15586,7 @@ a.sp-wa:hover{transform:scale(1.2)}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V249';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V250';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={name:'Orden: nombre de archivo',recent:'Orden: más recientes',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
@@ -16983,7 +16983,7 @@ async function castClick(e){
     if(a==='apply'){
       var me=getMe();
       if(!me){
-        var pick=await dlg({title:'🙋 POSTULARME',stack:false,html:'Para postularte necesitamos tus <b>datos y fotos</b> en esta galería.',buttons:[{t:'TODAVÍA NO: COMPLETAR MIS DATOS Y FOTOS',v:'new',cls:'red'},{t:'YA LOS CARGUÉ (IDENTIFICARME)',v:'have'},{t:'CANCELAR',v:'no'}]});
+        var pick=await dlg({title:'🙋 POSTULARME',stack:false,html:'Para postularte necesitamos tus <b>datos y fotos</b> en esta galería.',buttons:[{t:'COMPLETAR MIS DATOS Y FOTOS',v:'new',cls:'red'},{t:'YA LOS CARGUÉ (IDENTIFICARME)',v:'have'},{t:'CANCELAR',v:'no'}]});
         if(pick.v==='new'){closeLayer('spCast');openUpload(S.gallery);A.upl.applyTo=c.id;return}
         if(pick.v!=='have')return;
         me=await ensureMe();if(!me)return;
@@ -17170,7 +17170,7 @@ function proInvite(d){if(d&&d.casting)return proInviteC(d.casting);
   var c=d.casting,g=S.gallery;
   return '🎬 *'+c.title+'*\n'+(c.date?'📅 '+c.date+'\n':'')+(c.place?'📍 '+c.place+'\n':'')+'\nEntrá a elegir modelos para el proyecto:\n'+linkFor(g)+'\n🔑 Clave de profesionales: *'+c.key+'*\n\n📷 '+BRAND.ig+'\n— Gentileza Tomauno';
 }
-function castLink(c){var o=location.origin;if(!/^https?:/.test(o))o='https://'+BRAND.host;return OG.on?o+'/c/'+encodeURIComponent(c.id):o+'/?casting='+encodeURIComponent(c.id)}
+function castLink(c){var o=location.origin,local=false;if(!/^https?:/.test(o))o='https://'+BRAND.host;else if(/localhost|127\.0\.0\.1/.test(o))local=true;return local?o+'/?casting='+encodeURIComponent(c.id):o+'/c/'+encodeURIComponent(c.id)}
 function quickRestore(){if(!window.__quickCast)return;window.__quickCast=false;try{if(typeof window.loadEvents==='function')window.loadEvents()}catch(e){}try{refreshHome()}catch(e){}}
 async function openCastingLink(cid){
   try{var r=await get({action:'castingPreview',id:cid},0);CAST.focus=cid;await openGallery(r.galleryId,{});openCast()}
@@ -17761,7 +17761,7 @@ function openUpload(g){
   if(isAdm()&&g.uploadKey)$('spuKey').value=g.uploadKey;
   $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models)?'none':'';
   $('spuModel').style.display=models?'':'none';$('spuQuick').style.display=quick?'':'none';$('spuLblFiles').style.display=quick?'none':'';$('spuGo').style.display=quick?'none':'';
-  $('spuTitle').textContent=models?'SUBIR MIS FOTOS · MODELOS':(quick?'SUBIR FOTOS':'SUBIR FOTOGRAFÍAS');
+  $('spuTitle').textContent=models?'COMPLETÁ TUS DATOS':(quick?'SUBIR FOTOS':'SUBIR FOTOGRAFÍAS');
   $('spuLblWa').firstChild.textContent=models?'WhatsApp (para que Tomauno pueda contactarte) ':'WhatsApp (opcional) ';
   $('spuGallery').textContent=(g.name||'')+(models?' — completá tus datos y subí tus mejores fotos':(quick?' — escribí tu nombre y tocá “Subir fotos”':''));$('spuList').innerHTML='';$('spuProg').style.width='0';$('spuStatus').textContent='';$('spuGo').disabled=true;
   $('spuNote').textContent=quick?'':((g.compressOnUpload!==false?'Compresión automática activada.':'Compresión desactivada; se conserva el archivo hasta '+Number(g.maxFileMB||25)+' MB.')+((g.uploadEnabled===false&&isAdm())?' Las subidas están cerradas al público: como administrador podés subir igual.':''));
