@@ -13912,7 +13912,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V251</div>
+<div id="v110Version">TOMAUNO FOTOS · V254</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -15324,6 +15324,22 @@ a.sp-wa:hover{transform:scale(1.2)}
 #spCadmTabs{align-items:center}
 .sp-asearch{background:#050505;border:1px solid #444;color:#fff;border-radius:999px;padding:7px 14px;font:600 12px Montserrat,Arial;min-width:210px}.sp-asearch:focus{border-color:var(--rojo,#ff0000);outline:0}
 #spCastAdmBody>.sp-gcards{grid-column:1/-1}.sp-gcards .ph{aspect-ratio:3/4;cursor:zoom-in;position:relative;overflow:hidden}.sp-gcards .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-rmth{max-width:120px;max-height:150px;border-radius:8px;display:block;margin:6px 0;border:1px solid #333}
+/* ===== V253 ===== */
+#spNotify{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;cursor:default;animation:none!important;flex-direction:column;gap:8px;max-width:min(360px,92vw)}
+#spNotify.on{display:flex;animation:none!important}
+#spNotify .nt{position:relative;background:rgba(10,10,12,.98);border:1px solid #444;border-left:5px solid var(--nc,#ff0000);border-radius:12px;padding:11px 30px 11px 13px;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.6);animation:spIn .25s ease;font:600 12px/1.45 Montserrat,Arial,sans-serif;color:#fff}
+#spNotify .nt:hover{background:#17171b}
+#spNotify .nt b{color:var(--nc,#ff5a5a)}
+.nt.k-upl{--nc:#2ecc71}.nt.k-cast{--nc:#ffcf4a}.nt.k-leads{--nc:#3aa0ff}.nt.k-rm{--nc:#ff3b3b}.nt.k-pend{--nc:#ff9a2e}.nt.k-tags{--nc:#c26bff}
+#spNotify .nt-more{color:#ffcf4a;font:700 11px Montserrat,Arial;text-align:right;text-shadow:0 1px 3px #000}
+#spLb .lb-im{overflow:hidden}
+#spLbImg{transition:transform .18s ease,filter .2s ease;transform-origin:center;user-select:none;-webkit-user-drag:none}
+#spLbImg.zoomed{transform:scale(2.6);cursor:zoom-out}
+#spLbImg:not(.zoomed){cursor:zoom-in}
+#spLbImg.lb-loading{filter:blur(1.5px) brightness(.85)}
+#spLb .lb-nav{touch-action:manipulation;user-select:none}
+#spLb .lb-f{gap:8px;flex-wrap:wrap}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -15571,7 +15587,7 @@ a.sp-wa:hover{transform:scale(1.2)}
 <div id="spLb" class="sp-layer sp-modal" aria-hidden="true"><div class="sp-box lb-box">
   <div class="lb-h"><div><b id="spLbN"></b><div class="sp-muted" id="spLbS"></div></div><button type="button" class="sp-btn sm" data-act="lbclose">✕ CERRAR</button></div>
   <div class="lb-im"><button type="button" class="lb-nav l" data-act="lbprev" aria-label="Anterior">‹</button><img id="spLbImg" alt=""><div id="spLbNof" class="lb-nof" style="display:none">👤 Sin foto visible</div><button type="button" class="lb-nav r" data-act="lbnext" aria-label="Siguiente">›</button></div>
-  <div class="lb-f"><button type="button" class="sp-btn red sm" data-act="lbview">👁 VER TODAS SUS FOTOS EN LA GALERÍA</button></div>
+  <div class="lb-f"><button type="button" class="sp-btn red sm" data-act="lbpick" id="spLbPick" style="display:none"></button><button type="button" class="sp-btn red sm" data-act="lbview">👁 VER TODAS SUS FOTOS EN LA GALERÍA</button></div><div class="sp-muted" style="text-align:center;font-size:10px">Doble clic en la foto = acercar (mové el mouse para recorrerla) · ← → para cambiar de modelo</div>
 </div></div>
 <div id="spCastBack" style="display:none"><button type="button" data-act="castback">← VOLVER A «<span id="spCastBackT"></span>»</button></div>
 
@@ -15586,13 +15602,13 @@ a.sp-wa:hover{transform:scale(1.2)}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V251';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V254';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={name:'Orden: nombre de archivo',recent:'Orden: más recientes',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:(function(){try{var v=localStorage.getItem('TOMAUNO_SP_SORT');return SORTS[v]?v:'name'}catch(e){return 'name'}})()};
 var CACHE={};
-var SRV_MIN=247,SRV={v:null,warned:false};
+var SRV_MIN=254,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -15872,6 +15888,7 @@ async function openGallery(id,opts){
     S.gallery=g;S.admin=adm;S.asPublic=false;S.photos=[];S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.pidSet=null;var _s2=$('spSearch');if(_s2)_s2.value='';
     showShell(g);wait(false);
     var ok=await loadPhotos({view:true});
+    if(ok&&(opts.photoId||S.newSince||opts.q)&&S.loadAll)await S.loadAll;
     if(ok&&g.modelsMode&&seq===S.seq){await loadCastings();if(CAST.key&&!CAST.pro&&!adm)proEnter()}
     if(ok&&S.newSince&&seq===S.seq){S.flt='new';renderFilters();renderFlt();renderGrid()}
     if(ok&&opts.q&&seq===S.seq){S.q=String(opts.q);if(_s2)_s2.value=S.q;renderGrid()}
@@ -15887,16 +15904,48 @@ function showShell(g){
   $('spTop').classList.toggle('adm',isAdm());
   openLayer('spGallery');$('spGallery').scrollTop=0;
 }
+function refreshCastViews(){try{if(isOpen('spCastAdm')&&CAST.panel&&CAST.panel.data)renderCastAdm();if(isOpen('spCastPro')&&CAST.view)renderPro()}catch(e){}}
+function paintCount(){
+  var el=$('spGCount');if(!el)return;var nT=S.photos.length,tot=Math.max(nT,Number(S.loadTotal||0));
+  el.textContent=(S.view.length!==nT?S.view.length+' de ':'')+(tot>nT?nT+' de '+tot:nT)+' '+(tot===1?'foto':'fotos')+(S.loading?' · cargando…':'');
+}
+/* Suma tandas nuevas al final de la grilla sin volver a dibujar todo (el servidor entrega siempre en orden por nombre). */
+function renderMore(add){
+  var grid=$('spGrid');
+  if(S.sort!=='name'||!add.length||!S.view.length||grid.querySelector('.sp-state')){renderGrid();return}
+  var vis=add.filter(function(p){return (!S.filter||String(p.author||'').trim()===S.filter)&&fltOK(p)&&matchQ(p)&&modelOk(p)&&pidOk(p)});
+  if(!vis.length){paintCount();return}
+  var n0=grid.children.length;S.view=S.view.concat(vis);
+  grid.insertAdjacentHTML('beforeend',vis.map(cardHTML).join(''));
+  for(var k=n0;k<grid.children.length;k++){var im=grid.children[k].querySelector('.ph img');if(im)markWide(im)}
+  paintCount();
+}
+/* Carga por tandas: aparecen las primeras fotos enseguida y el resto sigue llegando mientras mirás. */
 async function loadPhotos(o){
-  o=o||{};var g=S.gallery;if(!g)return false;var gid=g.id;
-  var q={action:'specialGalleryPhotos',id:gid,voterToken:voterToken(),fingerprint:fingerprint(),reactionToken:reactToken()};
-  if(o.force)q.refresh='1';
-  if(o.view)q.view='1';
-  if(admView())q.pin=PIN;else if(g.__password)q.password=g.__password;
+  o=o||{};var g=S.gallery;if(!g)return false;var gid=g.id,seq=S.pseq=(S.pseq||0)+1;S.loading=false;S.loadTotal=0;S.loadAll=null;
+  var base={action:'specialGalleryPhotos',id:gid,voterToken:voterToken(),fingerprint:fingerprint(),reactionToken:reactToken()};
+  if(admView())base.pin=PIN;else if(g.__password)base.password=g.__password;
+  var stale=function(){return !S.gallery||S.gallery.id!==gid||seq!==S.pseq};
   var slow=0;
   if(!o.silent)slow=setTimeout(function(){var el=$('spGrid').querySelector('.sp-wait2');if(el)el.textContent='Las galerías grandes pueden demorar unos segundos la primera vez…'},6000);
+  var first=true,acc=[],off=0,more=false,total=0,keepOld=(o.silent||o.force)&&S.photos.length>0;
+  async function page(limit){
+    for(var polls=0;polls<200;polls++){
+      var q=Object.assign({},base,{offset:String(off),limit:String(limit)});
+      if(first){if(o.force)q.refresh='1';if(o.view)q.view='1';first=false}
+      var r=await get(q);
+      if(stale())return null;
+      if(r&&r.indexing){
+        var msg='⏳ Preparando la galería (solo la primera vez)… '+(r.indexed||0)+' fotos leídas';
+        var w=$('spGrid').querySelector('.sp-wait2');if(w)w.textContent=msg;else{var c=$('spGCount');if(c)c.textContent=msg}
+        await sleep(1000);continue;
+      }
+      return r;
+    }
+    throw new Error('La carpeta de Drive está tardando demasiado en prepararse. Probá de nuevo en un minuto.');
+  }
   var r;
-  try{r=await get(q)}
+  try{r=await page(300)}
   catch(e){
     clearTimeout(slow);
     if(o.silent){if(o.notify)toast(e.message||e);return false}
@@ -15904,15 +15953,35 @@ async function loadPhotos(o){
     return false;
   }
   clearTimeout(slow);
-  if(!S.gallery||S.gallery.id!==gid)return false;
-  S.photos=dedupeByFile((r.photos||[]).map(normalize));
+  if(!r||stale())return false;
+  acc=(r.photos||[]).slice();off=(r.nextOffset!=null)?r.nextOffset:acc.length;more=!!r.hasMore;total=Number(r.total||acc.length);
   if(r.warning)toast(r.warning,5000);
   if(isAdm()&&SRV.v!==null&&SRV.v<SRV_MIN&&!SRV.warned){SRV.warned=true;toast('⚠️ El servidor está desactualizado: publicá la nueva versión del .gs.',8000)}
-  if(!S.asPublic&&!CAST.key)CACHE[ckey(gid)]={g:S.gallery,photos:S.photos};
-  renderAll();
-  if(o.notify)toast('✓ Galería actualizada');
+  var finish=function(){
+    if(stale())return;S.loading=false;S.loadTotal=0;refreshCastViews();
+    if(keepOld){S.photos=dedupeByFile(acc.map(normalize));renderAll()}
+    else{paintCount();renderFilters();renderFlt();renderTools()}
+    if(!S.asPublic&&!CAST.key)CACHE[ckey(gid)]={g:S.gallery,photos:S.photos};
+    if(acc.length<total)toast('Se cargaron '+acc.length+' de '+total+' fotos. Tocá ACTUALIZAR para completar.',7000);
+    if(o.notify)toast('✓ Galería actualizada');
+  };
+  if(!keepOld){S.photos=dedupeByFile(acc.map(normalize));S.loadTotal=total;S.loading=more;renderAll()}
+  if(!more){finish();return true}
+  S.loadAll=(async function(){
+    var fails=0;
+    while(more){
+      var rr;
+      try{rr=await page(500)}
+      catch(e){fails++;if(stale())return false;if(fails<=3){await sleep(1500*fails);continue}toast('No se pudieron cargar todas las fotos ('+acc.length+' de '+total+'). Tocá ACTUALIZAR para reintentar.',9000);break}
+      if(!rr)return false;fails=0;
+      var add=rr.photos||[];acc=acc.concat(add);off=(rr.nextOffset!=null)?rr.nextOffset:acc.length;more=!!rr.hasMore;
+      if(!keepOld){var prev=S.photos.length;S.photos=dedupeByFile(acc.map(normalize));S.loading=more;renderMore(S.photos.slice(prev));refreshCastViews()}
+    }
+    finish();return true;
+  })();
   return true;
 }
+
 function closeGallery(){
   quickRestore();stopPlay();hideBackBar();closeLayer('spViewer');closeLayer('spPodium');closeLayer('spGallery');closeLayer('spCast');closeLayer('spCastPro');closeLayer('spCastAdm');if(CAST.key&&S.gallery)delete CACHE[ckey(S.gallery.id)];CAST.key='';CAST.pro=null;CAST.view=null;CAST.list=[];CAST.gid='';S.gallery=null;S.photos=[];S.view=[];S.seq++;
   ensureHome();refreshHome();
@@ -16085,7 +16154,7 @@ function clearModF(){S.mf=null;closeLayer('spModF');renderGrid();renderTools();t
 function renderGrid(){
   var cur=isOpen('spViewer')&&S.view[S.idx]?S.view[S.idx].id:null;
   S.view=sortPhotos(S.photos.filter(function(p){return (!S.filter||String(p.author||'').trim()===S.filter)&&fltOK(p)&&matchQ(p)&&modelOk(p)&&pidOk(p)}));
-  var nT=S.photos.length;$('spGCount').textContent=(S.view.length!==nT?S.view.length+' de ':'')+nT+' '+(nT===1?'foto':'fotos');
+  var nT=S.photos.length;paintCount();
   var grid=$('spGrid');
   if(!S.view.length){
     if(isOpen('spViewer'))closeViewer();
@@ -16219,6 +16288,7 @@ function paintBar(){
   var tlv=shownPub(p),extra='';
   if(canTag()||tlv.length)extra+='<button type="button" class="sp-btn sm'+(tagPanelOpen()?' on':'')+'" data-vact="tags">🏷 ETIQUETAS'+(tlv.length?' ('+tlv.length+')':'')+((admView()&&p.leads&&p.leads.length)?' · 🙋 '+p.leads.length:'')+'</button>';
   if(g.leadsEnabled&&!admView())extra+='<button type="button" class="sp-btn sm" data-vact="lead">🙋 ¡SOY YO!</button>';
+  if(g.modelsMode&&!admView()){var _me=getMe();if(_me&&String(_me.pid)===String(p.photographerId))extra+='<button type="button" class="sp-btn sm" data-vact="rmphoto">🙈 PEDIR OCULTAR ESTA FOTO</button>'}
   if(CAST.pro&&p.photographerId){var cs=castSt(p.photographerId);extra+='<button type="button" class="sp-btn sm'+(cs.mine?' pressed':' red')+'" data-vact="cpick">'+(cs.mine?'✓ ELEGIDA · QUITAR':'🎬 ELEGIR A '+esc(String(p.author||'esta modelo').split(' ')[0]))+(cs.others&&!cs.mine?' ⚠':'')+'</button>'}
   extra+='<button type="button" class="sp-btn sm'+(selHas(p)?' pressed':'')+'" data-vact="sel" title="Marcá las fotos que más te gustan y enviale la lista al fotógrafo">'+(selHas(p)?'★ ELEGIDA':'☆ ELEGIR')+'</button>';
   r2+=extra;
@@ -16705,11 +16775,11 @@ function renderInbox(){
   }else if(IN.tab==='rm'){
     if(!IN.rm){h='<div class="sp-state"><span class="sp-hg">⌛</span><br>Cargando pedidos…</div>'}
     else{
-      h+='<div class="sp-muted" style="margin-bottom:8px">Modelos que piden que se eliminen sus fotos de esta galería.</div>';
+      h+='<div class="sp-muted" style="margin-bottom:8px">Modelos que piden ocultar o eliminar fotos de esta galería (todas, o una en particular).</div>';
       if(!IN.rm.length)h+='<div class="sp-state"><span class="big">✅</span>No hay pedidos de baja.</div>';
       IN.rm.forEach(function(x){var wn=waNum(x.whatsapp),pend=x.state==='PENDIENTE';
-        h+='<div class="sp-irow'+(pend?'':' baja')+'"><div class="who"><b>'+esc(x.name)+'</b> '+(pend?'<span class="sp-badge">PENDIENTE</span>':'<span class="sp-badge">ATENDIDA</span>')+'<small>'+x.photos+' foto'+(x.photos===1?'':'s')+' en la galería · '+esc(ago(new Date(x.date).getTime()||Date.now()))+'</small><small>'+[x.instagram?'<a href="'+igLink(x.instagram)+'" target="_blank" rel="noopener">'+esc(x.instagram)+'</a>':'',wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(x.whatsapp)+'</a>':''].filter(Boolean).join(' · ')+'</small></div>'
-          +(pend?'<div class="acts"><button type="button" class="sp-btn sm" data-ia="rmhide" data-id="'+esc(x.id)+'">🙈 OCULTAR SUS FOTOS</button><button type="button" class="sp-btn sm danger" data-ia="rmdel" data-id="'+esc(x.id)+'">🗑 ELIMINAR (PAPELERA)</button><button type="button" class="sp-btn sm" data-ia="rmdone" data-id="'+esc(x.id)+'">✓ YA LA ATENDÍ</button></div>':'')+'</div>'});
+        h+='<div class="sp-irow'+(pend?'':' baja')+'"><div class="who"><b>'+esc(x.name)+'</b> '+(pend?'<span class="sp-badge">PENDIENTE</span>':'<span class="sp-badge">ATENDIDA</span>')+(x.photoId?'<small>🙈 Pidió ocultar <b>una foto</b>'+(x.photoHidden?' · ya está oculta':'')+'</small>'+(x.photoUrl?'<img class="sp-rmth" src="'+esc(x.photoUrl)+'" alt="">':'<small>(esa foto ya no existe)</small>'):'')+(x.note?'<small>“'+esc(x.note)+'”</small>':'')+'<small>'+x.photos+' foto'+(x.photos===1?'':'s')+' en la galería · '+esc(ago(new Date(x.date).getTime()||Date.now()))+'</small><small>'+[x.instagram?'<a href="'+igLink(x.instagram)+'" target="_blank" rel="noopener">'+esc(x.instagram)+'</a>':'',wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(x.whatsapp)+'</a>':''].filter(Boolean).join(' · ')+'</small></div>'
+          +(pend?'<div class="acts"><button type="button" class="sp-btn sm" data-ia="rmhide" data-id="'+esc(x.id)+'">'+(x.photoId?'🙈 OCULTAR ESTA FOTO':'🙈 OCULTAR SUS FOTOS')+'</button><button type="button" class="sp-btn sm danger" data-ia="rmdel" data-id="'+esc(x.id)+'">'+(x.photoId?'🗑 ELIMINAR ESTA FOTO':'🗑 ELIMINAR (PAPELERA)')+'</button><button type="button" class="sp-btn sm" data-ia="rmdone" data-id="'+esc(x.id)+'">✓ YA LA ATENDÍ</button></div>':'')+'</div>'});
     }
   }else{
     if(!IN.photos){h='<div class="sp-state"><span class="sp-hg">⌛</span><br>Cargando fotos…</div>'}
@@ -16757,7 +16827,7 @@ async function inboxClick(e){
   try{
     if(a==='rmhide'||a==='rmdel'||a==='rmdone'){
       var rid=b.dataset.id,rr=(IN.rm||[]).filter(function(y){return y.id===rid})[0];
-      if(a==='rmdel'){var okd=await confirmDlg('ELIMINAR SUS FOTOS','Se mueven a la <b>papelera de Google Drive</b> las <b>'+(rr?rr.photos:'')+'</b> fotos de '+esc(rr?rr.name:'esta persona')+' y desaparecen de la galería.','SÍ, ELIMINAR');if(!okd)return}
+      if(a==='rmdel'){var okd=await confirmDlg(rr&&rr.photoId?'ELIMINAR ESTA FOTO':'ELIMINAR SUS FOTOS',rr&&rr.photoId?'Se mueve <b>esta foto</b> de '+esc(rr.name)+' a la <b>papelera de Google Drive</b> y desaparece de la galería.':'Se mueven a la <b>papelera de Google Drive</b> las <b>'+(rr?rr.photos:'')+'</b> fotos de '+esc(rr?rr.name:'esta persona')+' y desaparecen de la galería.','SÍ, ELIMINAR');if(!okd)return}
       var rs=await post({action:'resolveSpecialRemoval',pin:PIN,id:rid,decision:a==='rmhide'?'hide':(a==='rmdel'?'delete':'done')});
       toast(a==='rmhide'?'✓ Fotos ocultadas ('+rs.affected+').':(a==='rmdel'?'✓ '+rs.affected+' foto'+(rs.affected===1?'':'s')+' a la papelera'+(rs.failed?' · '+rs.failed+' no se pudieron borrar (quedaron ocultas)':''):'✓ Marcada como atendida.'),5000);
       IN.rm=null;dropGalleryCache();await ensureInboxRm();var ag=findAdm(IN.g.id);if(ag){ag.removalRequests=Math.max(0,(ag.removalRequests||1)-1);renderAdminList()}return}
@@ -16953,6 +17023,12 @@ function renderCast(){
   $('spCastHow').innerHTML=adm?'<b>Cómo funciona:</b> 1) Creás el casting y le pasás la <b>clave</b> a los profesionales. 2) Las modelos de esta galería lo ven en tarjetas y se postulan. 3) Los profesionales entran con su clave, ven a las postuladas y eligen. 4) Vos ves todo en <b>ABRIR PANEL</b> y exportás la lista para el grupo de WhatsApp.':(CAST.key?'':'<b>¿Sos modelo?</b> 1) Tocá <b>POSTULARME</b> en el casting que te interese (si todavía no cargaste tus datos y fotos, te los pedimos ahí mismo). 2) Volvé a esta pantalla para ver si te eligieron. &nbsp;<b>¿Sos profesional?</b> Tocá “Tengo clave de profesional”.');
   $('spCastFoot').innerHTML=adm?'<button type="button" class="sp-btn red" data-ca="new">＋ NUEVO CASTING</button>':(CAST.key?'':'<button type="button" class="sp-btn sm" data-ca="key">🔑 TENGO CLAVE DE PROFESIONAL</button>');
 }
+async function requestPhotoHide(p){
+  var me=getMe(),g=S.gallery;if(!me||!g)return;
+  var r=await dlg({title:'🙈 PEDIR OCULTAR ESTA FOTO',stack:true,html:'Le avisamos a Tomauno que querés que <b>esta foto no se muestre</b>. Él la oculta lo antes posible.<textarea id="spRmNote" rows="3" maxlength="200" placeholder="Opcional: contale por qué o qué querés cambiar" style="width:100%;margin-top:10px"></textarea>',buttons:[{t:'SÍ, PEDIRLO',v:'ok',cls:'red'},{t:'CANCELAR',v:'no'}]});
+  if(r.v!=='ok')return;var note=($('spRmNote')||{}).value||'';
+  try{var x=await post({action:'requestSpecialRemoval',galleryId:g.id,pid:me.pid,token:me.token,photoId:p.id,note:String(note).trim().slice(0,200)});toast(x.already?'Ya pediste ocultar esta foto: Tomauno lo está revisando.':'✓ Pedido enviado. Tomauno la va a ocultar.',5500)}catch(e){toast(e.message||e)}
+}
 async function requestRemoval(){
   var me=getMe(),g=S.gallery;if(!me||!g)return;
   var ok=await confirmDlg('🗑 ELIMINAR MIS FOTOS','Vas a pedirle a Tomauno que <b>oculte o elimine todas tus fotos</b> de esta galería y te dé de baja.<br><small style="color:#aaa">Le llega un aviso y lo atiende lo antes posible.</small>','SÍ, PEDIRLO');
@@ -17086,7 +17162,7 @@ function renderPro(){
   h+='<div class="sp-mgrid">'+v.models.map(function(m){
     var ph=castPhoto(m.pid),cls=m.mine?(m.others?' dbl':' mine'):(m.others?' oth':'');
     var ig=String(m.instagram||'').replace(/^@/,'');
-    return '<div class="sp-mcard'+cls+'" data-pid="'+esc(m.pid)+'"><div class="ph">'+(ph?'<img alt="" loading="lazy" src="'+esc(thumb(ph,500))+'">':'<div class="nof">👤</div>')+(m.number?'<span class="tg num">N° '+esc(m.number)+'</span>':'')+(m.mine?'<span class="tg ok">✓ ELEGIDA POR VOS</span>':(m.others?'<span class="tg wa">⚠ YA ELEGIDA</span>':''))+(m.mine&&m.others?'<span class="tg dbl">DOBLE</span>':'')+'</div><div class="in"><b>'+(m.number?'<span class="sp-num">#'+esc(m.number)+'</span> ':'')+esc(m.name)+'</b>'+(ig?' <a href="'+igLink(ig)+'" target="_blank" rel="noopener">@'+esc(ig)+'</a>':'')+'<div class="sp-prof">'+esc(modTextM(m.model))+'</div><div class="acts"><button type="button" class="sp-btn sm" data-pa="view">👁 VER FOTOS</button>'+(c.status==='CERRADO'?'':(m.mine?'<button type="button" class="sp-btn sm danger" data-pa="unpick">QUITAR</button>':'<button type="button" class="sp-btn sm red" data-pa="pick">ELEGIR</button>'))+'</div></div></div>'}).join('')+'</div>';
+    return '<div class="sp-mcard'+cls+'" data-pid="'+esc(m.pid)+'"><div class="ph" data-pa="zoom" title="Tocá para verla grande">'+(ph?'<img alt="" loading="lazy" src="'+esc(thumb(ph,500))+'">':'<div class="nof">👤</div>')+(m.number?'<span class="tg num">N° '+esc(m.number)+'</span>':'')+(m.mine?'<span class="tg ok">✓ ELEGIDA POR VOS</span>':(m.others?'<span class="tg wa">⚠ YA ELEGIDA</span>':''))+(m.mine&&m.others?'<span class="tg dbl">DOBLE</span>':'')+'</div><div class="in"><b>'+(m.number?'<span class="sp-num">#'+esc(m.number)+'</span> ':'')+esc(m.name)+'</b>'+(ig?' <a href="'+igLink(ig)+'" target="_blank" rel="noopener">@'+esc(ig)+'</a>':'')+'<div class="sp-prof">'+esc(modTextM(m.model))+'</div><div class="acts"><button type="button" class="sp-btn sm" data-pa="view">👁 VER FOTOS</button>'+(c.status==='CERRADO'?'':(m.mine?'<button type="button" class="sp-btn sm danger" data-pa="unpick">QUITAR</button>':'<button type="button" class="sp-btn sm red" data-pa="pick">ELEGIR</button>'))+'</div></div></div>'}).join('')+'</div>';
   if(!v.models.length)h+='<div class="sp-state"><span class="big">⏳</span>Todavía no hay modelos postuladas.</div>';
   $('spCastProBody').innerHTML=h;
 }
@@ -17102,7 +17178,8 @@ async function proUnpick(pid){var c=CAST.pro;try{await post({action:'unselectCas
 async function proClick(e){
   var b=e.target.closest('[data-pa]');if(!b)return;var card=b.closest('[data-pid]'),pid=card&&card.dataset.pid,a=b.dataset.pa;
   if(a==='pick')return proPick(pid);if(a==='unpick')return proUnpick(pid);
-  if(a==='view'){var m=CAST.view.models.filter(function(x){return x.pid===pid})[0];closeLayer('spCastPro');S.castBack={kind:'pro',title:CAST.view.casting.title};showBackBar();S.q=m?m.name:'';var si=$('spSearch');if(si)si.value=S.q;renderGrid();var sc=$('spGallery');if(sc)sc.scrollTop=0}
+  if(a==='zoom'){lbOpenPro(pid);return}
+    if(a==='view'){var m=CAST.view.models.filter(function(x){return x.pid===pid})[0];closeLayer('spCastPro');S.castBack={kind:'pro',title:CAST.view.casting.title};showBackBar();S.q=m?m.name:'';var si=$('spSearch');if(si)si.value=S.q;renderGrid();var sc=$('spGallery');if(sc)sc.scrollTop=0}
 }
 /* ----- panel del administrador ----- */
 async function openCastAdm(cid){hideBackBar();CAST.panel={cid:cid,tab:(CAST.panel&&CAST.panel.cid===cid)?CAST.panel.tab:'post',data:null};$('spCastAdmBody').innerHTML='<div class="sp-state"><span class="sp-hg">⌛</span><br>Cargando…</div>';$('spCadmTabs').innerHTML='';openLayer('spCastAdm');await loadCastAdm();startCastPoll()}
@@ -17177,7 +17254,9 @@ async function openCastingLink(cid){
   catch(e){toast('Ese casting ya no está disponible.',5000);quickRestore()}
 }
 function castConvText(c){
-  var L=['🎬 *CASTING ABIERTO · '+c.title+'*','','👉🏻 *Postulate acá:* '+castLink(c),''];
+  var L=['🎬 *CASTING ABIERTO · '+c.title+'*','','👉🏻 *Postulate acá:* '+castLink(c)];
+  if(S.gallery&&S.gallery.passwordRequired&&S.gallery.accessPassword)L.push('🔒 *Clave de la galería:* '+S.gallery.accessPassword);
+  L.push('');
   if(c.date)L.push('📅 '+cleanDate(c.date));
   if(c.place)L.push('📍 '+c.place);
   if(c.mapsUrl&&c.mapsUrl.indexOf('google.com/maps/search')<0)L.push('🗺 Mapa: '+c.mapsUrl);
@@ -17189,13 +17268,24 @@ async function castCoverImg(c){var im=null;if(c.coverUrl){try{im=await loadImg(c
   if(!im){try{var r=await get({action:'castingCover',castingId:c.id},1);im=await loadImg(r.imageData,false)}catch(e){im=null}}}return im}
 function blobFromImg(im){return new Promise(function(res){var cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);cv.toBlob(function(b){res(b)},'image/png')})}
 async function copyImageBlob(b){try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);return true}catch(e){return false}}
-var LB={list:[],i:0};
+var LB={list:[],i:0,tok:0,src:'adm'};
 function castPhoto(pid){return S.photos.filter(function(p){return String(p.photographerId)===String(pid)&&!p.hidden&&!p.pending})[0]||null}
-function lbPaint(){var it=LB.list[LB.i];if(!it)return;$('spLbN').textContent=(it.number?'#'+it.number+' ':'')+it.name;$('spLbS').textContent=(it.model?modTextM(it.model)+' · ':'')+(LB.i+1)+' de '+LB.list.length;var ph=castPhoto(it.pid),im=$('spLbImg'),no=$('spLbNof');if(ph){im.style.display='';no.style.display='none';im.src=thumb(ph,1400)}else{im.style.display='none';no.style.display='flex'}}
+function lbPaint(){var it=LB.list[LB.i];if(!it)return;$('spLbN').textContent=(it.number?'#'+it.number+' ':'')+it.name;$('spLbS').textContent=(it.model?modTextM(it.model)+' · ':'')+(LB.i+1)+' de '+LB.list.length;
+  var ph=castPhoto(it.pid),im=$('spLbImg'),no=$('spLbNof');im.classList.remove('zoomed');im.style.transformOrigin='';
+  if(ph){im.style.display='';no.style.display='none';var hi=thumb(ph,1400),tok=++LB.tok;im.src=thumb(ph,300);im.classList.add('lb-loading');var pre=new Image();pre.onload=function(){if(tok===LB.tok){im.src=hi;im.classList.remove('lb-loading')}};pre.src=hi;
+    [1,-1].forEach(function(d){var nx=LB.list[(LB.i+d+LB.list.length)%LB.list.length],pn=nx&&castPhoto(nx.pid);if(pn)(new Image()).src=thumb(pn,1400)})}
+  else{LB.tok++;im.style.display='none';no.style.display='flex'}
+  var pb=$('spLbPick');if(pb){if(LB.src==='pro'&&CAST.view){var mm=CAST.view.models.filter(function(x){return x.pid===it.pid})[0];pb.style.display='';pb.textContent=mm&&mm.mine?'✖ QUITAR DE MIS ELEGIDAS':'⭐ ELEGIR ESTA MODELO'}else pb.style.display='none'}
+}
+function lbZoom(e){var im=$('spLbImg');if(!im||im.style.display==='none')return;if(im.classList.contains('zoomed')){im.classList.remove('zoomed');im.style.transformOrigin='';return}var r=im.getBoundingClientRect();im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%';im.classList.add('zoomed')}
+function lbOpenPro(pid){
+  var src=CAST.view.models.map(function(m){return {pid:m.pid,name:m.name,number:m.number,model:m.model}});
+  LB.src='pro';LB.list=src;LB.i=Math.max(0,src.map(function(x){return x.pid}).indexOf(pid));openLayer('spLb');lbPaint();
+}
 function lbStep(k){if(!LB.list.length)return;LB.i=(LB.i+k+LB.list.length)%LB.list.length;lbPaint()}
 function lbOpen(pid){
   var P=CAST.panel,d=P.data,src=P.tab==='sel'?d.selections.map(function(x){var a=d.applicants.filter(function(y){return y.pid===x.pid})[0]||{};return {pid:x.pid,name:x.name,number:a.number,model:a.model}}):d.applicants.map(function(a){return {pid:a.pid,name:a.name,number:a.number,model:a.model}});
-  LB.list=src;LB.i=Math.max(0,src.map(function(x){return x.pid}).indexOf(pid));openLayer('spLb');lbPaint();
+  LB.src='adm';LB.list=src;LB.i=Math.max(0,src.map(function(x){return x.pid}).indexOf(pid));openLayer('spLb');lbPaint();
 }
 function castGoPhotos(pid){var P=CAST.panel,d=P.data,ap=d.applicants.filter(function(x){return x.pid===pid})[0]||d.selections.filter(function(x){return x.pid===pid})[0];closeLayer('spCastAdm');closeLayer('spCast');S.castBack={kind:'adm',cid:P.cid,title:d.casting.title};showBackBar();S.q=ap?ap.name:'';var si=$('spSearch');if(si)si.value=S.q;renderGrid();$('spGallery').scrollTop=0}
 function wrapLines(x,text,maxW,maxLines){var ws=String(text||'').replace(/\s+/g,' ').trim().split(' '),lines=[],cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}return lines}
@@ -17233,6 +17323,16 @@ async function castQrFlow(c){
   var h='<div style="text-align:center"><img id="spQrImg" alt="QR del casting" src="'+url+'" style="max-width:100%;max-height:58vh;border:1px solid #333;border-radius:10px"></div><div class="fl-acts"><button type="button" class="sp-btn red" data-fl="dl">⬇ DESCARGAR</button><button type="button" class="sp-btn" data-fl="cp">📋 COPIAR IMAGEN</button></div><div class="sp-muted" style="font-size:11px;text-align:center">Imprimilo o pegalo donde quieras: al escanearlo abre este casting.<br>Link: <b>'+esc(castLink(c))+'</b></div>';
   var pr=dlg({title:'▦ QR DEL CASTING',prev:true,html:h,buttons:[{t:'CERRAR',v:'no'}]});
   $('spDlgB').onclick=async function(e){var b=e.target.closest('[data-fl]');if(!b)return;if(b.dataset.fl==='dl'){saveBlob(blob,nm);toast('✓ QR descargado.',3500)}else{var ok=await copyImageBlob(blob);toast(ok?'✓ Imagen copiada.':'Tu navegador no permitió copiar. Clic derecho sobre la imagen → Copiar imagen.',5000)}};
+  await pr;$('spDlgB').onclick=null;try{URL.revokeObjectURL(url)}catch(e){}
+}
+async function castCoverFlow(c){
+  if(!c.coverUrl){toast('Este casting no tiene portada.',3500);return}
+  toast('Preparando la portada…',2000);var im=await castCoverImg(c);if(!im){toast('No se pudo cargar la portada.',4000);return}
+  var blob=await blobFromImg(im);if(!blob){toast('No se pudo preparar la imagen.',4000);return}
+  var nm='portada-casting.png',url=URL.createObjectURL(blob);
+  var h='<div style="text-align:center"><img id="spCovImg" alt="Portada" src="'+url+'" style="max-width:100%;max-height:58vh;border:1px solid #333;border-radius:10px"></div><div class="fl-acts"><button type="button" class="sp-btn red" data-fl="cp">📋 COPIAR IMAGEN</button><button type="button" class="sp-btn" data-fl="dl">⬇ DESCARGAR</button></div><div class="sp-muted" style="font-size:11px;text-align:center">Después pegala en WhatsApp Web con Ctrl+V.<br>También sirve clic derecho sobre la imagen → “Copiar imagen”.</div>';
+  var pr=dlg({title:'🖼 PORTADA DEL CASTING',prev:true,html:h,buttons:[{t:'CERRAR',v:'no'}]});
+  $('spDlgB').onclick=async function(e){var b=e.target.closest('[data-fl]');if(!b)return;if(b.dataset.fl==='dl'){saveBlob(blob,nm);toast('✓ Portada descargada.',3500)}else{var ok=await copyImageBlob(blob);toast(ok?'✓ Portada copiada. Pegala en WhatsApp Web (Ctrl+V).':'Tu navegador no permitió copiar. Hacé clic derecho sobre la imagen → Copiar imagen.',5000)}};
   await pr;$('spDlgB').onclick=null;try{URL.revokeObjectURL(url)}catch(e){}
 }
 async function castFlyerFlow(c){
@@ -17288,7 +17388,7 @@ function galCards(d,kind){
   return '<div class="sp-mgrid sp-gcards">'+src.map(function(a){var ph=castPhoto(a.pid),ch=a.selectedBy&&a.selectedBy.length;
     return '<div class="sp-mcard'+(ch?' mine':'')+(a.state==='BAJA'?' oth':'')+'" data-pid="'+esc(a.pid)+'"><div class="ph" data-cb="zoom" title="Tocá para verla grande">'+(ph?'<img alt="" loading="lazy" src="'+esc(thumb(ph,700))+'">':'<div class="nof">👤</div>')+(a.number?'<span class="tg num">N° '+esc(a.number)+'</span>':'')+(ch?'<span class="tg ok">✓ ELEGIDA</span>':'')+(a.state==='BAJA'?'<span class="tg wa">DE BAJA</span>':'')+'</div><div class="in"><b>'+esc(a.name)+'</b><div class="sp-prof">'+esc(modTextM(a.model))+'</div>'+(ch?'<div class="sp-muted" style="font-size:10px">Elegida por: '+esc(a.selectedBy.join(' + '))+'</div>':'')+'<div class="acts"><button type="button" class="sp-btn sm" data-cb="view">👁 VER FOTOS</button>'+(kind==='post'&&a.state==='POSTULADA'&&!ch?'<button type="button" class="sp-btn sm red" data-cb="pick">⭐ ELEGIR</button>':'')+(ch?'<button type="button" class="sp-btn sm danger" data-cb="unsel">🚫 QUITAR</button>':'')+(kind==='post'&&a.state==='POSTULADA'?'<button type="button" class="sp-btn sm danger" data-cb="baja">⛔ BAJA</button>':'')+'</div></div></div>'}).join('')+'</div>';
 }
-var TIPS_CB={conv:'Texto de convocatoria para pegar en grupos de modelos o historias (lleva el link del casting).',flyer:'Arma el flyer (historias o publicación) con vista previa: descargar o copiar la imagen.',qr:'Arma un QR del casting para imprimir o compartir.',invite:'Mensaje de invitación para profesionales, con el link del casting y la clave.',copy:'Lista completa (postuladas, profesionales y elegidas) con teléfonos. Uso interno.',wa:'Lista por profesional con cada modelo en su renglón, lista para pegar en un grupo.',selcopy:'Solo los nombres de las elegidas, sin teléfonos ni datos: para anunciar en un grupo.',selcopyig:'Igual que la lista de elegidas, pero agrega el @ de Instagram de cada una.',selphone:'Elegidas con teléfono y quién las eligió. Solo para vos.',pdf:'Hoja imprimible (Guardar como PDF) CON teléfonos.',pdf0:'Igual que el PDF pero SIN ningún teléfono: para mostrar o enviar a terceros.',pdfph:'PDF con una ficha por modelo postulada: foto, número, Instagram y datos. Sin teléfonos.',pdfsel:'PDF con ficha y foto solo de las elegidas. Sin teléfonos.',csv:'Descarga una planilla Excel (CSV) con todos los datos.',cover:'Copia la imagen de portada del casting para pegarla en WhatsApp Web.',vw:'Cambia entre ver las modelos en lista o como galería de fotos grandes.',gal:'Muestra en la galería principal solo las fotos de estas modelos (hay un botón para volver).',notall:'Recorre las elegidas que aún no avisaste y abre WhatsApp con el mensaje armado, de a una.',nwa:'Abre WhatsApp con el mensaje de aviso listo para esa modelo.',ncopy:'Copia el mensaje de aviso para pegarlo en WhatsApp Web.',cpnum:'Copia el número de teléfono.',nunmark:'Quita la marca “avisada”.',unsel:'Saca a la modelo de las elegidas (queda como postulada).',pick:'Elegirla vos como administrador.',baja:'La da de baja del casting.',view:'Ver todas sus fotos en la galería.',zoom:'Ver la foto grande.'};
+var TIPS_CB={conv:'Texto de convocatoria para pegar en grupos de modelos o historias (lleva el link del casting).',flyer:'Arma el flyer (historias o publicación) con vista previa: descargar o copiar la imagen.',qr:'Arma un QR del casting para imprimir o compartir.',invite:'Mensaje de invitación para profesionales, con el link del casting y la clave.',copy:'Lista completa (postuladas, profesionales y elegidas) con teléfonos. Uso interno.',wa:'Lista por profesional con cada modelo en su renglón, lista para pegar en un grupo.',selcopy:'Solo los nombres de las elegidas, sin teléfonos ni datos: para anunciar en un grupo.',selcopyig:'Igual que la lista de elegidas, pero agrega el @ de Instagram de cada una.',selphone:'Elegidas con teléfono y quién las eligió. Solo para vos.',pdf:'Hoja imprimible (Guardar como PDF) CON teléfonos.',pdf0:'Igual que el PDF pero SIN ningún teléfono: para mostrar o enviar a terceros.',pdfph:'PDF con una ficha por modelo postulada: foto, número, Instagram y datos. Sin teléfonos.',pdfsel:'PDF con ficha y foto solo de las elegidas. Sin teléfonos.',csv:'Descarga una planilla Excel (CSV) con todos los datos.',cover:'Muestra la portada del casting para copiarla o descargarla (pegala en WhatsApp Web).',vw:'Cambia entre ver las modelos en lista o como galería de fotos grandes.',gal:'Muestra en la galería principal solo las fotos de estas modelos (hay un botón para volver).',notall:'Recorre las elegidas que aún no avisaste y abre WhatsApp con el mensaje armado, de a una.',nwa:'Abre WhatsApp con el mensaje de aviso listo para esa modelo.',ncopy:'Copia el mensaje de aviso para pegarlo en WhatsApp Web.',cpnum:'Copia el número de teléfono.',nunmark:'Quita la marca “avisada”.',unsel:'Saca a la modelo de las elegidas (queda como postulada).',pick:'Elegirla vos como administrador.',baja:'La da de baja del casting.',view:'Ver todas sus fotos en la galería.',zoom:'Ver la foto grande.'};
 var TIPS_CA={conv:'Texto de convocatoria para pegar en grupos de modelos o historias.',flyer:'Arma el flyer (historias o publicación) con vista previa.',qr:'Arma un QR del casting para imprimir o compartir.',invite:'Mensaje de invitación para profesionales, con link y clave.',panel:'Abre el panel del casting: postuladas, profesionales y elegidas.',edit:'Editar los datos del casting.',status:'Cierra el casting (nadie más se postula) o lo vuelve a abrir.',del:'Borra el casting y todas sus postulaciones. No se puede deshacer.',copykey:'Copia la clave de profesionales.',new:'Crear un casting nuevo.'};
 function applyTips(root){if(!root)return;root.querySelectorAll('[data-cb],[data-ca]').forEach(function(b){if(b.getAttribute('title'))return;var t=b.dataset.cb?TIPS_CB[b.dataset.cb]:TIPS_CA[b.dataset.ca];if(t)b.setAttribute('title',t)})}
 function castNum(a){return a&&a.number?'<span class="sp-num">#'+esc(a.number)+'</span> ':''}
@@ -17352,7 +17452,7 @@ async function cadmClick(e){
     if(a==='qr'){await castQrFlow(d.casting);return}
     if(a==='zoom'){lbOpen(pid);return}
     if(a==='gal'){castOnly(P.tab==='sel'?'sel':'post');return}
-    if(a==='cover'){var imc=await castCoverImg(d.casting);if(!imc){toast('Este casting no tiene portada.',3500);return}var okc=await copyImageBlob(await blobFromImg(imc));toast(okc?'✓ Portada copiada. Pegala en WhatsApp Web (Ctrl+V) antes de enviar el mensaje.':'Tu navegador no permitió copiar la imagen.',5000);return}
+    if(a==='cover'){await castCoverFlow(d.casting);return}
     if(a==='pdfph'||a==='pdfsel'){castPdfPhotos(d,a==='pdfsel'?'sel':'post');return}
     if(a==='pdf'){castPdf(d,false);return}
     if(a==='pdf0'){castPdf(d,true);return}
@@ -17477,7 +17577,8 @@ var AL={timer:0,busy:false,cur:null};
 function loadSeen(){try{return JSON.parse(localStorage.getItem('TOMAUNO_SP_SEEN')||'{}')||{}}catch(e){return {}}}
 function saveSeen(m){try{localStorage.setItem('TOMAUNO_SP_SEEN',JSON.stringify(m))}catch(e){}}
 var NKIND={rm:'r',leads:'l',cast:'c',upl:'u',pend:'p',tags:'t'};
-AL.queue=[];AL.curPick=null;AL.beeps=0;
+AL.stack=[];AL.queue=[];AL.beeps=0;
+var NTONE={upl:[660,880],cast:[880,1175],leads:[740,988],rm:[440,330],pend:[600,720],tags:[520,780]},NMAX=6;
 function setEntryBadge(tot){var e=$('spEntrySub');if(!e)return;e.innerHTML=tot>0?'<b style="color:#ff5a5a">🔔 '+tot+' novedad'+(tot===1?'':'es')+' por revisar</b> · Crear, configurar y administrar galerías':'Crear, configurar y administrar galerías colectivas y concursos.'}
 function notifyKey(p){return p.g.id+'|'+p.kind}
 function pickValue(p){var g=(AL.cur&&AL.cur[p.g.id])||p.g;return {rm:g.removals,leads:g.newLeads,cast:g.castEvents,upl:g.newUploads,pend:g.pendingPhotos,tags:g.pendingTags}[p.kind]||0}
@@ -17485,27 +17586,39 @@ function markSeenField(gid,kind,val){var m=loadSeen(),s=m[gid]||{l:0,t:0,p:0,c:0
 function startBlink(){if(AL.blinkT)return;AL.title0=document.title;var on=false;AL.blinkT=setInterval(function(){on=!on;document.title=on?'🔔 NUEVO AVISO · Tomauno':AL.title0},900)}
 function stopBlink(){if(AL.blinkT){clearInterval(AL.blinkT);AL.blinkT=0;if(AL.title0!==undefined)document.title=AL.title0}}
 function audioUnlock(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!AL.ctx)AL.ctx=new AC();if(AL.ctx.state==='suspended')AL.ctx.resume();AL.unlocked=true}catch(e){}}
-function beep(){AL.beeps++;try{if(!AL.ctx||!AL.unlocked)return;var c=AL.ctx,t=c.currentTime;[[880,0],[1175,.16]].forEach(function(x){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=x[0];g.gain.setValueAtTime(.0001,t+x[1]);g.gain.exponentialRampToValueAtTime(.25,t+x[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+x[1]+.18);o.connect(g);g.connect(c.destination);o.start(t+x[1]);o.stop(t+x[1]+.2)})}catch(e){}}
-function hideNotify(){var n=$('spNotify');if(n){n.classList.remove('on');n.innerHTML='';n.dataset.gid=''}AL.curPick=null;stopBlink()}
-function paintNotify(){
-  var pick=AL.curPick,n=$('spNotify');if(!pick||!n)return;var g=pick.g;
-  var head=pick.kind==='rm'?'🗑 <b>Una modelo pidió eliminar sus fotos</b>':pick.kind==='upl'?'📸 <b>Fotos nuevas subidas</b>':pick.kind==='cast'?'🎬 <b>Novedad en un casting</b>':pick.kind==='leads'?'🙋 <b>¡Nueva persona dijo “Soy yo”!</b>':(pick.kind==='pend'?'⏳ <b>'+g.pendingPhotos+' foto'+(g.pendingPhotos===1?'':'s')+' por aprobar</b>':'🏷 <b>Etiquetas nuevas por revisar</b>');
+function beep(kind){AL.beeps++;try{if(!AL.ctx||!AL.unlocked)return;var c=AL.ctx,t=c.currentTime,tn=NTONE[kind]||[880,1175];[[tn[0],0],[tn[1],.16]].forEach(function(x){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=x[0];g.gain.setValueAtTime(.0001,t+x[1]);g.gain.exponentialRampToValueAtTime(.25,t+x[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+x[1]+.18);o.connect(g);g.connect(c.destination);o.start(t+x[1]);o.stop(t+x[1]+.2)})}catch(e){}}
+function hideNotify(){AL.stack=[];AL.queue=[];paintNotify()}
+function notifyCardHTML(pick){
+  var g=pick.g,head=pick.kind==='rm'?'🗑 <b>Una modelo pidió ocultar o eliminar fotos</b>':pick.kind==='upl'?'📸 <b>Fotos nuevas subidas</b>':pick.kind==='cast'?'🎬 <b>Novedad en un casting</b>':pick.kind==='leads'?'🙋 <b>¡Nueva persona dijo “Soy yo”!</b>':(pick.kind==='pend'?'⏳ <b>'+g.pendingPhotos+' foto'+(g.pendingPhotos===1?'':'s')+' por aprobar</b>':'🏷 <b>Etiquetas nuevas por revisar</b>');
   var sub='Galería «'+esc(g.name)+'»'+(pick.kind==='leads'&&g.lastLead&&g.lastLead.name?' · '+esc(g.lastLead.name):'')+(pick.kind==='cast'&&g.castText?' · '+esc(g.castText):'')+(pick.kind==='rm'&&g.removalText?' · '+esc(g.removalText):'')+(pick.kind==='upl'?' · '+g.newUploads+' foto'+(g.newUploads===1?'':'s'):'');
-  n.innerHTML='<button class="x" type="button" data-nx="1" aria-label="Cerrar">✕</button>'+head+'<small>'+sub+' · tocá para verlo</small>'+(AL.queue.length?'<small class="q">+'+AL.queue.length+' aviso'+(AL.queue.length===1?'':'s')+' más en espera</small>':'');
-  n.dataset.gid=g.id;n.dataset.tab=pick.kind;n.dataset.name=g.name;n.classList.add('on');
+  return '<div class="nt k-'+pick.kind+'" data-k="'+pick.kind+'" data-gid="'+esc(g.id)+'" data-name="'+esc(g.name)+'"><button class="x" type="button" data-nx="1" aria-label="Cerrar">✕</button>'+head+'<small>'+sub+' · tocá para verlo</small></div>';
 }
-function nextNotify(){var p=AL.queue.shift();if(!p){hideNotify();return}AL.curPick=p;paintNotify();beep();startBlink()}
+function paintNotify(){
+  var n=$('spNotify');if(!n)return;
+  if(!AL.stack.length){n.classList.remove('on');n.innerHTML='';stopBlink();return}
+  n.innerHTML=AL.stack.map(notifyCardHTML).join('')+(AL.queue.length?'<div class="nt-more">+'+AL.queue.length+' aviso'+(AL.queue.length===1?'':'s')+' más</div>':'');
+  n.classList.add('on');startBlink();
+}
 function showNotify(pick){
-  var k=notifyKey(pick);
-  if(AL.curPick&&notifyKey(AL.curPick)===k){AL.curPick=pick;paintNotify();return}
-  for(var i=0;i<AL.queue.length;i++){if(notifyKey(AL.queue[i])===k){AL.queue[i]=pick;return}}
-  AL.queue.push(pick);if(!AL.curPick)nextNotify();else paintNotify();
+  var k=notifyKey(pick),i,v=pickValue(pick);pick.val=v;
+  for(i=0;i<AL.stack.length;i++)if(notifyKey(AL.stack[i])===k){var inc=v>(AL.stack[i].val||0);AL.stack[i]=pick;paintNotify();if(inc)beep(pick.kind);return}
+  for(i=0;i<AL.queue.length;i++)if(notifyKey(AL.queue[i])===k){AL.queue[i]=pick;return}
+  beep(pick.kind);
+  if(AL.stack.length<NMAX)AL.stack.push(pick);else AL.queue.push(pick);
+  paintNotify();
 }
-function ackNotify(){var p=AL.curPick;if(p)markSeenField(p.g.id,p.kind,pickValue(p));hideNotify();nextNotify()}
+function ackNotify(key){
+  for(var i=0;i<AL.stack.length;i++)if(notifyKey(AL.stack[i])===key){var p=AL.stack[i];markSeenField(p.g.id,p.kind,pickValue(p));AL.stack.splice(i,1);break}
+  while(AL.stack.length<NMAX&&AL.queue.length)AL.stack.push(AL.queue.shift());
+  paintNotify();
+}
 function markSeenFor(gid,kinds){
   var c=AL.cur&&AL.cur[gid],ks=kinds||['rm','leads','cast','upl','pend','tags'];
   if(c){var m=loadSeen(),s=m[gid]||{l:0,t:0,p:0,c:0,u:0,r:0},cc={rm:c.removals,leads:c.newLeads,cast:c.castEvents,upl:c.newUploads,pend:c.pendingPhotos,tags:c.pendingTags};ks.forEach(function(k){s[NKIND[k]]=cc[k]||0});m[gid]=s;saveSeen(m)}
-  AL.queue=AL.queue.filter(function(p){return !(p.g.id===gid&&ks.indexOf(p.kind)>=0)});if(AL.curPick&&AL.curPick.g.id===gid&&ks.indexOf(AL.curPick.kind)>=0){hideNotify();nextNotify()}else if(AL.curPick)paintNotify();
+  var keep=function(p){return !(p.g.id===gid&&ks.indexOf(p.kind)>=0)};
+  AL.stack=AL.stack.filter(keep);AL.queue=AL.queue.filter(keep);
+  while(AL.stack.length<NMAX&&AL.queue.length)AL.stack.push(AL.queue.shift());
+  paintNotify();
 }
 async function pollAlerts(){
   if(!isAdm()||AL.busy)return;AL.busy=true;
@@ -17518,7 +17631,7 @@ async function pollAlerts(){
     [['rm','r','removals'],['leads','l','newLeads'],['cast','c','castEvents'],['upl','u','newUploads'],['pend','p','pendingPhotos'],['tags','t','pendingTags']].forEach(function(o){gs.forEach(function(g){var s=ns[g.id]||{};if((g[o[2]]||0)>(s[o[1]]||0))showNotify({kind:o[0],g:g})})});
   }catch(e){}finally{AL.busy=false}
 }
-function startAlerts(){if(AL.timer||!isAdm())return;AL.timer=setInterval(pollAlerts,60000);setTimeout(pollAlerts,3500)}
+function startAlerts(){if(AL.timer||!isAdm())return;AL.timer=setInterval(pollAlerts,20000);setTimeout(pollAlerts,3500)}
 /* ---------- campos internos: que el celular no los ofrezca guardar ni autocompletar ---------- */
 function hardenField(i){
   if(!i||i.__h||!i.setAttribute)return;i.__h=1;var t=String(i.type||'').toLowerCase();if(t==='checkbox'||t==='file'||t==='radio')return;
@@ -17859,7 +17972,7 @@ function bind(){
     var b=e.target.closest('[data-vact]');if(!b)return;e.stopPropagation();var a=b.dataset.vact;
     if(a==='vote')toggleVote(p);else if(a==='dl')downloadPhoto(p,b);else if(a==='share')shareSheet(p);
     else if(a==='hide')hidePhoto(p);else if(a==='show')showPhoto(p);else if(a==='hideauthor')hideAuthorAll(p);
-    else if(a==='tags'){if(tagPanelOpen())closeTagPanel();else openTagPanel()}else if(a==='lead')openLead(p);else if(a==='cpick'){var cs2=castSt(p.photographerId);if(cs2.mine)proUnpick(String(p.photographerId));else proPick(String(p.photographerId))}else if(a==='del')deletePhoto(p);else if(a==='cover')setCover(p);else if(a==='editau')editAuthor(p);else if(a==='sel')toggleSel(p);else if(a==='aprv')approvePhotos([p.id],'approve');else if(a==='rejt')approvePhotos([p.id],'reject');
+    else if(a==='tags'){if(tagPanelOpen())closeTagPanel();else openTagPanel()}else if(a==='lead')openLead(p);else if(a==='rmphoto')requestPhotoHide(p);else if(a==='cpick'){var cs2=castSt(p.photographerId);if(cs2.mine)proUnpick(String(p.photographerId));else proPick(String(p.photographerId))}else if(a==='del')deletePhoto(p);else if(a==='cover')setCover(p);else if(a==='editau')editAuthor(p);else if(a==='sel')toggleSel(p);else if(a==='aprv')approvePhotos([p.id],'approve');else if(a==='rejt')approvePhotos([p.id],'reject');
   });
   $('spTagP').addEventListener('click',tagPanelClick);
   var vst=$('spVStage');
@@ -17948,7 +18061,8 @@ function handleAct(a,el,e){
     case 'lbclose':closeLayer('spLb');break;
     case 'lbprev':lbStep(-1);break;
     case 'lbnext':lbStep(1);break;
-    case 'lbview':var _it=LB.list[LB.i];closeLayer('spLb');if(_it)castGoPhotos(_it.pid);break;
+    case 'lbview':var _it=LB.list[LB.i];closeLayer('spLb');if(_it){if(LB.src==='pro'){var _m=CAST.view.models.filter(function(x){return x.pid===_it.pid})[0];closeLayer('spCastPro');S.castBack={kind:'pro',title:CAST.view.casting.title};showBackBar();S.q=_m?_m.name:'';var _si=$('spSearch');if(_si)_si.value=S.q;renderGrid();$('spGallery').scrollTop=0}else castGoPhotos(_it.pid)}break;
+    case 'lbpick':(async function(){var _i2=LB.list[LB.i];if(!_i2)return;var _mm=CAST.view.models.filter(function(x){return x.pid===_i2.pid})[0];try{if(_mm&&_mm.mine)await proUnpick(_i2.pid);else await proPick(_i2.pid)}catch(e){}lbPaint()})();break;
     case 'cadmclose':closeLayer('spCastAdm');break;
     case 'cproclose':closeLayer('spCastPro');break;
     case 'share':if(S.gallery)openShare(S.gallery);break;
@@ -18020,8 +18134,10 @@ function init(){
   detectOG();hardenAll();['spGallery','spAdmin','spConfig','spUpload','spLead','spInbox','spShare','spDialog','spStory','spPeople','spModF'].forEach(function(id){var el=$(id);if(el&&window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('input,textarea,select'))hardenField(n);else hardenAll(n)}})})}).observe(el,{childList:true,subtree:true})});
   ['pointerdown','touchstart','keydown','click'].forEach(function(ev){document.addEventListener(ev,audioUnlock,{capture:true,passive:true})});
   ['spCast','spCastAdm'].forEach(function(id){var el=$(id);if(el&&window.MutationObserver){applyTips(el);new MutationObserver(function(){applyTips(el)}).observe(el,{childList:true,subtree:true})}});
+  document.addEventListener('dblclick',function(e){if(e.target&&e.target.id==='spLbImg')lbZoom(e)});
+  document.addEventListener('mousemove',function(e){var im=$('spLbImg');if(!im||!im.classList.contains('zoomed'))return;var r=im.parentNode.getBoundingClientRect();im.style.transformOrigin=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'% '+Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%'});
   document.addEventListener('keydown',function(e){if(!isOpen('spLb'))return;if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);else if(e.key==='Escape')closeLayer('spLb')});
-  $('spNotify').addEventListener('click',function(e){var n=this,id=n.dataset.gid,tab=n.dataset.tab||'',nm=n.dataset.name||'';if(e.target.closest('[data-nx]')){ackNotify();return}if(!id)return;ackNotify();if(tab==='cast'){openGallery(id,{fromAdmin:true}).then(function(){openCast()})}else if(tab==='upl'){checkUnread().then(function(){openNew()})}else openInbox(findAdm(id)||{id:id,name:nm},tab||'tags')});
+  $('spNotify').addEventListener('click',function(e){var card=e.target.closest('.nt');if(!card)return;var id=card.dataset.gid,tab=card.dataset.k,nm=card.dataset.name||'',key=id+'|'+tab;if(e.target.closest('[data-nx]')){ackNotify(key);return}ackNotify(key);if(tab==='cast'){openGallery(id,{fromAdmin:true}).then(function(){openCast()})}else if(tab==='upl'){checkUnread().then(function(){openNew()})}else openInbox(findAdm(id)||{id:id,name:nm},tab||'tags')});
   secretField($('spuKey'),true);var pw=$('spcPass');if(pw){secretField(pw,false);pw.setAttribute('autocomplete','off');pw.setAttribute('data-lpignore','true');pw.setAttribute('data-1p-ignore','true');pw.setAttribute('data-form-type','other');pw.name='tomauno_code_'+Math.random().toString(36).slice(2)}
   $('splRole').innerHTML=LEAD_ROLES.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');
   ensureHome();syncEntry();injectPin();bind();stamp();if(!window.__quickCast)refreshHome();
