@@ -13978,7 +13978,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V274</div>
+<div id="v110Version">TOMAUNO FOTOS · V275</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -14810,6 +14810,37 @@ document.addEventListener('click',function(){setTimeout(kick,100)},true);
       if(window.luxAlert)window.luxAlert('ERROR','No se pudieron cargar los álbumes: '+(e.message||e));
     }
   });
+})();
+</script>
+
+<!-- TOMAUNO V275 · álbumes de venta: nombre ya escrito al crear + copiar mensaje para WhatsApp -->
+<script id="tomauno-v275">
+(function(){
+  'use strict';
+  var albumId='';
+  function E(i){return document.getElementById(i)}
+  /* #miniToast era solo un <div>: nadie lo mostraba, por eso varios avisos (copiar link, alias, etc.) parecían botones muertos */
+  if(typeof window.miniToast!=='function'){window.miniToast=function(msg){var t=document.getElementById('miniToast');if(!t)return;t.textContent=String(msg||'');t.style.zIndex='2147483600';t.style.display='block';clearTimeout(window.__toastTimer2);window.__toastTimer2=setTimeout(function(){t.style.display='none'},2600)}}
+  function say(t){window.miniToast(t)}
+  var prev=window.v109Open;
+  if(typeof prev==='function')window.v109Open=function(id){
+    albumId=String(id||'');
+    var typed=id?'':String((E('v91GroupName')&&E('v91GroupName').value)||'').trim();
+    var r=prev.apply(this,arguments);
+    if(typed)[60,400].forEach(function(ms){setTimeout(function(){var n=E('v109Name');if(n&&!String(n.value||'').trim()){n.value=typed;try{n.dispatchEvent(new Event('input',{bubbles:true}))}catch(e){}}},ms)});
+    return r;
+  };
+  var ap=window.apiPost;
+  if(typeof ap==='function')window.apiPost=function(d){var p=ap.apply(this,arguments);try{if(d&&d.action==='createAlbumV109'&&p&&p.then)p.then(function(x){if(x&&x.bridgeId)albumId=String(x.bridgeId)},function(){})}catch(e){}return p};
+  window.v109CopyLink=function(){
+    if(!albumId){if(window.luxAlert)luxAlert('GUARDÁ PRIMERO','Guardá el álbum antes de copiar su enlace.');return}
+    var nm=E('v109Name')?String(E('v109Name').value||'').trim():'';
+    var link='https://tomaunofotografias.vercel.app/a/'+encodeURIComponent(albumId)+'?v=2';
+    var msg='📸 *Fotos de «'+(nm||'tu álbum')+'»* ya disponibles\n✨ Mirá y elegí tus fotografías acá 👇\n'+link+'\n\n_Tomauno Está con Vos_ 💛';
+    function done(){say('✓ Mensaje copiado: pegalo en WhatsApp');var b=document.querySelector('[onclick*="v109CopyLink"]');if(b){var t=b.getAttribute('data-t0')||b.textContent;b.setAttribute('data-t0',t);b.textContent='✓ COPIADO';setTimeout(function(){b.textContent=t},2200)}}
+    function fb(){var ta=document.createElement('textarea');ta.value=msg;ta.style.cssText='position:fixed;left:-999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(done,fb);else fb();
+  };
 })();
 </script>
 <style id="tomauno-sp-css">
@@ -15883,7 +15914,7 @@ a.sp-wa:hover{transform:scale(1.2)}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V274';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V275';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -15892,7 +15923,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=274,SRV={v:null,warned:false};
+var SRV_MIN=275,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
