@@ -1,5 +1,5 @@
 /**
- * TOMAUNO · Vista previa (Open Graph) de cada ÁLBUM DE VENTA  ·  v1
+ * TOMAUNO · Vista previa (Open Graph) de cada ÁLBUM DE VENTA  ·  v2 (V275)
  *
  *  - Link de álbum:  https://tomaunofotografias.vercel.app/a/<ID>   → WhatsApp / Instagram muestran el NOMBRE y la
  *    descripción de ESE álbum (con la imagen general de Tomauno hasta que los álbumes tengan portada).
@@ -9,7 +9,7 @@
  */
 const APPS = 'https://script.google.com/macros/s/AKfycbznf-yPUwLZADidp01088eRXnJ4KRvV5wm_bb1cd72DObX9jcmpa7thI2VMhl1DQjZ9/exec';
 const SITE = 'https://tomaunofotografias.vercel.app';
-const FALLBACK_IMG = 'https://i.imgur.com/4lcJyes.png';
+const FALLBACK_IMG = SITE + '/og-tomauno.jpg';
 const BOTS = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|pinterest|skypeuripreview|googlebot|bingbot|embedly|vkshare|iframely|redditbot|applebot|viber|signal|mastodon|bluesky|imessage/i;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,7 +19,7 @@ async function getPreview(id) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 9000);
   try {
-    const r = await fetch(APPS + '?action=albumPreviewV259&id=' + encodeURIComponent(id), { signal: ctl.signal, redirect: 'follow' });
+    const r = await fetch(APPS + '?action=albumPreviewV275&id=' + encodeURIComponent(id), { signal: ctl.signal, redirect: 'follow' });
     const j = await r.json();
     return j && j.success ? j : null;
   } catch (e) { return null; } finally { clearTimeout(t); }
@@ -31,10 +31,11 @@ module.exports = async (req, res) => {
   if (!id) { res.statusCode = 302; res.setHeader('Location', '/'); return res.end(); }
   const dest = '/?album=' + encodeURIComponent(id);
   const ua = String((req.headers && req.headers['user-agent']) || '');
-  if (!BOTS.test(ua)) {
+  if (!BOTS.test(ua) && String(q.debug || '') !== '1') {
     res.statusCode = 302; res.setHeader('Location', dest); res.setHeader('Cache-Control', 'no-store');
     return res.end();
   }
+  const t0 = Date.now();
   const pv = await getPreview(id);
   let title, desc;
   if (!pv) { title = 'Tomauno Fotografías · Álbum'; desc = 'Mirá y elegí tus fotografías. Tomauno Está con Vos.'; }
@@ -45,7 +46,20 @@ module.exports = async (req, res) => {
   const host = (req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || SITE.replace('https://', '');
   const base = /localhost|127\.0\.0\.1/.test(host) ? 'http://' + host : 'https://' + host;
   const shareUrl = base + '/a/' + encodeURIComponent(id);
-  const img = FALLBACK_IMG;
+  let img = FALLBACK_IMG, cover = '';
+  if (pv && pv.fileId && !pv.protectedAlbum) {
+    cover = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(pv.fileId) + '=w1200-h630-c';
+    try {
+      const c2 = new AbortController(); const tt = setTimeout(() => c2.abort(), 4000);
+      const hr = await fetch(cover, { method: 'GET', headers: { Range: 'bytes=0-1023' }, signal: c2.signal, redirect: 'follow' });
+      clearTimeout(tt);
+      if (hr.ok && /^image\//i.test(hr.headers.get('content-type') || '')) img = cover;
+    } catch (e) { /* queda la imagen de la web */ }
+  }
+  if (String(q.debug || '') === '1') {
+    res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store');
+    return res.end(JSON.stringify({ id, ms: Date.now() - t0, preview: pv, cover, imagenUsada: img, titulo: title }, null, 2));
+  }
   const html = '<!doctype html><html lang="es"><head><meta charset="utf-8">'
     + '<title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '">'
     + '<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Tomauno Fotografías">'
