@@ -1,5 +1,5 @@
 /**
- * TOMAUNO · Vista previa (Open Graph) de cada ÁLBUM DE VENTA  ·  v2 (V275)
+ * TOMAUNO · Vista previa (Open Graph) de cada ÁLBUM DE VENTA  ·  v3 (V276)
  *
  *  - Link de álbum:  https://tomaunofotografias.vercel.app/a/<ID>   → WhatsApp / Instagram muestran el NOMBRE y la
  *    descripción de ESE álbum (con la imagen general de Tomauno hasta que los álbumes tengan portada).
@@ -38,10 +38,10 @@ module.exports = async (req, res) => {
   const t0 = Date.now();
   const pv = await getPreview(id);
   let title, desc;
-  if (!pv) { title = 'Tomauno Fotografías · Álbum'; desc = 'Mirá y elegí tus fotografías. Tomauno Está con Vos.'; }
+  if (!pv) { title = 'Tomauno Fotografías · Álbum'; desc = 'Mirá y elegí tus fotografías. ¡Tomauno Está con Vos!'; }
   else {
     title = '📷 ' + clip(pv.name || 'Álbum', 90);
-    desc = clip(pv.protectedAlbum ? 'Álbum privado: entrá con tu clave para ver tus fotos. Tomauno Está con Vos.' : (pv.description || 'Mirá y elegí tus fotografías. Tomauno Está con Vos.'), 160);
+    desc = clip(pv.protectedAlbum ? 'Álbum privado: entrá con tu clave para ver tus fotos. ¡Tomauno Está con Vos!' : (pv.description || 'Mirá y elegí tus fotografías. ¡Tomauno Está con Vos!'), 160);
   }
   const host = (req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || SITE.replace('https://', '');
   const base = /localhost|127\.0\.0\.1/.test(host) ? 'http://' + host : 'https://' + host;

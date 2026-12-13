@@ -1,5 +1,5 @@
 /**
- * TOMAUNO · Vista previa (Open Graph) de cada galería especial  ·  v2
+ * TOMAUNO · Vista previa (Open Graph) de cada galería especial  ·  v3 (V276)
  *
  *  - Link de galería:  https://tomaunofotografias.vercel.app/g/<ID>   → WhatsApp / Instagram / Telegram muestran la
  *    PORTADA, el nombre y la descripción de ESA galería (también si es privada; nunca la de una galería "para modelos").
@@ -12,7 +12,7 @@
  */
 const APPS = 'https://script.google.com/macros/s/AKfycbznf-yPUwLZADidp01088eRXnJ4KRvV5wm_bb1cd72DObX9jcmpa7thI2VMhl1DQjZ9/exec';
 const SITE = 'https://tomaunofotografias.vercel.app';
-const FALLBACK_IMG = 'https://i.imgur.com/4lcJyes.png';
+const FALLBACK_IMG = SITE + '/og-tomauno.jpg';   // V276: imagen propia (ya no imgur, que WhatsApp bloquea)
 const BOTS = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|pinterest|skypeuripreview|googlebot|bingbot|embedly|vkshare|iframely|redditbot|applebot|viber|signal|mastodon|bluesky|imessage/i;
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
   if (q.ping === '1') {                                   // la web de Tomauno pregunta si esta función está instalada
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
-    return res.end(JSON.stringify({ ok: true, v: 2 }));
+    return res.end(JSON.stringify({ ok: true, v: 3 }));
   }
   const id = String(q.id || q.especial || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
   if (!id) { res.statusCode = 302; res.setHeader('Location', '/'); return res.end(); }
@@ -86,7 +86,7 @@ module.exports = async (req, res) => {
     + '<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Tomauno Fotografías">'
     + '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '">'
     + '<meta property="og:url" content="' + esc(shareUrl) + '">'
-    + '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:secure_url" content="' + esc(img) + '">'
+    + '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200"><meta property="og:image:secure_url" content="' + esc(img) + '">'
     + '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(title) + '">'
     + '<meta name="twitter:description" content="' + esc(desc) + '"><meta name="twitter:image" content="' + esc(img) + '">'
     + '<link rel="canonical" href="' + esc(shareUrl) + '"><meta http-equiv="refresh" content="0;url=' + esc(dest) + '"></head>'
