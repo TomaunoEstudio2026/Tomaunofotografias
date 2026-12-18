@@ -13998,7 +13998,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V312</div>
+<div id="v110Version">TOMAUNO FOTOS · V314</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16149,6 +16149,26 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .eye-w>input.tmn-secret:not(.eye-hide),#inputPass:not(.eye-hide){-webkit-text-security:none!important;text-security:none!important}
 .eye-w>input.eye-hide,#inputPass.eye-hide{-webkit-text-security:disc!important;text-security:disc!important}
 .eye-w:has(>input[style*="display: none"])>.eye-b{display:none}
+
+#spVImg.hid{filter:blur(10px) brightness(.55)}
+.sp-vcnt{font:700 12px Montserrat,Arial;color:#fff;align-self:center;padding:0 6px;opacity:.9}
+.sp-ib[data-vact=tags]{color:#ffd400!important;border-color:#ffd400!important}
+.sp-ib[data-vact=tags] *{color:inherit}
+.sp-tagp .rth{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;max-height:200px;overflow:auto;margin:8px 0;scrollbar-width:none}
+.sp-tagp .rth::-webkit-scrollbar{display:none}
+.sp-tagp .rth button{position:relative;padding:0;border:2px solid #333;border-radius:8px;overflow:hidden;aspect-ratio:1;background:#111;cursor:pointer}
+.sp-tagp .rth button img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-tagp .rth button.on{border-color:#e5001a}
+.sp-tagp .rth button.on:after{content:'✓';position:absolute;right:2px;top:2px;background:#e5001a;color:#fff;border-radius:50%;width:16px;height:16px;font-size:11px;line-height:16px;text-align:center}
+.sp-tagp .rth button i{position:absolute;left:2px;bottom:2px;font:700 9px Montserrat;background:rgba(0,0,0,.7);color:#fff;padding:0 3px;border-radius:4px;font-style:normal}
+.sp-credits .cr1 .sp-btn{flex:none;height:24px;min-height:0;padding:0 8px;font-size:10px}
+.crd h4{margin:10px 0 3px;font:800 12px Montserrat;color:#fff}.crd div{font-size:13px;color:#ddd;line-height:1.5}.crd a{color:#ff6b7a}
+
+.cfg-h{font:800 11px Montserrat,Arial;letter-spacing:.08em;color:#ff4a4a;margin:14px 0 4px;border-bottom:1px solid #232326;padding-bottom:3px}
+.cfg-col{display:grid;grid-template-columns:1fr;gap:6px;max-width:260px}
+.cfg-n input{max-width:110px}.cfg-n label:first-child input{max-width:none}
+.mc-bd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.mc-bg{font:700 11px Montserrat,Arial;color:#fff;background:#1b1b1f;border:1px solid #ffd400;border-radius:999px;padding:4px 10px}
+.sp-grid2.g3.cfg-n{grid-template-columns:1fr 110px 130px;align-items:end}.cfg-n .sp-field{display:flex;flex-direction:column;gap:4px;margin:0}.cfg-n input{max-width:none!important;width:100%}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16186,41 +16206,53 @@ body:has(#spViewer.open) #spPendTab{display:none}
   <button type="button" class="sp-btn" id="spcPaste" data-act="cpaste" style="display:none"></button>
   <label class="sp-field">Nombre del evento<input id="spcName" placeholder="Ej. Encuentro de Fotógrafos 2026" maxlength="120"></label>
   <label class="sp-field">Descripción<textarea id="spcDesc" rows="2" placeholder="Descripción que verá el público"></textarea></label>
-  <label class="sp-field">Créditos / participantes (@usuarios de Instagram) — se pueden copiar y pegar en publicaciones <span id="spcCredCnt" class="sp-muted"></span><textarea id="spcCredits" rows="2" maxlength="4000" placeholder="Ej: Modelos @zamira @ana · Make up @marisol · Fotografía @javier · Producción @tomaunomodels"></textarea></label>
-  <div class="sp-grid2">
-    <label class="sp-field">Clave de carga (opcional)<input id="spcKey" placeholder="Ej. FOTOS2026" autocomplete="off"></label>
-    <label class="sp-field">Límite de almacenamiento (GB)<input id="spcLimit" type="number" min="1" step="1" value="5"></label>
-  </div>
+  <label class="sp-field">Casting de esta producción (opcional) — arma los créditos completos y las sugerencias al etiquetar. Solo lo ves vos <select id="spcCasting"><option value="">— ninguno —</option></select></label>
+  <label class="sp-field">Créditos principales (salen en todas las fotos) (@usuarios de Instagram) — se pueden copiar y pegar en publicaciones <span id="spcCredCnt" class="sp-muted"></span><textarea id="spcCredits" rows="2" maxlength="4000" placeholder="Ej: Modelos @zamira @ana · Make up @marisol · Fotografía @javier · Producción @tomaunomodels"></textarea></label>
+  <div class="cfg-h">GENERAL</div>
   <div class="sp-checks">
     <label title="Sin contraseña. Si lo apagás, la galería es privada."><input id="spcPub" type="checkbox" checked> Acceso público</label>
     <label title="Botones ❤️ 👏 👍"><input id="spcReact" type="checkbox" checked> Reacciones</label>
-    <label title="Activa la votación"><input id="spcContest" type="checkbox"> Concurso</label>
-    <label title="En el concurso, una modelo registrada en este celular no puede votar sus propias fotos"><input id="spcNoSelf" type="checkbox"> No votar fotos propias</label>
-    <label title="Muestra a tus clientes un panel «Encontrá tus fotos» con las marcas que hiciste (por ejemplo el nombre de cada chico), para que toquen y vean solo sus fotos. Tus notas privadas nunca se muestran"><input id="spcMarksPub" type="checkbox"> Panel «Encontrá tus fotos» (marcas)</label>
-    <label class="sp-field" title="Opcional. Si ponés una clave, quien la tenga (por ejemplo la directora) puede poner nombres a las fotos desde el botón 🔑 MARCAS, sin ser administrador. Pasasela por privado">Clave de marcas (opcional) <input id="spcMarksKey" maxlength="30" placeholder="ej. teatro2026" autocomplete="off"></label>
-    <label title="Oculta al autor hasta revelar resultados"><input id="spcHide" type="checkbox"> Ocultar autor</label>
-    <label title="Muestra la cantidad de votos mientras está abierta (requiere galería pública)"><input id="spcShow" type="checkbox"> Mostrar votos</label>
     <label title="Botón ⬇ en las fotos. El administrador siempre puede descargar."><input id="spcDl" type="checkbox"> Permitir descargas</label>
-    <label title="Permite que los fotógrafos suban"><input id="spcUp" type="checkbox" checked> Permitir subidas</label>
-    <label title="Reduce el peso de las fotos al subirlas"><input id="spcComp" type="checkbox" checked> Comprimir al subir</label>
-    <label title="Cualquiera puede etiquetar personas (modelo, make up, diseño…) en las fotos y todos las ven"><input id="spcTags" type="checkbox"> Etiquetas libres</label>
-    <label title="Las etiquetas nuevas quedan pendientes hasta que las apruebes"><input id="spcTagApr" type="checkbox" checked> Aprobar etiquetas</label>
-    <label title="Muestra las etiquetas como texto flotante sobre la foto grande"><input id="spcTagShow" type="checkbox"> Etiquetas sobre la foto</label>
-    <label title="Botón “¡Soy yo!”: la persona te deja su contacto. Solo lo ves vos."><input id="spcLeads" type="checkbox"> Botón “Soy yo!”</label>
-    <label title="Las fotos que suben otras personas quedan ocultas hasta que vos las apruebes (lo que subís vos se publica directo)"><input id="spcPhotoApr" type="checkbox" checked> Aprobar fotos antes de publicar</label>
-    <label title="Subida rápida: la persona solo escribe su nombre y toca SUBIR FOTOS (o saca una foto). No se piden Instagram, teléfono ni logo."><input id="spcQuick" type="checkbox"> Subida rápida (solo nombre)</label>
     <label title="Galería para modelos: en vez de fotógrafos, las modelos cargan sus datos (edad, altura, medidas, localidad, agencia, experiencia) y sus fotos. Solo vos ves esos datos y podés filtrar."><input id="spcModels" type="checkbox"> Galería para modelos</label>
-    <label title="Las modelos solo suben sus fotos y ven únicamente las suyas. Vos ves todo y los profesionales ven las postuladas con la clave del casting. Requiere contraseña."><input id="spcPrivM" type="checkbox"> 🔒 Privada: modelos solo suben (no ven a las demás)</label>
+    <label title="Las personas solo suben sus fotos y ven únicamente las suyas. Vos ves todo y los profesionales ven las postuladas con la clave del casting. Requiere contraseña."><input id="spcPrivM" type="checkbox"> 🔒 Privada: solo suben (no ven a los demás)</label>
   </div>
   <label class="sp-field" id="spcPassWrap" style="display:none">Contraseña de la galería privada<input id="spcPass" type="text" autocomplete="off" placeholder="Contraseña"></label>
-  <div class="sp-grid2" id="spcDates">
+  <div class="cfg-h">SUBIDAS</div>
+  <div class="sp-checks">
+    <label title="Permite que los fotógrafos suban"><input id="spcUp" type="checkbox" checked> Permitir subidas</label>
+    <label title="Las fotos que suben otras personas quedan ocultas hasta que vos las apruebes (lo que subís vos se publica directo)"><input id="spcPhotoApr" type="checkbox" checked> Aprobar fotos antes de publicar</label>
+    <label title="Reduce el peso de las fotos al subirlas"><input id="spcComp" type="checkbox" checked> Comprimir al subir</label>
+    <label title="Subida rápida: la persona solo escribe su nombre y toca SUBIR FOTOS (o saca una foto). No se piden Instagram, teléfono ni logo."><input id="spcQuick" type="checkbox"> Subida rápida (solo nombre)</label>
+  </div>
+  <div class="sp-grid2 g3 cfg-n">
+    <label class="sp-field">Clave de carga (opcional)<input id="spcKey" placeholder="Ej. FOTOS2026" autocomplete="off"></label>
+    <label class="sp-field">Almacenamiento (GB)<input id="spcLimit" type="number" min="1" step="1" value="5"></label>
+    <label class="sp-field">Máx. por archivo (MB, 5 a 25)<input id="spcMax" type="number" min="5" max="25" step="1" value="25"></label>
+  </div>
+  <label class="sp-field">Carpeta/enlace de Drive existente (opcional)<input id="spcDrive" placeholder="https://drive.google.com/drive/folders/…"></label>
+  <div class="cfg-h">CONCURSO</div>
+  <div class="sp-checks">
+    <label title="Activa la votación"><input id="spcContest" type="checkbox"> Concurso</label>
+    <label title="En el concurso, una modelo registrada en este celular no puede votar sus propias fotos"><input id="spcNoSelf" type="checkbox"> No votar fotos propias</label>
+    <label title="Muestra la cantidad de votos mientras está abierta (requiere galería pública)"><input id="spcShow" type="checkbox"> Mostrar votos</label>
+    <label title="Oculta al autor hasta revelar resultados"><input id="spcHide" type="checkbox"> Ocultar autor</label>
+  </div>
+  <div class="cfg-col" id="spcDates">
     <label class="sp-field">Inicio de votación<input id="spcStart" type="datetime-local"></label>
     <label class="sp-field">Cierre de votación<input id="spcEnd" type="datetime-local"></label>
   </div>
   <div class="sp-help">Sin fechas, la votación queda abierta hasta que reveles los resultados.</div>
-  <div class="sp-grid2">
-    <label class="sp-field">Carpeta/enlace de Drive existente (opcional)<input id="spcDrive" placeholder="https://drive.google.com/drive/folders/…"></label>
-    <label class="sp-field">Tamaño máximo por archivo (MB, 5 a 25)<input id="spcMax" type="number" min="5" max="25" step="1" value="25"></label>
+  <div class="cfg-h">ETIQUETAS Y CONTACTO</div>
+  <div class="sp-checks">
+    <label title="Cualquiera puede etiquetar personas (modelo, make up, diseño…) en las fotos y todos las ven"><input id="spcTags" type="checkbox"> Etiquetas libres</label>
+    <label title="Las etiquetas nuevas quedan pendientes hasta que las apruebes"><input id="spcTagApr" type="checkbox" checked> Aprobar etiquetas</label>
+    <label title="Muestra las etiquetas como texto flotante sobre la foto grande"><input id="spcTagShow" type="checkbox"> Etiquetas sobre la foto</label>
+    <label title="Botón “¡Soy yo!”: la persona te deja su contacto. Solo lo ves vos."><input id="spcLeads" type="checkbox"> Botón “Soy yo!”</label>
+  </div>
+  <div class="cfg-h">MARCAS</div>
+  <div class="sp-checks">
+    <label title="Muestra a tus clientes un panel «Encontrá tus fotos» con las marcas que hiciste (por ejemplo el nombre de cada chico), para que toquen y vean solo sus fotos. Tus notas privadas nunca se muestran"><input id="spcMarksPub" type="checkbox"> Panel «Encontrá tus fotos» (marcas)</label>
+    <label class="sp-field" title="Opcional. Si ponés una clave, quien la tenga (por ejemplo la directora) puede poner nombres a las fotos desde el botón 🔑 MARCAS, sin ser administrador. Pasasela por privado">Clave de marcas (opcional) <input id="spcMarksKey" maxlength="30" placeholder="ej. teatro2026" autocomplete="off"></label>
   </div>
   <div class="sp-row" style="margin-top:8px"><button type="button" class="sp-btn red" id="spcSave" data-act="csave">CREAR GALERÍA</button><button type="button" class="sp-btn" data-act="cclose">CANCELAR</button></div>
   <div class="sp-status" id="spcStatus"></div>
@@ -16327,7 +16359,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 <!-- Bandeja del ADM: etiquetas y contactos -->
 <div id="spInbox" class="sp-layer sp-modal" aria-hidden="true"><div class="sp-box">
   <div class="sp-hd"><div class="sp-title" id="spInTitle">ETIQUETAS Y CONTACTOS</div><button type="button" class="sp-btn sm" data-act="iclose">✕ CERRAR</button></div>
-  <div class="sp-row" style="margin:10px 0"><button type="button" class="sp-btn sm" id="spTabTags" data-itab="tags">🏷 ETIQUETAS</button><button type="button" class="sp-btn sm" id="spTabLeads" data-itab="leads">🙋 SOY YO</button><button type="button" class="sp-btn sm" id="spTabPh" data-itab="ph">📷 FOTÓGRAFOS</button><button type="button" class="sp-btn sm" id="spTabPend" data-itab="pend">⏳ FOTOS POR APROBAR</button><button type="button" class="sp-btn sm" id="spTabRm" data-itab="rm">🗑 BAJAS</button></div>
+  <div class="sp-row" style="margin:10px 0"><button type="button" class="sp-btn sm" id="spTabTags" data-itab="tags">🏷 ETIQUETAS</button><button type="button" class="sp-btn sm" id="spTabLeads" data-itab="leads">🙋 SOY YO</button><button type="button" class="sp-btn sm" id="spTabPh" data-itab="ph">📷 FOTÓGRAFOS</button><button type="button" class="sp-btn sm" id="spTabPend" data-itab="pend">⏳ FOTOS POR APROBAR</button><button type="button" class="sp-btn sm" id="spTabRm" data-itab="rm" title="Bajas: modelos que piden ocultar o eliminar sus fotos de esta galería">🗑 BAJAS</button></div>
   <div id="spInBody"></div>
 </div></div>
 
@@ -16483,7 +16515,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V312';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V314';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16492,7 +16524,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=312,SRV={v:null,warned:false};
+var SRV_MIN=314,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17459,16 +17491,46 @@ function sortPhotos(arr){
   return a;
 }
 function linkifyCredits(t){return esc(t).replace(/@([A-Za-z0-9._]{2,30})/g,function(m,u){return '<a href="'+igLink(u)+'" target="_blank" rel="noopener">@'+u+'</a>'}).replace(/\n/g,'<br>')}
+function crFull(){
+  var g=S.gallery||{},sc=g.creditsSrc;
+  if(sc){try{
+    var D=crData({pros:sc.pros||[],selections:(sc.models||[]).map(function(m,i){return {pid:'m'+i}}),applicants:(sc.models||[]).map(function(m,i){return {pid:'m'+i,name:m.name,instagram:m.instagram}})},sc.team||[]);
+    return {c:sc.c,t:sc.t,g:D.groups.map(function(x){return {l:x.label,e:x.emoji,r:roleKeyOf(x.label),i:x.items.map(function(it){return {n:it.name,g:it.ig}})}}),m:D.models.map(function(m){return {n:m.name,g:m.ig}})};
+  }catch(e){}}
+  try{return JSON.parse(g.creditsFull||'null')}catch(e){return null}
+}
+function crFullCount(j){var n=0;if(j){(j.g||[]).forEach(function(g){n+=g.i.length});n+=(j.m||[]).length}return n}
 function renderCredits(){
-  var el=$('spCredits'),t=String(S.gallery&&S.gallery.credits||'').trim();
-  if(!t){el.style.display='none';return}
-  el.innerHTML='<div class="cr1"><b>👥 CRÉDITOS</b><span>'+linkifyCredits(t).replace(/<br>/g,' · ')+'</span><button type="button" class="sp-ic" data-act="copycred" title="Copiar los créditos" aria-label="Copiar créditos">📋</button></div>';el.style.display='';
+  var el=$('spCredits'),t=String(S.gallery&&S.gallery.credits||'').trim(),j=crFull(),n=crFullCount(j);
+  if(!t&&!n){el.style.display='none';return}
+  el.innerHTML='<div class="cr1"><b>👥 CRÉDITOS</b><span>'+linkifyCredits(t).replace(/<br>/g,' · ')+'</span>'+(n?'<button type="button" class="sp-btn sm" data-act="fullcred" title="Ver todas las personas que participaron">VER TODOS ('+n+')</button>':'')+(t?'<button type="button" class="sp-ic" data-act="copycred" title="Copiar los créditos" aria-label="Copiar créditos">📋</button>':'')+'</div>';el.style.display='';
+}
+function crFullText(j){
+  var L=['📸 *'+(S.gallery.name||'')+'*',''];function ln(it){return it.n+((it.g||[]).length?' '+it.g.map(function(x){return '@'+x}).join(' '):'')}
+  (j.g||[]).forEach(function(g){L.push('*'+g.e+' '+g.l+':* '+g.i.map(ln).join(' · '),'')});
+  if((j.m||[]).length)L.push('*💃 Modelos:* '+j.m.map(ln).join(' · '),'');L.push('— Tomauno Estudio · @tomaunomodels');return L.join('\n');
+}
+function crFullPdf(j){
+  var e=esc;function igl(a){return (a||[]).map(function(x){return '<a href="'+e(igLink(x))+'">@'+e(x)+'</a>'}).join(' · ')}
+  var rows=(j.g||[]).map(function(g){return g.i.map(function(it,i){return '<tr><td>'+(i?'':'<b>'+g.e+' '+e(g.l)+'</b>')+'</td><td>'+e(it.n)+'</td><td>'+igl(it.g)+'</td></tr>'}).join('')}).join('');
+  var mods=(j.m||[]).map(function(m,i){return '<tr><td>'+(i?'':'<b>💃 Modelos</b>')+'</td><td>'+e(m.n)+'</td><td>'+igl(m.g)+'</td></tr>'}).join('');
+  var st='<style>table.cr{width:100%;table-layout:fixed}table.cr th:nth-child(1),table.cr td:nth-child(1){width:27%}table.cr th:nth-child(2),table.cr td:nth-child(2){width:38%}table.cr td{word-break:break-word}</style>';
+  pdfOpen(pdfShell(String(S.gallery.name||'')+' - CRÉDITOS','',st+'<h2>Equipo y modelos</h2><table class="cr"><tr><th>Rol</th><th>Nombre</th><th>Instagram</th></tr>'+rows+mods+'</table><p style="margin-top:14px;color:#666">Tomauno Estudio · <a href="https://instagram.com/tomaunomodels">@tomaunomodels</a></p>',true,true));
+}
+async function openFullCredits(){
+  var j=crFull();if(!j)return;
+  function igs(it){return (it.g||[]).map(function(x){return '<a href="'+esc(igLink(x))+'" target="_blank" rel="noopener">@'+esc(x)+'</a>'}).join(' ')}
+  function row(it){return esc(it.n)+(it.g&&it.g.length?' · '+igs(it):'')}
+  var h='<div class="crd" style="max-height:60vh;overflow:auto">'+(j.g||[]).map(function(g){return '<h4>'+g.e+' '+esc(g.l)+'</h4><div>'+g.i.map(row).join('<br>')+'</div>'}).join('')+((j.m||[]).length?'<h4>💃 Modelos</h4><div>'+j.m.map(row).join('<br>')+'</div>':'')+'</div>';
+  var r=await dlg({title:'👥 CRÉDITOS COMPLETOS',html:h,wide:true,buttons:[{t:'CERRAR',v:'no'},{t:'📄 PDF',v:'pdf'},{t:'📋 COPIAR',v:'cp',cls:'red'}]});
+  if(r.v==='cp'){await copyText(crFullText(j));toast('Créditos copiados.')}
+  if(r.v==='pdf')crFullPdf(j)
 }
 function fitSticky(){var f=$('spFilters'),t=$('spTop');if(f&&t)f.style.top=t.offsetHeight+'px'}
 function mtoolsHTML(p,at,full){
   var m=p.model||{};if(!(admView()&&S.gallery&&S.gallery.modelsMode&&p.photographerId))return '';
   function b(k,ico,tip,on){return '<button type="button" class="sp-ic'+(on?' on':'')+'" '+at+'="'+k+'" title="'+tip+'">'+(full?ico.split(' ')[0]:ico)+'</button>'}
-  return '<div class="sp-mtools">'+(m.bio?b('mbio','📖 SOBRE ELLA','Leer su presentación (Sobre ella)'):'')+(full?b('mmsg','💬','Escribirle un mensaje')+b('mnote','📝','Nota interna sobre ella (solo la ves vos)'):'')+b('mmark','⌗ MARCAR','Marcar esta foto (elegís una marca existente o creás otra)')+b('mall','👤 VER TODAS','Ver todas las fotos de esta modelo')+b('mstaff','⭐ STAFF','Modelo STAFF: de tus destacadas',m.staff)+b('mbeau','💎 BEAUTY','Rostro hermoso para beauty',m.beauty)+(full?b('mqual','🎯 CUALIDADES','Marcar cualidades de esta modelo (solo las ves vos)',!!m.qa)+b('mcmp','📄 COMPOSITE',cpHas(p.photographerId)?'Ver su composite (tiene uno guardado)':'Armar el composite de esta modelo',cpHas(p.photographerId)):'')+b('mdel','🗑 ELIMINAR MODELO','ELIMINAR MODELO: todas sus fotos y datos (pide confirmar dos veces)')+'</div>';
+  return '<div class="sp-mtools">'+((m.bio&&!full)?b('mbio','📖 SOBRE ELLA','Leer su presentación (Sobre ella)'):'')+(full?b('mmsg','💬','Escribirle un mensaje')+b('mnote','📝','Nota interna sobre ella (solo la ves vos)'):'')+b('mmark','⌗ MARCAR','Marcar esta foto (elegís una marca existente o creás otra)')+b('mall','👤 VER TODAS','Ver todas las fotos de esta modelo')+b('mstaff','⭐ STAFF','Modelo STAFF: de tus destacadas',m.staff)+b('mbeau','💎 BEAUTY','Rostro hermoso para beauty',m.beauty)+(full?b('mqual','🎯 CUALIDADES','Marcar cualidades de esta modelo (solo las ves vos)',!!m.qa)+b('mcmp','📄 COMPOSITE',cpHas(p.photographerId)?'Ver su composite (tiene uno guardado)':'Armar el composite de esta modelo',cpHas(p.photographerId)):'')+b('mdel','🗑 ELIMINAR MODELO','ELIMINAR MODELO: todas sus fotos y datos (pide confirmar dos veces)')+'</div>';
 }
 async function openMyPf(){
   var me=getMe(),g=S.gallery;if(!me||!g)return;var mine=S.photos.filter(function(p){return String(p.photographerId)===String(me.pid)&&!p.hidden&&!p.pending});
@@ -17536,7 +17598,7 @@ function cardHTML(p){
   var dl='';
   if(canDownload(p)){var dn=Number(p.downloadCount||0);dl='<button type="button" class="sp-mini dl" data-act="dl" title="Descargar foto'+(adm?' · descargada '+dn+' veces':'')+'">⬇'+(adm?'<span>'+dn+'</span>':'')+'</button>'}
   var vote='';
-  if(g.contest)vote='<button type="button" class="sp-vote'+(p.voted?' voted':'')+'" data-act="vote">'+(p.voted?'✓ VOTADO':'♥ VOTAR')+(votesVisible()?' · '+p.voteCount:'')+'</button>';
+  if(g.contest)vote='<button type="button" class="sp-vote'+(p.voted?' voted':'')+'" data-act="vote">'+(p.voted?'✓ VOTADO':'♥ VOTAR')+'</button>'+(votesVisible()?'<span class="sp-vcnt">'+p.voteCount+(p.voteCount===1?' voto':' votos')+'</span>':'');
   var award=(p.award&&(g.resultsRevealed||adm))?'<span class="sp-award">'+esc(awardLabel(p.award))+'</span>':'';
   var tl=visTags(p),pend=adm&&tl.some(function(t){return t.status==='PENDIENTE'});
   var tipTxt=shownTags(p).map(function(t){return tagText(t)+(t.status==='PENDIENTE'?' ⏳':'')}).join('\n');
@@ -17710,13 +17772,15 @@ function paintWho(p){
 function paintBar(){
   var p=S.view[S.idx],g=S.gallery,bar=$('spVBar');if(!p||!bar)return;
   var r1='',r2='',r3='',corner='';
+  var _vi=$('spVImg');if(_vi)_vi.classList.toggle('hid',!!p.hidden&&admView());
   if(g.contest){
     var st=contestState(g),can=st==='ABIERTA';
-    if(p.voted)r1+='<button type="button" class="sp-btn vote voted" data-vact="vote"'+(can?'':' disabled')+'>✓ VOTADO'+(votesVisible()?' · '+p.voteCount:'')+'</button>';
-    else if(can)r1+='<button type="button" class="sp-btn vote" data-vact="vote">♥ VOTAR'+(votesVisible()?' · '+p.voteCount:'')+'</button>';
+    if(p.voted)r1+='<button type="button" class="sp-btn vote voted" data-vact="vote"'+(can?'':' disabled')+'>✓ VOTADO</button>';
+    else if(can)r1+='<button type="button" class="sp-btn vote" data-vact="vote">♥ VOTAR</button>';
+    if(votesVisible())r1+='<span class="sp-vcnt">'+p.voteCount+(p.voteCount===1?' voto':' votos')+'</span>';
   }
-  if(canDownload(p))corner+='<button type="button" class="sp-cb" data-vact="dl" title="Descargar esta foto" aria-label="Descargar">⬇</button>';
-  corner+='<button type="button" class="sp-cb" data-vact="share" title="Compartir esta foto" aria-label="Compartir">↗</button>';
+  if(canDownload(p))corner+='<button type="button" class="sp-ib wide" data-vact="dl" title="Descargar esta foto" aria-label="Descargar">⬇ Descargar</button>';
+  corner+='<button type="button" class="sp-ib wide" data-vact="share" title="Compartir esta foto" aria-label="Compartir">↗ Compartir</button>';
   if(g.reactions)r1+=REACTS.map(function(x){var on=!!p.mine[x[0]];return '<button type="button" class="sp-btn sp-react'+(on?' on':'')+'" data-react="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+' <span>'+Number(p.reactions[x[0]]||0)+'</span></button>'}).join('');
   var tlv=shownPub(p),ib=function(k,ico,tip,cls){return '<button type="button" class="sp-ib'+(cls?' '+cls:'')+'" data-vact="'+k+'" title="'+tip+'" aria-label="'+tip+'">'+ico+'</button>'};
   if(canTag()||tlv.length)r2+='<button type="button" class="sp-ib wide'+(tagPanelOpen()?' on':'')+'" data-vact="tags" title="Etiquetas de esta foto">🏷 '+(tlv.length?tlv.length:'Etiquetar')+((admView()&&p.leads&&p.leads.length)?' · 🙋'+p.leads.length:'')+'</button>';
@@ -17727,15 +17791,15 @@ function paintBar(){
   r2+='<button type="button" class="sp-star'+(selHas(p)?' on':'')+'" data-vact="sel" title="'+(selHas(p)?'Quitar de mi selección':'Elegir esta foto (para enviarle la lista al fotógrafo)')+'" aria-label="Elegir foto">'+(selHas(p)?'★':'☆')+'</button>';
   if(admView()){
     if(p.pending)r3+='<button type="button" class="sp-ib wide red" data-vact="aprv">✓ Aprobar</button>'+ib('rejt','✕','Rechazar');
-    r3+=p.hidden?ib('show','👁','Mostrar al público')+ib('del','🗑','Eliminar para siempre (papelera de Drive)','dng'):ib('hide','🙈','Ocultar esta foto','dng');
+    r3+=(p.hidden?ib('show','👁 MOSTRAR','Mostrar al público','wide'):ib('hide','🙈','Ocultar esta foto','dng'))+ib('del','🗑','Eliminar para siempre (papelera de Drive)','dng');
     if(p.photographerId)r3+=ib('hideauthor','🚫','Ocultar todas las fotos de '+esc(String(p.author||'este autor')),'dng');
     r3+=ib('cover','📌','Usar esta foto como portada de la galería');
     if(p.photographerId)r3+=ib('editau','✏️','Corregir nombre / Instagram / WhatsApp del autor');
     if(p.photographerId&&g.modelsMode)r3+=ib('qual','🎯','Marcar cualidades de esta modelo (solo las ves vos)')+ib('cmpmk','🧩','Armar el composite de esta modelo');
-    var wn=waNum(p.whatsapp);if(p.photographerId)r3+=wn?'<a class="sp-ib" href="https://wa.me/'+wn+'" target="_blank" rel="noopener" title="Escribirle por WhatsApp">📞</a>':'<span class="sp-ib off" title="No dejó su WhatsApp">📞</span>';
+    var wn=waNum(p.whatsapp);if(p.photographerId)r3+=wn?'<a class="sp-ib" href="'+waHref(wn)+'" target="_blank" rel="noopener" title="Escribirle por WhatsApp">📞</a>'+ib('wacopy','📋','Copiar su número de WhatsApp'):'<span class="sp-ib off" title="No dejó su WhatsApp">📞</span>';
     r3+='<span class="sp-vadm" title="'+(g.contest?'Votos y descargas de esta foto (solo informativo)':'Descargas de esta foto (solo informativo)')+'">'+(g.contest?p.voteCount+'♥ · ':'')+Number(p.downloadCount||0)+'⬇</span>';
   }
-  bar.innerHTML=(corner?'<div class="sp-vcorner">'+corner+'</div>':'')+((r1||r2)?'<div class="r1">'+r1+r2+'</div>':'')+(r3?'<div class="r2">'+r3+'</div>':'');
+  bar.innerHTML=((r1||r2||corner)?'<div class="r1">'+r1+corner+r2+'</div>':'')+(r3?'<div class="r2">'+r3+'</div>':'');
 }
 function paintViewer(){
   var p=S.view[S.idx];if(!p)return;zoomReset();
@@ -17776,20 +17840,26 @@ function renderTagPanel(p,opt){
   if(can)h+='<button type="button" class="sp-btn sm'+(B==='prev'?' busy':'')+(pressedPrev?' pressed':'')+'" data-tp="prev">'+(B==='prev'?'⏳ GUARDANDO ETIQUETAS…':(pressedPrev?'✓ MISMAS QUE LA ANTERIOR':'↺ MISMAS QUE LA ANTERIOR'))+'</button><button type="button" class="sp-btn sm'+(TP.rng?' on':'')+(B==='rng'?' busy':'')+'" data-tp="rng"'+(stored.length?'':' disabled')+'>'+(B==='rng'?'⏳ APLICANDO…':'📤 APLICAR A OTRAS FOTOS…')+'</button>';
   h+='</div>';
   if(can&&TP.rng){
-    var left=S.view.length-S.idx-1;
-    h+='<div class="rng open">Aplicar las etiquetas de esta foto a las <b>próximas</b>:<div class="sp-row" style="margin-top:6px"><button type="button" class="sp-btn sm" data-tp="rngN" data-n="5">5 fotos</button><button type="button" class="sp-btn sm" data-tp="rngN" data-n="10">10 fotos</button><button type="button" class="sp-btn sm" data-tp="rngN" data-n="20">20 fotos</button>'
-      +'<span>o hasta la foto n°</span><input id="spTagTo" type="number" inputmode="numeric" min="'+(S.idx+2)+'" max="'+S.view.length+'" placeholder="'+Math.min(S.view.length,S.idx+10)+'"><button type="button" class="sp-btn sm red" data-tp="rngTo">APLICAR</button></div>'
-      +'<div class="note">Quedan '+left+' fotos después de esta. Si alguna no corresponde, podés quitarle la etiqueta después.</div></div>';
+    var nx=S.view.slice(S.idx+1,S.idx+81),sel=TP.sel||{},ns=Object.keys(sel).filter(function(k){return sel[k]}).length;
+    h+='<div class="rng open">Elegí las fotos que llevan las mismas etiquetas <small style="color:#999">(con Shift tocás una y marcás toda la tanda)</small><div class="rth">'+nx.map(function(x,i){return '<button type="button" data-tp="rsel" data-i="'+i+'" class="'+(sel[x.id]?'on':'')+'" title="Foto n° '+(S.idx+2+i)+'"><img src="'+esc(thumb(x,120))+'" alt=""><i>'+(S.idx+2+i)+'</i></button>'}).join('')+'</div>'
+      +'<div class="sp-row"><button type="button" class="sp-btn sm" data-tp="rall">TODAS</button><button type="button" class="sp-btn sm" data-tp="rnone">NINGUNA</button><button type="button" class="sp-btn sm red" data-tp="rapply"'+(ns?'':' disabled')+'>APLICAR A '+ns+'</button></div></div>';
   }
   if(can){
-    h+='<div class="tadd"><select id="spTagRole">'+ROLES.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('')+'</select><input id="spTagIn" maxlength="70" autocomplete="off" placeholder="Nombre o @usuario de Instagram"><button type="button" class="sp-btn red sm'+(B==='add'?' busy':'')+'" data-tp="add">'+(B==='add'?'⏳ GUARDANDO ETIQUETAS…':'＋ AGREGAR')+'</button></div>';
+    h+='<div class="tadd"><select id="spTagRole">'+ROLES.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('')+'</select><input id="spTagIn" list="spTagDl" maxlength="70" autocomplete="off" placeholder="Nombre o @usuario de Instagram"><datalist id="spTagDl">'+(true?peopleList().map(function(x){return '<option value="'+esc(x.v)+'"></option>'}).join(''):'')+'</datalist><button type="button" class="sp-btn red sm'+(B==='add'?' busy':'')+'" data-tp="add">'+(B==='add'?'⏳ GUARDANDO ETIQUETAS…':'＋ AGREGAR')+'</button></div>';
     if(g.tagApproval&&!adm)h+='<div class="note">Las etiquetas nuevas las revisa el administrador antes de publicarse.</div>';
   }
   if(adm&&p.leads&&p.leads.length)h+='<div class="leads"><b>🙋 PERSONAS QUE DICEN “SOY YO” ('+p.leads.length+')</b>'+p.leads.map(function(l){
     return '<div class="ld"><b>'+esc(l.name)+'</b> · '+esc(roleLabel(l.role))+(l.instagram?' · <a href="'+igLink(l.instagram)+'" target="_blank" rel="noopener">@'+esc(l.instagram)+'</a>':'')+(l.whatsapp?' · <a href="https://wa.me/'+esc(String(l.whatsapp).replace(/\D/g,''))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>';}).join('')+'</div>';
   el.innerHTML=h;
-  var ni=$('spTagIn');if(ni){ni.value=keepIn;hardenField(ni)}var nr=$('spTagRole');if(nr)nr.value=keepRole;var nt=$('spTagTo');if(nt){nt.value=keepTo;hardenField(nt)}
+  var ni=$('spTagIn');if(ni){ni.value=keepIn;hardenField(ni);ni.onchange=function(){var m=peopleList().filter(function(x){return x.v===ni.value})[0];if(m&&$('spTagRole'))$('spTagRole').value=m.role}}var nr=$('spTagRole');if(nr)nr.value=keepRole;var nt=$('spTagTo');if(nt){nt.value=keepTo;hardenField(nt)}
 }
+function peopleList(){
+  var o=[];try{var j=crFull();if(!j)return o;
+    (j.g||[]).forEach(function(g){g.i.forEach(function(it){o.push({v:it.n+(it.g&&it.g[0]?' @'+it.g[0]:''),role:g.r||'otro'})})});
+    (j.m||[]).forEach(function(it){o.push({v:it.n+(it.g&&it.g[0]?' @'+it.g[0]:''),role:'modelo'})});}catch(e){}
+  return o;
+}
+function roleKeyOf(label){var l=norm(label);return {'fotografia':'fotografia','maquillaje':'maquillaje','peinado':'peinado','estilismo':'estilismo','diseno':'diseno','produccion':'produccion','locacion':'lugar','modelos':'modelo'}[l]||'otro'}
 function parseWho(v){
   v=String(v||'').trim();if(!v)return null;
   var u=v.match(/instagram\.com\/([A-Za-z0-9._]{1,40})/i);if(u)return {instagram:u[1],name:''};
@@ -17827,15 +17897,15 @@ async function tagsFromPrev(p){
   try{var r=await addTagsReq([p.id],tagsToCopy(src));TP.pressed={pid:p.id,kind:'prev'};toast(tagsMsg(r))}catch(e){toast(e.message||e)}
   TP.busy='';if(tagPanelOpen())renderTagPanel(p);
 }
-async function tagsToNext(p,n){
+async function tagsToNext(p,n,idsIn){
   if(TP.busy)return;
-  var ids=S.view.slice(S.idx+1,S.idx+1+n).map(function(x){return x.id});
+  var ids=idsIn||S.view.slice(S.idx+1,S.idx+1+n).map(function(x){return x.id});
   if(!ids.length){toast('No hay fotos siguientes.');return}
   var tags=tagsToCopy(p);if(!tags.length){toast('Esta foto no tiene etiquetas para copiar.');return}
-  var ok=await confirmDlg('APLICAR ETIQUETAS','Vas a copiar <b>'+tags.length+'</b> etiqueta'+(tags.length===1?'':'s')+' a las <b>próximas '+ids.length+' fotos</b>.<br><small style="color:#aaa">Si alguna foto no corresponde, después le podés quitar la etiqueta.</small>','SÍ, APLICAR');
+  var ok=idsIn?true:await confirmDlg('APLICAR ETIQUETAS','Vas a copiar <b>'+tags.length+'</b> etiqueta'+(tags.length===1?'':'s')+' a las <b>próximas '+ids.length+' fotos</b>.<br><small style="color:#aaa">Si alguna foto no corresponde, después le podés quitar la etiqueta.</small>','SÍ, APLICAR');
   if(!ok)return;
   TP.busy='rng';renderTagPanel(p);
-  try{var r=await addTagsReq(ids,tags);TP.rng=false;toast(tagsMsg(r),4000)}catch(e){toast(e.message||e)}
+  try{var r=await addTagsReq(ids,tags);TP.rng=false;TP.sel={};toast(tagsMsg(r),4000)}catch(e){toast(e.message||e)}
   TP.busy='';if(tagPanelOpen())renderTagPanel(p);
 }
 async function delTag(p,id){
@@ -17861,8 +17931,14 @@ function tagPanelClick(e){
   if(a==='del')return delTag(p,b.dataset.id);
   if(a==='add')return addTagFromInput(p);
   if(a==='prev')return tagsFromPrev(p);
-  if(a==='rng'){TP.rng=!TP.rng;renderTagPanel(p);return}
-  if(a==='rngN')return tagsToNext(p,Number(b.dataset.n));
+  if(a==='rng'){TP.rng=!TP.rng;TP.sel={};TP.anc=-1;renderTagPanel(p);return}
+  if(a==='rsel'){var i=Number(b.dataset.i),nx=S.view.slice(S.idx+1,S.idx+81);TP.sel=TP.sel||{};
+    if(e.shiftKey&&TP.anc>=0){var lo=Math.min(TP.anc,i),hi=Math.max(TP.anc,i),on=!TP.sel[nx[TP.anc].id]||true;for(var k=lo;k<=hi;k++)TP.sel[nx[k].id]=true;TP.anc=i}
+    else{TP.sel[nx[i].id]=!TP.sel[nx[i].id];TP.anc=i}
+    renderTagPanel(p);return}
+  if(a==='rall'){TP.sel={};S.view.slice(S.idx+1,S.idx+81).forEach(function(x){TP.sel[x.id]=true});renderTagPanel(p);return}
+  if(a==='rnone'){TP.sel={};renderTagPanel(p);return}
+  if(a==='rapply'){var ids=Object.keys(TP.sel||{}).filter(function(k){return TP.sel[k]});if(!ids.length)return;return tagsToNext(p,0,ids)}
   if(a==='rngTo'){var to=Number(($('spTagTo')||{}).value);if(!to||to<=S.idx+1||to>S.view.length){toast('Poné un número de foto entre '+(S.idx+2)+' y '+S.view.length+'.');return}return tagsToNext(p,to-(S.idx+1))}
 }
 
@@ -18159,10 +18235,12 @@ function waNum(raw){
   return d.length>=10?d:'';
 }
 function waLink(n){var d=waNum(n);return 'https://wa.me/'+(d||String(n||'').replace(/\D/g,''))}
+function waHref(d){return isMobileUA()?'https://wa.me/'+d:'https://web.whatsapp.com/send?phone='+d}
+function waCopy(p){var d=waNum(p.whatsapp);if(!d){toast('No dejó su WhatsApp.');return}copyText(d).then(function(){toast('Número copiado: '+d+'. Pegalo en tu WhatsApp.',3500)})}
 function waBtn(p){
   if(!(admView()&&p.photographerId))return '';
   var d=waNum(p.whatsapp);
-  return d?' <a class="sp-wa" href="https://wa.me/'+d+'" target="_blank" rel="noopener" data-stop="1" title="Escribir por WhatsApp a '+esc(p.author||'')+'">📞</a>':' <span class="sp-wa off" title="Esta persona no dejó su WhatsApp">📞</span>';
+  return d?' <a class="sp-wa" href="'+waHref(d)+'" target="_blank" rel="noopener" data-stop="1" title="Escribir por WhatsApp a '+esc(p.author||'')+'">📞</a> <button type="button" class="sp-pen" data-act="wacopy" title="Copiar el número de WhatsApp (para pegarlo en tu WhatsApp Web)">📋</button>'+((p.model&&p.model.bio)?' <button type="button" class="sp-pen" data-act="mbio" title="Leer su presentación">📖</button>':''):' <span class="sp-wa off" title="Esta persona no dejó su WhatsApp">📞</span>';
 }
 function waLinkBtn(p){
   var d=waNum(p.whatsapp);
@@ -18488,18 +18566,18 @@ function openCast(){
   if(admView()&&S.gallery)markSeenFor(S.gallery.id,['cast']);
 }
 /* V258 · SELLO DE CAMBIOS: en vez de leer todo cada 10-20 s, se pregunta un sello (casi gratis) y solo se vuelven a leer los datos cuando cambió algo. */
-var ST={v:null,last:0,t:null,busy:false};
-function startStamp(){if(ST.t)return;ST.t=setInterval(stampTick,12000)}
+var STP={v:null,last:0,t:null,busy:false};
+function startStamp(){if(STP.t)return;STP.t=setInterval(stampTick,12000)}
 async function stampTick(force){
-  if(ST.busy||(document.hidden&&!force)||(S.loading&&!force))return;
+  if(STP.busy||(document.hidden&&!force)||(S.loading&&!force))return;
   var need=isAdm()||isOpen('spCast')||isOpen('spCastPro')||isOpen('spCastAdm')||isOpen('spMsg')||(isOpen('spGallery')&&S.gallery&&S.gallery.modelsMode&&!!getMe());if(!need)return;
-  ST.busy=true;
+  STP.busy=true;
   try{
-    var r=await get({action:'specialStamp'},0,8000),ch=ST.v!==null&&r&&r.stamp!==ST.v;ST.v=r&&r.stamp;
-    var due=Date.now()-ST.last>180000;if(!ch&&!due&&!force)return;ST.last=Date.now();
+    var r=await get({action:'specialStamp'},0,8000),ch=STP.v!==null&&r&&r.stamp!==STP.v;STP.v=r&&r.stamp;
+    var due=Date.now()-STP.last>180000;if(!ch&&!due&&!force)return;STP.last=Date.now();
     if(isAdm())pollAlerts();
     if(isOpen('spCast')){loadCastings();if(!isAdm())msgMeCount()}if(isOpen('spCastPro'))loadProView();if(isOpen('spCastAdm'))loadCastAdm();if(isOpen('spMsg'))loadMsg(true);if(!isAdm()&&isOpen('spGallery')&&S.gallery&&S.gallery.modelsMode&&getMe())msgMeCount();
-  }catch(e){}finally{ST.busy=false}
+  }catch(e){}finally{STP.busy=false}
 }
 function startCastPoll(){if(CAST.timer)return;CAST.timer=1;startStamp()}
 async function ensureMe(){
@@ -18780,7 +18858,7 @@ function tsNm(t){return (t.lk&&t.pid&&t.gid)?'<b class="ts-lk" data-mc="'+esc(t.
 function tsAbt(t){return t.about?(t.apid?'<small class="ts-ab ts-lk" data-mc="'+esc(t.agid)+'|'+esc(t.apid)+'" title="Ver su tarjeta">sobre '+esc(t.about)+'</small>':'<small class="ts-ab">sobre '+esc(t.about)+'</small>'):''}
 async function openModelCard(gid,pid){
   var d;try{d=await get({action:'modelCardV311',galleryId:gid,pid:pid,pin:isAdm()?PIN:''},0,12000)}catch(e){toast(e.message||'No se pudo abrir',3500);return}
-  var h='<div class="mc-w">'+(d.fid?'<img class="mc-ph" alt="" src="'+esc(thumb({fileId:d.fid},700))+'">':'')+'<div class="mc-n">'+esc(d.name)+'</div><div class="sp-muted">'+esc([d.age?d.age+' años':'',d.locality,d.province].filter(Boolean).join(' · '))+'</div>'+(d.bio?'<p class="mc-b">'+esc(d.bio)+'</p>':'<p class="mc-b sp-muted">Todavía no escribió su presentación.</p>')+'</div>';
+  var h='<div class="mc-w">'+(d.fid?'<img class="mc-ph" alt="" src="'+esc(thumb({fileId:d.fid},700))+'">':'')+'<div class="mc-n">'+esc(d.name)+'</div><div class="sp-muted">'+esc([d.age?d.age+' años':'',d.locality,d.province].filter(Boolean).join(' · '))+'</div>'+(d.bio?'<p class="mc-b">'+esc(d.bio)+'</p>':'<p class="mc-b sp-muted">Todavía no escribió su presentación.</p>')+((d.badges&&d.badges.length)?'<div class="mc-bd">'+d.badges.map(function(x){return '<span class="mc-bg" title="Insignia">'+x.e+' '+esc(x.l)+'</span>'}).join('')+'</div>':'')+'</div>';
   var r=await dlg({title:'👤 TARJETA DE PRESENTACIÓN',html:h,buttons:[{t:'CERRAR',v:'no'},{t:'📷 VER SUS FOTOS',v:'ok',cls:'red'}]});
   if(r.v!=='ok')return;
   if(S.gallery&&S.gallery.id===gid&&isOpen('spGallery')){releaseFilters();S.q=d.name;var si=$('spSearch');if(si)si.value=d.name;renderGrid();return}
@@ -20352,7 +20430,9 @@ function cfgRules(){
   $('spcHide').disabled=!con;$('spcShow').disabled=!con;
   if(!con){$('spcHide').checked=false;$('spcShow').checked=false}
   $('spcStart').disabled=!con;$('spcEnd').disabled=!con;$('spcDates').style.opacity=con?'1':'.45';
+  var upl=$('spcUp').checked;['spcPhotoApr','spcComp','spcQuick'].forEach(function(id){var e=$(id);if(e&&!upl)e.disabled=true});if($('spcNoSelf'))$('spcNoSelf').disabled=!con;
   if(pm&&pm.checked){['spcContest','spcHide','spcShow','spcTags','spcTagApr','spcTagShow','spcQuick','spcReact','spcDl','spcLeads'].forEach(function(id){var e=$(id);if(e)e.disabled=true});$('spcStart').disabled=true;$('spcEnd').disabled=true;$('spcPassWrap').style.display='block'}
+  $('spConfig').querySelectorAll('.sp-checks label').forEach(function(l){var i=l.querySelector('input');if(i)l.classList.toggle('dis',!!i.disabled)});
 }
 var CFGKEY='TOMAUNO_SP_CFGCOPY2',CFGQUIET=false;
 function cfgSaved(){try{return JSON.parse(localStorage.getItem(CFGKEY)||'null')}catch(e){return null}}
@@ -20377,6 +20457,20 @@ function cfgPaste(){
   credCnt();cfgRules();
   toast('✓ Configuración pegada desde «'+sv.from+'» ('+n+' campos). Cambiá solo lo necesario y tocá GUARDAR. (El link de Drive no se copia.)',7000);
 }
+var CLK={list:null};
+async function loadCastingOpts(sel){
+  var el=$('spcCasting');if(!el)return;
+  function fill(){el.innerHTML='<option value="">— ninguno —</option>'+(CLK.list||[]).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.title)+(c.date?' · '+esc(c.date):'')+(c.status==='CERRADO'?' (terminado)':'')+'</option>'}).join('');el.value=sel||''}
+  fill();
+  if(!CLK.list){try{var r=await get({action:'castingsForLinkV313',pin:PIN},1,20000);CLK.list=r.list||[];fill()}catch(e){}}
+}
+async function saveLinkedCredits(gid){
+  var el=$('spcCasting');if(!el)return;var cid=el.value||'',prev=(A.editing&&A.editing.castingId)||'';
+  var full='';
+  if(!cid&&!prev)return;
+  await post({action:'saveGalleryCreditsV313',pin:PIN,galleryId:gid,castingId:cid,creditsFull:full});
+  return {castingId:cid,creditsFull:'',creditsSrc:null};
+}
 function openConfig(g){
   A.editing=g||null;var v=function(id,x){$(id).value=x==null?'':x},c=function(id,x){$(id).checked=!!x};g=g||{};
   $('spcTitle').textContent=A.editing?'CONFIGURAR GALERÍA ESPECIAL':'NUEVA GALERÍA ESPECIAL';$('spcSave').textContent=A.editing?'GUARDAR CAMBIOS':'CREAR GALERÍA';
@@ -20386,6 +20480,7 @@ function openConfig(g){
   c('spcPub',isNew?true:g.isPublic);c('spcReact',isNew?true:g.reactions);c('spcContest',g.contest);c('spcHide',g.hideAuthor);c('spcShow',g.showVotes);
   c('spcDl',g.allowDownload);c('spcUp',isNew?true:g.uploadEnabled!==false);c('spcComp',isNew?true:g.compressOnUpload!==false);
   c('spcNoSelf',g.noSelfVote);c('spcMarksPub',g.marksPublic);v('spcMarksKey',g.marksKey);c('spcTags',g.tagsEnabled);c('spcTagApr',isNew?true:g.tagApproval!==false);c('spcTagShow',g.tagsOverlay);c('spcLeads',g.leadsEnabled);c('spcPhotoApr',isNew?true:g.photoApproval);c('spcQuick',g.quickUpload);c('spcModels',g.modelsMode);c('spcPrivM',g.privateModels);
+  loadCastingOpts(g.castingId||'');
   $('spcStatus').textContent='';cfgRules();cfgPasteBtn();if(!CFGQUIET)openLayer('spConfig');
 }
 function readCfg(){
@@ -20405,6 +20500,8 @@ async function saveConfig(){
   var btn=$('spcSave');btn.disabled=true;st.innerHTML='<span class="sp-hg" style="font-size:14px">⌛</span> '+(edit?'Guardando cambios…':'Creando carpeta y configuración…');
   try{
     var r=await post(Object.assign({action:edit?'updateSpecialGallery':'createSpecialGallery'},edit?{id:edit.id}:{},p));
+    var lk=null;try{lk=await saveLinkedCredits((r.gallery&&r.gallery.id)||(edit&&edit.id))}catch(e){toast('Galería guardada, pero no pude vincular el casting: '+(e.message||e),5000)}
+    if(lk){r.gallery=Object.assign({},r.gallery||{},lk)}
     var ng=Object.assign({},edit||{},p,r.gallery||{},{id:(r.gallery&&r.gallery.id)||(edit&&edit.id)});delete ng.password;
     if(!p.isPublic)ng.accessPassword=(p.password&&p.password!=='__KEEP__')?p.password:((edit&&edit.accessPassword)||ng.accessPassword||'');
     var i=A.list.findIndex(function(x){return String(x.id)===String(ng.id)});if(i>=0)A.list[i]=Object.assign({},A.list[i],ng);else A.list.unshift(ng);
@@ -20590,7 +20687,7 @@ function bind(){
     var b=e.target.closest('[data-act],[data-react]');
     if(b){e.stopPropagation();
       if(b.dataset.react){toggleReaction(p,b.dataset.react);return}
-      var a=b.dataset.act;if(a==='vote')toggleVote(p);else if(a==='showrev')showModelReviews(S.gallery.id,p.photographerId,p.author);else if(a==='hide')hidePhoto(p);else if(a==='show')showPhoto(p);else if(a==='dl')downloadPhoto(p,b);else if(a==='mkbox')mkBoxClick(p,e);else if(/^m(bio|msg|note|staff|beau|del|all|mark|qual|cmp)$/.test(a))mtoolAct(a,p);else if(a==='aprv')approvePhotos([p.id],'approve');else if(a==='rejt')approvePhotos([p.id],'reject');else if(a==='editau')editAuthor(p);else if(a==='sel')toggleSel(p);else if(a==='del')deletePhoto(p);return}
+      var a=b.dataset.act;if(a==='vote')toggleVote(p);else if(a==='showrev')showModelReviews(S.gallery.id,p.photographerId,p.author);else if(a==='hide')hidePhoto(p);else if(a==='show')showPhoto(p);else if(a==='dl')downloadPhoto(p,b);else if(a==='mkbox')mkBoxClick(p,e);else if(a==='wacopy')waCopy(p);else if(/^m(bio|msg|note|staff|beau|del|all|mark|qual|cmp)$/.test(a))mtoolAct(a,p);else if(a==='aprv')approvePhotos([p.id],'approve');else if(a==='rejt')approvePhotos([p.id],'reject');else if(a==='editau')editAuthor(p);else if(a==='sel')toggleSel(p);else if(a==='del')deletePhoto(p);return}
     if(e.target.closest('.sp-tagb'))return;
     if(e.target.closest('.ph'))openViewer(card.dataset.pid);
   });
@@ -20638,7 +20735,7 @@ function bind(){
     if(a==='qual'){var m0=p.model||{};qEditModel(p.photographerId,String(p.author||''),m0.ql,m0.qa,[{galleryId:S.gallery.id,pid:String(p.photographerId)}],function(j){qLocalSet(p.photographerId,j.split(',').filter(Boolean))});return}
     if(a==='cmpmk'){myComposite(String(p.photographerId));return}
     if(a==='vote')toggleVote(p);else if(a==='dl')downloadPhoto(p,b);else if(a==='share')shareSheet(p);
-    else if(a==='hide')hidePhoto(p);else if(a==='show')showPhoto(p);else if(a==='hideauthor')hideAuthorAll(p);
+    else if(a==='wacopy')waCopy(p);else if(a==='hide')hidePhoto(p);else if(a==='show')showPhoto(p);else if(a==='hideauthor')hideAuthorAll(p);
     else if(a==='tags'){if(tagPanelOpen())closeTagPanel();else openTagPanel()}else if(a==='lead')openLead(p);else if(a==='mark')openMark(p);else if(a==='rmphoto')requestPhotoHide(p);else if(a==='cpick'){var cs2=castSt(p.photographerId);if(cs2.mine)proUnpick(String(p.photographerId));else proPick(String(p.photographerId))}else if(a==='del')deletePhoto(p);else if(a==='cover')setCover(p);else if(a==='editau')editAuthor(p);else if(a==='mnote')noteFromPhoto(p);else if(a==='mmsg')openMsgThread(S.gallery.id,String(p.photographerId),'adm',p.author||'',false);else if(a==='sel')toggleSel(p);else if(a==='aprv')approvePhotos([p.id],'approve');else if(a==='rejt')approvePhotos([p.id],'reject');
   });
   $('spTagP').addEventListener('click',tagPanelClick);
@@ -20859,6 +20956,7 @@ function handleAct(a,el,e){
     case 'sig':storyOpenIg();break;
     case 'greload':S.mcache=null;loadPhotos({force:true,silent:true,notify:true});break;
     case 'retry':showShell(S.gallery);loadPhotos();break;
+    case 'fullcred':openFullCredits();break;
     case 'copycred':copyText(String(S.gallery.credits||'')).then(function(){toast('Créditos copiados.')});break;
     case 'sup2':scrollBatch(-1,6);break;
     case 'sdn2':scrollBatch(1,6);break;
