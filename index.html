@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V327</div>
+<div id="v110Version">TOMAUNO FOTOS · V328</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16258,6 +16258,35 @@ body:has(#spViewer.open) #spPendTab{display:none}
 
 .ov-mk{background:#ffd24a!important;color:#111!important;font-weight:800}
 #spDlgB{overflow-x:hidden}.ct-ob{overflow-x:hidden;max-width:100%}
+
+/* V328 */
+#spAlb .sp-hd.adm{padding-left:150px}@media(max-width:700px){#spAlb .sp-hd.adm{padding-left:112px}}
+.alb-hero{position:relative;overflow:hidden;border-radius:20px;margin:0 auto 18px;max-width:1300px;min-height:230px;display:flex;align-items:flex-end;background:#0a0405;isolation:isolate}
+.alb-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.35),rgba(5,5,6,.92)),var(--hb,none);background-size:cover;background-position:center 25%;z-index:-2;opacity:.9}
+.alb-hfx{position:absolute;inset:-30%;z-index:-1;background:radial-gradient(40% 40% at 25% 35%,rgba(229,9,20,.38),transparent 70%),radial-gradient(35% 35% at 78% 70%,rgba(255,255,255,.14),transparent 70%);animation:albfx 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes albfx{from{transform:translate3d(-4%,-3%,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.alb-hfx{animation:none}}
+.alb-hin{padding:26px 24px 20px;max-width:900px}
+.alb-kick{font:800 10px Montserrat,Arial;letter-spacing:.18em;color:#ff4d57;margin-bottom:6px}
+.alb-hin h1{margin:0 0 8px;font:900 clamp(26px,5vw,46px)/1.05 Montserrat,Arial;color:#fff;text-transform:uppercase;overflow-wrap:anywhere}
+.alb-ds{margin:0 0 8px;color:#e4e4e4;font-size:14px;line-height:1.5;white-space:normal}
+.alb-cr{margin:0 0 8px;color:#bbb;font-size:13px;line-height:1.5}.alb-cr a,.alb-ds a{color:#ff6b73}
+.alb-meta{font:700 11px Montserrat,Arial;color:#aaa;letter-spacing:.06em}
+.alb-ph{aspect-ratio:3/4!important}.alb-ph img{object-position:50% 22%}
+.alb-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}
+.alb-pin{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radius:50%;width:30px;height:30px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;cursor:pointer}.alb-pin:hover{background:#e50914}
+.tg{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center;padding:3px 5px;border-radius:12px;border:1px solid transparent}
+.tg-d{background:rgba(155,89,182,.13);border-color:rgba(155,89,182,.35)}.tg-b{background:rgba(52,152,219,.12);border-color:rgba(52,152,219,.33)}.tg-c{background:rgba(46,204,113,.11);border-color:rgba(46,204,113,.32)}
+.sp-onlybar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 14px 0;padding:9px 12px;border:1px solid #e50914;border-radius:12px;background:rgba(229,9,20,.1);color:#fff;font-size:13px}
+#spGrid.cmp6{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+@media(max-width:700px){#spGrid.cmp6{grid-template-columns:1fr}}
+
+.sp-grab{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.sp-grab *{cursor:grabbing!important}
+#spGallery,#spAlb{cursor:default}
+
+#spDlgB input[type=checkbox]{width:16px!important;height:16px!important;min-height:0!important;padding:0!important;margin:0!important;flex:0 0 auto;accent-color:var(--rojo,#ff0000)}
+
+.drmk-x{font-style:normal;margin-left:6px;opacity:.55;font-size:10px;padding:0 3px;border-radius:50%}.drmk-x:hover{opacity:1;background:#e50914;color:#fff}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16319,7 +16348,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
     <label class="sp-field">Máx. por archivo (MB, 5 a 25)<input id="spcMax" type="number" min="5" max="25" step="1" value="25"></label>
   </div>
   <label class="sp-field">Carpeta/enlace de Drive existente (opcional)<input id="spcDrive" placeholder="https://drive.google.com/drive/folders/…"></label>
-  <label title="Cada subcarpeta de esa carpeta de Drive se convierte en un álbum dentro de esta galería. Usalo para eventos con carpetas separadas (entrada, vals, torta…)."><input id="spcAlb" type="checkbox"> 📂 Subcarpetas como álbumes (eventos)</label>
+  <div class="sp-checks"><label title="Cada subcarpeta de esa carpeta de Drive se convierte en un álbum dentro de esta galería. Usalo para eventos con carpetas separadas (entrada, vals, torta…)."><input id="spcAlb" type="checkbox"> 📂 Habilitar subcarpetas</label></div>
   <div class="cfg-h">CONCURSO</div>
   <div class="sp-checks">
     <label title="Activa la votación"><input id="spcContest" type="checkbox"> Concurso</label>
@@ -16607,7 +16636,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V327';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V328';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16616,7 +16645,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=327,SRV={v:null,warned:false};
+var SRV_MIN=328,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -16780,6 +16809,7 @@ function personHay(p){
   (p.leads||[]).forEach(function(l){a.push(l.name,l.instagram)});
   return p.__hay=norm(a.join(' '));
 }
+function onlyOk(p){return !S.only||S.only.indexOf(String(p.id))>=0}
 function pidOk(p){return !S.pidSet||S.pidSet.indexOf(String(p.photographerId))>=0}
 function matchQ(p){if(!S.q)return true;var h=personHay(p);if(/^[\d\s+\-().]+$/.test(S.q)){var qd=S.q.replace(/\D/g,'');if(qd.length>=4)return h.indexOf(qd)>=0||(qd.length>10&&h.indexOf(qd.slice(-10))>=0)}return norm(S.q).split(' ').filter(Boolean).every(function(t){return h.indexOf(t)>=0})}
 var MASKOK=(function(){try{return !!(window.CSS&&CSS.supports&&(CSS.supports('-webkit-text-security','disc')||CSS.supports('text-security','disc')))}catch(e){return false}})();
@@ -16948,7 +16978,7 @@ async function openGallery(id,opts){
   try{
     if(c&&!opts.fresh){
       /* ya la visitaste: se abre al instante y se actualiza en segundo plano */
-      S.gallery=c.g;S.admin=adm;S.asPublic=false;S.photos=c.photos;S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.qf=null;S.pidSet=null;S.meInit='';S.meUnread=0;S.mcache=null;var _si=$('spSearch');if(_si)_si.value='';
+      S.gallery=c.g;S.admin=adm;S.asPublic=false;S.photos=c.photos;S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.qf=null;S.pidSet=null;S.only=(opts.compare&&opts.compare.length)?opts.compare.map(String):null;S.meInit='';S.meUnread=0;S.mcache=null;var _si=$('spSearch');if(_si)_si.value='';
       if(S.newSince)S.flt='new';
       showShell(c.g);if(opts.q){S.q=String(opts.q);if(_si)_si.value=S.q}renderAll();if(opts.thenCast)openCast();
       if(opts.photoId)openViewer(opts.photoId);
@@ -16967,7 +16997,7 @@ async function openGallery(id,opts){
       if(g.modelsMode&&g.__password)await probeKey(g.id,g.__password);
     }
     if(g.albumsMode&&!opts.album){wait(false);await openAlbums(g,adm);return}
-    S.gallery=g;S.admin=adm;S.asPublic=false;S.photos=[];S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.qf=null;S.pidSet=null;S.meInit='';S.meUnread=0;S.mcache=null;var _s2=$('spSearch');if(_s2)_s2.value='';
+    S.gallery=g;S.admin=adm;S.asPublic=false;S.photos=[];S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.qf=null;S.pidSet=null;S.only=(opts.compare&&opts.compare.length)?opts.compare.map(String):null;S.meInit='';S.meUnread=0;S.mcache=null;var _s2=$('spSearch');if(_s2)_s2.value='';
     showShell(g);wait(false);if(opts.thenCast)openCast();
     if(opts.q){S.q=String(opts.q);if(_s2)_s2.value=S.q;toast('⏳ Buscando las fotos de «'+S.q+'»… aguardá unos segundos, por favor',7000)}
     if(S.newSince)S.flt='new';
@@ -16984,12 +17014,14 @@ async function openGallery(id,opts){
 /* ===== V326 · álbumes (subcarpetas de Drive) ===== */
 var ALB={g:null,list:[]};
 function albCard(a){var cv=a.coverFileId?thumb({fileId:a.coverFileId},520):'';
-  return '<div class="alb-c" data-alb="'+esc(a.id)+'" title="Entrar a '+esc(a.name)+'"><div class="alb-ph">'+(cv?'<img alt="" loading="lazy" src="'+esc(cv)+'">':'<span>📂</span>')+'</div><div class="alb-nm">'+esc(a.name)+'</div><small>'+(a.count>=0&&a.count===a.count?a.count+' foto'+(a.count===1?'':'s'):'')+'</small></div>'}
+  return '<div class="alb-c" data-alb="'+esc(a.id)+'" title="Entrar a '+esc(a.name)+'"><div class="alb-ph">'+(cv?'<img alt="" loading="lazy" src="'+esc(cv)+'">':'<span>📂</span>')+(ALB.adm&&a.coverFileId?'<button type="button" class="alb-pin" data-albcov="'+esc(a.id)+'" title="Usar esta foto como portada de todo el evento">📌</button>':'')+'</div><div class="alb-nm">'+esc(a.name)+'</div><small>'+(a.count>=0&&a.count===a.count?a.count+' foto'+(a.count===1?'':'s'):'')+'</small></div>'}
+function albHero(g){var bg=g.coverFileId?thumb({fileId:g.coverFileId},900):'',tot=ALB.list.reduce(function(n,a){return n+(a.count>0?a.count:0)},0),cr=String(g.credits||'').trim(),ds=String(g.description||'').trim();
+  return '<div class="alb-hero"'+(bg?' style="--hb:url('+esc(bg)+')"':'')+'><div class="alb-hfx"></div><div class="alb-hin"><div class="alb-kick">TOMAUNO · ¡ESTÁ CON VOS!</div><h1>'+esc(g.name||'')+'</h1>'+(ds?'<p class="alb-ds">'+linkifyCredits(ds)+'</p>':'')+(cr?'<p class="alb-cr">'+linkifyCredits(cr)+'</p>':'')+'<div class="alb-meta">'+ALB.list.length+' álbum'+(ALB.list.length===1?'':'es')+(tot?' · '+tot+' fotos':'')+'</div></div></div>'}
 async function openAlbums(g,adm){
-  ALB.g=g;$('spAlbT').textContent=g.name||'Álbumes';$('spAlbL').innerHTML='<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando álbumes…</div>';openLayer('spAlb');
+  ALB.fromAdmin=!!S.fromAdmin||(ALB.gid===g.id&&!!ALB.fromAdmin);ALB.gid=g.id;ALB.g=g;ALB.adm=!!adm;try{$('spAlb').querySelector('.sp-hd').classList.toggle('adm',isAdm())}catch(e){}$('spAlbT').textContent=g.name||'Álbumes';$('spAlbL').innerHTML='<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando álbumes…</div>';openLayer('spAlb');
   try{var q={action:'specialAlbumsV326',id:g.id};if(adm)q.pin=PIN;var r=await get(q);ALB.list=r.albums||[]}catch(e){ALB.list=[];toast(e.message||'No se pudieron cargar los álbumes',4000)}
   var tot=ALB.list.reduce(function(n,a){return n+(a.count>0?a.count:0)},0);$('spAlbN').textContent=ALB.list.length+' álbum'+(ALB.list.length===1?'':'es')+(tot?' · '+tot+' fotos':'');
-  $('spAlbL').innerHTML=ALB.list.length?'<div class="alb-grid">'+ALB.list.map(albCard).join('')+'</div>':'<div class="sp-state"><span class="big">📂</span>Todavía no hay álbumes.'+(adm?'<br><small>Tocá 🔄 para buscar las subcarpetas de Drive.</small>':'')+'</div>';
+  $('spAlbL').innerHTML=albHero(g)+(ALB.list.length?'<div class="alb-grid">'+ALB.list.map(albCard).join('')+'</div>':'<div class="sp-state"><span class="big">📂</span>Todavía no hay álbumes.'+(adm?'<br><small>Tocá 🔄 para buscar las subcarpetas de Drive.</small>':'')+'</div>');
   var rb=$('spAlbR');rb.style.display=adm?'':'none'}
 async function albScan(g,op){
   g=g||ALB.g||S.gallery;if(!g)return;
@@ -17024,7 +17056,7 @@ function renderGridKeep(){
 function renderMore(add){
   var grid=$('spGrid');
   if(!add.length||!S.view.length||grid.querySelector('.sp-state')){renderGrid();return}
-  var vis=add.filter(function(p){return (!S.filter||String(p.author||'').trim()===S.filter)&&fltOK(p)&&matchQ(p)&&modelOk(p)&&pidOk(p)});
+  var vis=add.filter(function(p){return (!S.filter||String(p.author||'').trim()===S.filter)&&fltOK(p)&&matchQ(p)&&modelOk(p)&&pidOk(p)&&onlyOk(p)});
   if(!vis.length){paintCount();return}
   if(S.sort!==serverSort())S.needResort=true;
   var n0=grid.children.length;S.view=S.view.concat(vis);
@@ -17163,7 +17195,7 @@ function renderMeBar0(inFlt){
   if(S.greetG!==g.id){S.greetG=g.id;S.greetI=Math.floor(Math.random()*GR.length)}
   var _gr=GR[S.greetI%GR.length].replace('{n}',first||'linda').replace(', linda','').replace('linda, ','');
   var _pf=_rv&&_rv.pf?String(_rv.pf):'',_pic=mine.filter(function(p){return String(p.id)===_pf})[0]||mine.slice().sort(function(a,b){return String(a.date||'')<String(b.date||'')?-1:String(a.date||'')>String(b.date||'')?1:String(a.id)<String(b.id)?-1:1})[0]||mine[0];
-  el.innerHTML=(_pic?'<span class="pfw" data-act="mypf" title="Cambiar mi foto de perfil" role="button"><img alt="" src="'+esc(thumb(_pic,240))+'"><i>📷</i></span>':'<span class="nof">👤</span>')+'<div class="tx"><div class="grt"><b>'+esc(_gr)+'</b>'+(un?' <button type="button" class="sp-ib bell" data-act="mymsgs" title="Tenés '+un+' mensaje'+(un===1?'':'s')+' sin leer: tocá para leerlo" aria-label="Mensajes">🔔<b>'+un+'</b></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="mycomp" title="Tu composite: tarjeta de presentación para descargar, imprimir o compartir" aria-label="Mi composite"><span class="cmpi">📄</span><small>MI COMPOSITE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb qlb" data-act="myql" title="Sumá chances: completá tu perfil con tus cualidades y subí de nivel" aria-label="Completar mi perfil"><span class="cmpi">✨'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'':'<i class="qdot"></i>')+'</span><small>'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'MI PERFIL':'SUMÁ CHANCES')+'</small></button>':'')+' '+castBtnHtml(' xs')+'</div><small>'+mine.length+' foto'+(mine.length===1?'':'s')+' tuya'+(mine.length===1?'':'s')+(_rv&&_rv.jobs?' · 💼 '+_rv.jobs+' trabajo'+(_rv.jobs===1?'':'s')+' realizado'+(_rv.jobs===1?'':'s'):'')+(_rv&&_rv.count?' · <span role="button" data-act="myrev" title="Ver tus reseñas" style="color:#f5c518;cursor:pointer;text-decoration:underline">★ '+String(_rv.avg).replace('.',',')+' ('+_rv.count+' reseña'+(_rv.count===1?'':'s')+')</span>':'')+'</small></div>'
+  el.innerHTML=(_pic?'<span class="pfw" data-act="mypf" title="Cambiar mi foto de perfil" role="button"><img alt="" src="'+esc(thumb(_pic,240))+'"><i>📷</i></span>':'<span class="nof">👤</span>')+'<div class="tx"><div class="grt"><b>'+esc(_gr)+'</b>'+(un?' <button type="button" class="sp-ib bell" data-act="mymsgs" title="Tenés '+un+' mensaje'+(un===1?'':'s')+' sin leer: tocá para leerlo" aria-label="Mensajes">🔔<b>'+un+'</b></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="mycomp" title="Tu composite: tarjeta de presentación para descargar, imprimir o compartir" aria-label="Mi composite"><span class="cmpi">🧩</span><small>MI COMPOSITE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb qlb" data-act="myql" title="Sumá chances: completá tu perfil con tus cualidades y subí de nivel" aria-label="Completar mi perfil"><span class="cmpi">✨'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'':'<i class="qdot"></i>')+'</span><small>'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'MI PERFIL':'SUMÁ CHANCES')+'</small></button>':'')+' '+castBtnHtml(' xs')+'</div><small>'+mine.length+' foto'+(mine.length===1?'':'s')+' tuya'+(mine.length===1?'':'s')+(_rv&&_rv.jobs?' · 💼 '+_rv.jobs+' trabajo'+(_rv.jobs===1?'':'s')+' realizado'+(_rv.jobs===1?'':'s'):'')+(_rv&&_rv.count?' · <span role="button" data-act="myrev" title="Ver tus reseñas" style="color:#f5c518;cursor:pointer;text-decoration:underline">★ '+String(_rv.avg).replace('.',',')+' ('+_rv.count+' reseña'+(_rv.count===1?'':'s')+')</span>':'')+'</small></div>'
    +'<div class="bt"><button type="button" class="sp-btn sm" data-act="mepids" title="'+(own?'Ver a todos los modelos de la galería':'Volver a ver solo tus fotos')+'">'+(own?'👥 VER MODELOS':'📷 MIS FOTOS')+'</button>'
    +'<button type="button" class="sp-btn sm" data-act="testi" title="'+TIPS.testi+'">💬 TESTIMONIOS</button><button type="button" class="sp-btn sm" data-act="mydata" title="'+TIPS.mydata+'">✏️ MIS DATOS</button>'
    +'<button type="button" class="sp-btn sm'+(un?' red':'')+'" data-act="mymsgs" title="'+TIPS.mymsgs+'">'+(un?'🔔':'💬')+' MENSAJES'+(un?' · <b>'+un+'</b>':'')+'</button>'
@@ -17401,7 +17433,7 @@ function renderTools(){
   var castBtn=(na||adm||CAST.pro||CAST.key)?tb('cast','🎬 CASTINGS'+(na?' ('+na+')':''),(CAST.pro||na)?'red':''):'';
   if(g.modelsOnly&&!adm&&!CAST.key){
     if(g.uploadEnabled!==false)t.push(tb('upload','＋ SUBIR FOTOGRAFÍAS','red'));
-    if(castBtn)t.push(castBtn);t.push(tb('share','↗ COMPARTIR',''));
+    if(castBtn)t.push(castBtn);if(models&&getMe())t.push(tb('help6','🤔 AYUDAME A ELEGIR','','Marcá con ⭐ entre 2 y 6 fotos tuyas y mandáselas a Tomauno para que te ayude a elegir'));t.push(tb('share','↗ COMPARTIR',''));
         toolsOut(t,m,true);if(getMe())setTimeout(msgMeCount,60);return;
   }
   if(g.uploadEnabled!==false)t.push(tb('upload','＋ SUBIR FOTOGRAFÍAS','red'));
@@ -17410,9 +17442,10 @@ function renderTools(){
   if(models&&castBtn)t.push(castBtn);
   t.push(tb('share','↗ COMPARTIR',''));
   if(S.admin&&!g.passwordRequired&&!S.asPublic)t.push(tb('mode','👁 VER COMO PÚBLICO','','Mirar la galería como la ve el público'));
+  if(models&&!adm&&getMe())t.push(tb('help6','🤔 AYUDAME A ELEGIR','','Marcá con ⭐ entre 2 y 6 fotos tuyas y mandáselas a Tomauno para que te ayude a elegir'));
   if(!models||adm||CAST.key||CAST.pro)t.push(tb('selbox','⭐ MI SELECCIÓN ('+selCount()+')'));else m.push(tb('selbox','⭐ MI SELECCIÓN ('+selCount()+')'));
   if(models&&CAST.pro)t.push(tb('mycast','🎬 MIS ELEGIDAS ('+(CAST.view?CAST.view.models.filter(function(x){return x.mine}).length:0)+')','red'));
-  if(models&&adm){t.push(tb('mysv','💼 SERVICIOS'));var _cg=(AL.cur&&AL.cur[g.id])||{},_nr=_cg.pendRev||0,_nt=AL.tst||0;t.push(tb('revadm','⭐ RESEÑAS'+(_nr?' <b>'+_nr+'</b>':''),_nr?'red':'','Reseñas de los profesionales'+(_nr?' · '+_nr+' por aprobar':'')));t.push(tb('testi','💬 TESTIMONIOS'+(_nt?' <b>'+_nt+'</b>':''),_nt?'red':'','Testimonios sobre Tomauno'+(_nt?' · '+_nt+' por aprobar':'')));t.push(tb('cmpuse','📄 COMPOSITES'));t.push(tb('catalog','📋 CATÁLOGO','red'));t.push(tb('notes','📝 NOTAS','red'));t.push(tb('mf','🔎 FILTRAR'+(S.mf?' ●':''),S.mf?'red':''));t.push(tb('qf','🎯 CUALIDADES'+(S.qf&&S.qf.length?' ●':''),S.qf&&S.qf.length?'red':'')) }
+  if(models&&adm){t.push(tb('mysv','💼 SERVICIOS'));var _cg=(AL.cur&&AL.cur[g.id])||{},_nr=_cg.pendRev||0,_nt=AL.tst||0;t.push(tb('revadm','⭐ RESEÑAS'+(_nr?' <b>'+_nr+'</b>':''),_nr?'red':'','Reseñas de los profesionales'+(_nr?' · '+_nr+' por aprobar':'')));t.push(tb('testi','💬 TESTIMONIOS'+(_nt?' <b>'+_nt+'</b>':''),_nt?'red':'','Testimonios sobre Tomauno'+(_nt?' · '+_nt+' por aprobar':'')));t.push(tb('cmpuse','🧩 COMPOSITES'));t.push(tb('pros','🤝 PROFESIONALES','','Profesionales de la comunidad: fichas, recomendaciones y pendientes'));t.push(tb('catalog','📋 CATÁLOGO','red'));t.push(tb('notes','📝 NOTAS','red'));t.push(tb('mf','🔎 FILTRAR'+(S.mf?' ●':''),S.mf?'red':''));t.push(tb('qf','🎯 CUALIDADES'+(S.qf&&S.qf.length?' ●':''),S.qf&&S.qf.length?'red':'')) }
   if(!adm&&g.hasMarksKey&&!mkKeyV())t.push(tb('mkkey','🔑 MARCAS','','Entrar con la clave de marcas que te dieron'));
   if(mkOK()){t.push(tb('mkmode',MK.mode?'🏷 MARCANDO «'+esc(MK.mode)+'» · LISTO':'🏷 MODO MARCAR',MK.mode?'red':''));t.push('<select id="spMkSel" class="sp-sort" title="Mostrar solo las fotos con una marca"></select>')}
   if(S.admin&&!g.passwordRequired&&S.asPublic)t.push(tb('mode','🛠 VOLVER A VISTA ADM'));
@@ -17424,7 +17457,11 @@ function renderTools(){
   if(adm&&models)m.push(tb('gmark','🔒 MARCAR A LAS QUE VEO'));
   if(!ownOnly()||getMe())m.push(tb('compo','🎨 COMPOSICIÓN'));
   if(g.contest&&(adm||g.resultsRevealed))m.push(tb('podium','🏆 VER PREMIADOS'));
-  if(adm){t=t.concat(m);m=[]}else{var _keep=m.filter(function(x){return /data-act="rmreq"/.test(x)});t=t.concat(m.filter(function(x){return _keep.indexOf(x)<0}));m=_keep}
+  if(models&&adm){
+    var GRP=[['d','Diseño',['cmpuse','catalog','compo']],['b','Búsqueda y administración',['selbox','mf','qf','notes','gmark','mkmode','mkkey','mksel']],['c','Trabajo con clientes',['pros','testi','revadm','mysv']]],all=t.concat(m),gh=[];
+    GRP.forEach(function(G){var it=all.filter(function(x){var mm=/data-act="([a-z0-9]+)"/.exec(x);return (mm&&G[2].indexOf(mm[1])>=0)||(G[0]==='b'&&/id="spMkSel"/.test(x))});if(!it.length)return;all=all.filter(function(x){return it.indexOf(x)<0});gh.push('<span class="tg tg-'+G[0]+'" title="'+G[1]+'">'+it.join('')+'</span>')});
+    t=all.concat(gh);m=[];
+  }else if(adm){t=t.concat(m);m=[]}else{var _keep=m.filter(function(x){return /data-act="rmreq"/.test(x)});t=t.concat(m.filter(function(x){return _keep.indexOf(x)<0}));m=_keep}
   toolsOut(t,m,false);
   try{mkSelPaint();mkBarPaint();pmEnsure()}catch(e){}
   if(models&&!adm&&getMe())setTimeout(msgMeCount,60);
@@ -17549,10 +17586,13 @@ async function drBulkMark(){
     toast('✓ Marcas aplicadas a '+l.length,3000)}catch(e){toast(e.message||e,5000)}
   hide();drRender();
 }
+function qEmo(id){var f='';QA.concat(QB).forEach(function(g){g[1].forEach(function(i){if(i[0]===id&&!f)f=String(g[0]).split(' ')[0]})});return /^[\u2190-\uFFFF\uD800-\uDBFF]/.test(f)?f:''}
+function qDupes(ids){var by={};ids.forEach(function(i){var l=norm(qLabel(i));if(!l||l===norm(i))return;(by[l]=by[l]||[]).push(i)});var map={},n=0;Object.keys(by).forEach(function(l){var g=by[l];if(g.length<2)return;var keep=g.filter(function(i){return !/^c_/.test(i)&&!/^mk_/.test(i)})[0]||g.filter(function(i){return !/^c_/.test(i)})[0]||g[0];g.forEach(function(i){if(i!==keep)map[i]=keep});n++});return {map:map,n:n}}
+async function qApply(map,msg){try{await post({action:'qualityMergeV328',pin:PIN,map:map});DR.list.forEach(function(m){var o={},out=[];String(m.qa||'').split(',').filter(Boolean).forEach(function(x){var y=map.hasOwnProperty(x)?map[x]:x;if(y&&!o[y]){o[y]=1;out.push(y)}});m.qa=out.join(',')});if(QCUST)QCUST=QCUST.filter(function(c){return !map.hasOwnProperty(c.id)});DR.qf=null;toast(msg||'✓ Listo',3000);drRender()}catch(e){toast(e.message||e,5000)}}
 function drMkPaint(){var el=$('spDrMk');if(!el)return;var cnt={},tot=0;DR.list.forEach(function(m){var l=String(m.qa||'').split(',').filter(Boolean);if(l.length)tot++;l.forEach(function(i){cnt[i]=(cnt[i]||0)+1})});
   var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});if(!ks.length){el.style.display='none';el.innerHTML='';return}
   var cur=(DR.qf&&DR.qf.length===1)?DR.qf[0]:'',open=!!DR.mkOpen;el.style.display='';
-  el.innerHTML='<button type="button" class="tg'+(open||cur?' on':'')+'" data-drmkt="1" title="Mostrar u ocultar tus marcas privadas para filtrar (solo las ves vos)">✔ TUS MARCAS <b>'+ks.length+'</b> '+(open?'▴':'▾')+'</button>'+(open?ks.map(function(i){return '<button type="button" class="'+(cur===i?'on':'')+'" data-drmk="'+esc(i)+'" title="Ver solo las modelos con esta marca">'+esc(qLabel(i))+' <b>'+cnt[i]+'</b></button>'}).join(''):'')}
+  el.innerHTML='<button type="button" class="tg'+(open||cur?' on':'')+'" data-drmkt="1" title="Mostrar u ocultar tus marcas privadas para filtrar (solo las ves vos)">✔ TUS MARCAS <b>'+ks.length+'</b> '+(open?'▴':'▾')+'</button>'+(open?(function(){var dp=qDupes(ks);return (dp.n?'<button type="button" class="red" data-drmkmerge="1" title="Junta las marcas que se llaman igual en una sola">🧹 UNIFICAR REPETIDAS ('+dp.n+')</button>':'')})()+ks.map(function(i){var lb=qLabel(i),em=qEmo(i);return '<button type="button" class="'+(cur===i?'on':'')+'" data-drmk="'+esc(i)+'" title="Ver solo las modelos con esta marca'+(em?' ('+em+')':'')+'">'+(em?em+' ':'')+(String(lb).trim()&&lb!==i?esc(lb):'(sin nombre)')+' <b>'+cnt[i]+'</b><i class="drmk-x" data-drmkdel="'+esc(i)+'" title="Borrar esta marca de todas las modelos">✕</i></button>'}).join(''):'')}
 function drRender(){try{drChPaint()}catch(e){}try{drMkPaint()}catch(e){}
   if(DR.rev&&!DR.list.some(function(m){return m.cand}))DR.rev=false;
   var l=drFiltered(),cand=DR.list.filter(function(m){return m.cand});
@@ -17824,10 +17864,19 @@ function applyModF(){
   renderFilters();toast(S.mf?mfCount():'Filtro quitado.',5000);
 }
 function clearModF(){['spMfSex','spMfExp'].forEach(function(i){if($(i))$(i).value=''});segPaint();S.mf=null;closeLayer('spModF');renderGrid();renderTools();toast('Filtro quitado.')}
+function onlyBar(){var gr=$('spGrid');if(!gr)return;var b=$('spOnlyBar');if(!b){b=document.createElement('div');b.id='spOnlyBar';b.className='sp-onlybar';gr.parentNode.insertBefore(b,gr)}
+  var on=!!S.only;b.style.display=on?'':'none';gr.classList.toggle('cmp6',on);if(on)b.innerHTML='<span>🤔 <b>COMPARANDO '+S.only.length+' FOTO'+(S.only.length===1?'':'S')+'</b> · elegí la que más te guste</span><button type="button" class="sp-btn sm" data-act="onlyoff" title="Volver a ver todas las fotos de la galería">VER TODAS</button>'}
+function helpPick(){
+  var me=getMe();if(!me){toast('Primero entrá con tu perfil de modelo.');return}
+  selEnsure();var l=S.photos.filter(function(p){return SEL.items[p.id]&&String(p.photographerId)===String(me.pid)});
+  if(l.length<2){toast('Marcá con ⭐ entre 2 y 6 fotos tuyas (las que no te decidís) y volvé a tocar este botón.',6000);return}
+  if(l.length>6){toast('Son muchas: dejá marcadas hasta 6 fotos para comparar (ahora tenés '+l.length+').',6000);return}
+  var link=(window.TOMAUNO_SITE||'https://tomaunofotografias.vercel.app')+'/?especial='+encodeURIComponent(S.gallery.id)+'&comparar='+l.map(function(p){return encodeURIComponent(p.id)}).join(',');
+  svWa('Hola Tomauno! 👋 Soy '+(me.name||'una modelo')+'. Estoy entre estas '+l.length+' fotos y no me decido 🤔 ¿Cuál te gusta más?\n\n'+link)}
 function renderGrid(){
-  try{fltVis()}catch(e){}
+  try{fltVis()}catch(e){}try{onlyBar()}catch(e){}
   var cur=isOpen('spViewer')&&S.view[S.idx]?S.view[S.idx].id:null;
-  S.view=sortPhotos(S.photos.filter(function(p){return (!p.castOnly||admView())&&(!S.filter||String(p.author||'').trim()===S.filter)&&fltOK(p)&&matchQ(p)&&modelOk(p)&&pidOk(p)}));
+  S.view=sortPhotos(S.photos.filter(function(p){return (!p.castOnly||admView())&&(!S.filter||String(p.author||'').trim()===S.filter)&&fltOK(p)&&matchQ(p)&&modelOk(p)&&pidOk(p)&&onlyOk(p)}));
   var nT=S.photos.length;paintCount();try{hidBarPaint()}catch(e){}try{actFilt()}catch(e){}try{cpHaveLoad()}catch(e){}
   var grid=$('spGrid');
   if(!S.view.length){
@@ -17982,7 +18031,7 @@ function paintBar(){
     if(p.photographerId)r3+=ib('hideauthor','🚫','Ocultar todas las fotos de '+esc(String(p.author||'este autor')),'dng');
     r3+=ib('cover','📌','Usar esta foto como portada de la galería');
     if(p.photographerId)r3+=ib('editau','✏️','Corregir nombre / Instagram / WhatsApp del autor');
-    if(p.photographerId&&g.modelsMode)r3+=ib('qual','🎯','Marcar cualidades de esta modelo (solo las ves vos)')+ib('cmpmk','📄','Armar el composite de esta modelo (usa tus fotos ☆ elegidas de ella)');
+    if(p.photographerId&&g.modelsMode)r3+=ib('qual','🎯','Marcar cualidades de esta modelo (solo las ves vos)')+ib('cmpmk','🧩','Armar el composite de esta modelo (usa tus fotos ☆ elegidas de ella)');
     var wn=waNum(p.whatsapp);if(p.photographerId)r3+=wn?'<a class="sp-ib" href="'+waHref(wn)+'" target="_blank" rel="noopener" title="Escribirle por WhatsApp">📞</a>'+ib('wacopy','📋','Copiar su número de WhatsApp'):'<span class="sp-ib off" title="No dejó su WhatsApp">📞</span>';
     r3+='<span class="sp-vadm" title="'+(g.contest?'Votos y descargas de esta foto (solo informativo)':'Descargas de esta foto (solo informativo)')+'">'+(g.contest?p.voteCount+'♥ · ':'')+Number(p.downloadCount||0)+'⬇</span>';
   }
@@ -18336,7 +18385,7 @@ function coRender(cv){
   var F=CO_F[CO.fmt],x=cv.getContext('2d'),W=F.w,H=F.h,ims=CO.ids.map(function(i){return CO.im[i]}),n=ims.length,g=S.gallery||{};
   cv.width=W;cv.height=H;x.fillStyle='#050505';x.fillRect(0,0,W,H);x.fillStyle='#ff0000';x.fillRect(0,0,W,14);
   var name=String(CO.name||'').trim(),ig=igOf(CO.ig),m=30,big=CO.fmt==='ficha',tags=String(CO.tags||'').replace(/\s+/g,' ').trim();
-  function head(by){brand(x,W-44,by,CO.fmt==='story'?68:56,'right');T(x,'¡Está con Vos!',W-44,by+(CO.fmt==='story'?40:34),420,CO.fmt==='story'?30:25,16,'800','#fff','right');T(x,String(g.name||'').toUpperCase(),44,by-8,W-420,CO.fmt==='story'?30:26,16,'900','#fff')}
+  function head(by){T(x,String(g.name||'').toUpperCase(),44,by-8,W-88,CO.fmt==='story'?30:26,16,'900','#fff')}
   function foot(y){
     if(name)T(x,name.toUpperCase(),m+14,y,W-2*m-300,big?70:52,24,'900','#fff');
     var yy=y+(name?(big?50:42):0);
@@ -18345,6 +18394,7 @@ function coRender(cv){
     if(tags){coThin(x,tags,m+14,yy,W-2*m-300,28,15,'#bdbdbd');yy+=38}
     return yy}
   function bottom(by){
+    brand(x,W-44,by-16,CO.fmt==='story'?68:56,'right');T(x,'¡Está con Vos!',W-44,by+(CO.fmt==='story'?24:18),420,CO.fmt==='story'?30:25,16,'800','#fff','right');
     var l=coAts().concat(CO.web?[BRAND.host]:[]).join('   ');if(l)coThin(x,l,m+14,by,W/2,26,14,'#cfcfcf');
     }
   if(CO.fmt==='story'){
@@ -19161,13 +19211,13 @@ async function openCmpPanel(){
   var ms={},order=[];S.photos.forEach(function(p){if(!p.photographerId||p.hidden||p.pending||p.broken)return;var k=String(p.photographerId);if(!ms[k]){ms[k]={pid:k,name:String(p.author||''),n:0};order.push(ms[k])}ms[k].n++});
   var _sb=selByModel();order.sort(function(a,b){return ((_sb[b.pid]||[]).length?1:0)-((_sb[a.pid]||[]).length?1:0)||(have[b.pid]?1:0)-(have[a.pid]?1:0)||a.name.localeCompare(b.name,'es')});
   function row(m){var c=have[m.pid],ds=c&&c.t?new Date(c.t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'';
-    return '<div class="cp2-r" data-n="'+esc(norm(m.name))+'" data-h="'+(c?1:0)+'">'+(c?'<img alt="" loading="lazy" class="cp2-th" data-cpm="view" data-pid="'+esc(m.pid)+'" title="Tocá para ver el composite en grande" src="'+esc(thumb({fileId:c.fileId},240))+'">':'<span class="no">📄</span>')+'<div class="in"><b>'+esc(m.name)+'</b><small>'+m.n+' foto'+(m.n===1?'':'s')+(c?' · ✓ composite '+ds:' · sin composite')+((_sb[m.pid]||[]).length?' · <span style="color:#ffd24a">★ '+_sb[m.pid].length+' elegida'+(_sb[m.pid].length===1?'':'s')+'</span>':'')+'</small></div><div class="ac">'
+    return '<div class="cp2-r" data-n="'+esc(norm(m.name))+'" data-h="'+(c?1:0)+'">'+(c?'<img alt="" loading="lazy" class="cp2-th" data-cpm="view" data-pid="'+esc(m.pid)+'" title="Tocá para ver el composite en grande" src="'+esc(thumb({fileId:c.fileId},240))+'">':'<span class="no">🧩</span>')+'<div class="in"><b>'+esc(m.name)+'</b><small>'+m.n+' foto'+(m.n===1?'':'s')+(c?' · ✓ composite '+ds:' · sin composite')+((_sb[m.pid]||[]).length?' · <span style="color:#ffd24a">★ '+_sb[m.pid].length+' elegida'+(_sb[m.pid].length===1?'':'s')+'</span>':'')+'</small></div><div class="ac">'
       +''
       +(m.n>=4?'<button type="button" class="sp-btn sm '+(c?'':'red')+'" data-cpm="mk" data-pid="'+esc(m.pid)+'" title="'+(c?'Armar uno nuevo (reemplaza al anterior cuando lo guardes con COPIAR LINK)':'Armar el composite de esta modelo')+'">🧩 '+(c?'REHACER':'GENERAR')+'</button>':'<small title="Necesita al menos 4 fotos">faltan fotos</small>')
       +(c?'<button type="button" class="sp-btn sm danger" data-cpm="del" data-pid="'+esc(m.pid)+'" title="Borrar el composite guardado (va a la papelera de Drive)">🗑</button>':'')+'</div></div>'}
   var h='<div class="cp2-t"><input id="cp2Q" type="search" placeholder="🔎 Buscar modelo…" autocomplete="off"><button type="button" class="sp-btn sm" data-cpm="f" data-v="1" id="cp2F" title="Mostrar solo las que ya tienen composite">✓ CON COMPOSITE <small>'+(r.list||[]).length+'</small></button>'
     +(r.folderUrl?'<a class="sp-btn sm" href="'+esc(r.folderUrl)+'" target="_blank" rel="noopener" title="Abrir la carpeta _composites en Drive">📁 CARPETA</a>':'')+'<button type="button" class="sp-btn sm" data-cpm="use" title="Quién usó el composite y qué hizo">📊 USO</button></div><div class="cp2-l" id="cp2L">'+order.map(row).join('')+'</div>';
-  dlg({title:'📄 COMPOSITES · '+(r.list||[]).length+' guardados',html:h,wide:true,buttons:[],x:true});
+  dlg({title:'🧩 COMPOSITES · '+(r.list||[]).length+' guardados',html:h,wide:true,buttons:[],x:true});
   var box=$('spDlgB'),on=false;function flt(){var q=norm($('cp2Q').value||'');[].forEach.call(box.querySelectorAll('.cp2-r'),function(e){e.style.display=((!q||e.dataset.n.indexOf(q)>=0)&&(!on||e.dataset.h==='1'))?'':'none'})}
   $('cp2Q').addEventListener('input',flt);
   box.addEventListener('click',async function(e){var b=e.target.closest('[data-cpm]');if(!b)return;var k=b.dataset.cpm;
@@ -19183,7 +19233,7 @@ async function openCmpUse(){
   var AN={abrio:'lo abrió',pdf:'bajó PDF',img:'bajó imagen',print:'imprimió',copyimg:'copió imagen',link:'copió el link',share:'compartió'};
   var h=l.length?'<div class="cu-t"><div class="cu-r cu-h"><span>Modelo</span><span>Usos</span><span>Última vez</span><span>Qué hizo</span></div>'+l.map(function(o){var ds=o.last?new Date(o.last).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
     return '<div class="cu-r"><b>'+esc(o.name)+'</b><span>'+o.n+'</span><span>'+ds+'</span><small>'+Object.keys(o.acts).map(function(k){return esc((AN[k]||k)+' ×'+o.acts[k])}).join(' · ')+'</small></div>'}).join('')+'</div>':'<div class="sp-state"><span class="big">📄</span>Todavía nadie usó el composite.</div>';
-  dlg({title:'📄 USO DEL COMPOSITE ('+l.length+' modelos)',html:h,wide:true,buttons:[{t:'CERRAR',v:'no'}]})}
+  dlg({title:'🧩 USO DEL COMPOSITE ('+l.length+' modelos)',html:h,wide:true,buttons:[{t:'CERRAR',v:'no'}]})}
 /* V293 · testimonios de Tomauno */
 function tsNm(t){return (t.lk&&t.pid&&t.gid)?'<b class="ts-lk" data-mc="'+esc(t.gid)+'|'+esc(t.pid)+'" title="Ver su tarjeta">'+esc(t.name)+'</b>':'<b>'+esc(t.name)+'</b>'}
 function tsAbt(t){return t.about?(t.apid?'<small class="ts-ab ts-lk" data-mc="'+esc(t.agid)+'|'+esc(t.apid)+'" title="Ver su tarjeta">sobre '+esc(t.about)+'</small>':'<small class="ts-ab">sobre '+esc(t.about)+'</small>'):''}
@@ -19233,7 +19283,7 @@ async function newTestimonio(){
 function meAny(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('TOMAUNO_SP_ME_')===0){var o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.pid&&o.token){o.gid=k.slice(14);return o}}}}catch(e){}return null}
 /* ===== V324 · PROFESIONALES ===== */
 var PR={list:null,t:0,busy:false,q:'',role:''};
-var PR_ROLES=['Fotógrafo/a','Maquillador/a','Peinador/a','Estilista','Diseñador/a de moda','Estudio / Locación','Otro'];
+var PR_ROLES=['Fotógrafo/a','Maquillador/a','Estilista','Diseñador/a de moda','Asesora de Imagen','Productora','Instructora de Pasarela','Directora de agencia','Cuidados de la Piel','Cosmetóloga','Licenciada en Marketing','Nutricionista','Profe de Actuación','Psicóloga','Estudio / Locación','Otro'];
 function prElig(){var g=S.gallery;return !!(g&&g.modelsMode&&!CAST.key&&!meLoading())}
 function prMine(){try{return JSON.parse(localStorage.getItem('TOMAUNO_PRO_MINE')||'null')}catch(e){return null}}
 async function prLoad(force){
@@ -19644,7 +19694,7 @@ async function myComposite(asPid){
   var h='<div class="cs-w"><canvas id="csCv" title="Tocá una foto para cambiarla por otra tuya"></canvas>'
    +'<div class="cs-r"><label class="cs-ph"><input type="checkbox" id="csH" checked> Horizontal</label><label class="cs-ph"><input type="checkbox" id="csV"> Vertical</label><label class="cs-ph"><input type="checkbox" id="csPh"> Incluir mi teléfono</label><button type="button" class="sp-btn sm" data-cs="mix" title="Cambiar todas las fotos por otras tuyas">🔀 MEZCLAR FOTOS</button><small>Tocá una foto del composite para cambiarla.</small></div>'
    +'<div class="cs-a"><button type="button" class="sp-btn sm red" data-cs="img" title="Descargar el composite como imagen">⬇ DESCARGAR</button><button type="button" class="sp-btn sm" data-cs="pdf" title="Descargar el composite en PDF">⬇ PDF</button><button type="button" class="sp-btn sm" data-cs="print" title="Imprimir el composite">🖨 IMPRIMIR</button><button type="button" class="sp-btn sm" data-cs="share" title="Compartir el composite en Instagram, WhatsApp u otra app">📤 COMPARTIR</button><button type="button" class="sp-btn sm" data-cs="copyimg" title="Copiar la imagen para pegarla en WhatsApp">📋 COPIAR IMAGEN</button>'+(me.admin?'<button type="button" class="sp-btn sm" data-cs="copy" id="csCp" title="Guardar una copia en la carpeta _composites de Drive (no cambia el composite de la modelo)">💾 GUARDAR COPIA</button>':'<button type="button" class="sp-btn sm" data-cs="link" id="csLk" title="Copiar el link para compartir tu composite">🔗 COPIAR LINK</button>')+'</div></div>';
-  var pr=dlg({title:me.admin?'📄 COMPOSITE · '+String(d.name||''):'📄 MI COMPOSITE',html:h,wide:true,buttons:[],x:true});cmpTrack('abrio');
+  var pr=dlg({title:me.admin?'🧩 COMPOSITE · '+String(d.name||''):'🧩 MI COMPOSITE',html:h,wide:true,buttons:[],x:true});cmpTrack('abrio');
   var box=$('spDlgB');cmpPaint();
   var cv=$('csCv');
   if(cv)cv.addEventListener('click',function(e){var rc=cv.getBoundingClientRect(),L=cmpLayout(CMP.v),x=(e.clientX-rc.left)/rc.width*L.W,y=(e.clientY-rc.top)/rc.height*L.H;for(var n=0;n<L.R.length;n++){var r=L.R[n];if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h){cmpPick(n);return}}});
@@ -20773,6 +20823,7 @@ function renderAdminList(){
     var cv=cover(g,300),keys='';
     if(g.uploadKey)keys+='<button type="button" class="sp-key" data-copy="'+esc(g.uploadKey)+'" title="Tocar para copiar la clave de carga">🔑 Carga: <b>'+esc(g.uploadKey)+'</b></button>';
     if(g.passwordRequired)keys+=g.accessPassword?'<button type="button" class="sp-key" data-copy="'+esc(g.accessPassword)+'" title="Tocar para copiar la clave de acceso">🔒 Acceso: <b>'+esc(g.accessPassword)+'</b></button>':'<span class="sp-key off">🔒 Privada</span>';
+    if(g.marksKey)keys+='<button type="button" class="sp-key" data-copy="'+esc(g.marksKey)+'" title="Tocar para copiar la clave de marcas">🏷 Marcas: <b>'+esc(g.marksKey)+'</b></button>';
     keys+='<button type="button" class="sp-key" data-a="inbox" title="Etiquetas, contactos, fotógrafos y fotos por aprobar">📥 Bandeja</button>';
     if(g.modelsMode){var _mq=((AL.cur||{})[g.id]||{}).modelMsgs||0;keys+='<button type="button" class="sp-key" data-a="msgs" title="Mensajes con las modelos">💬 Mensajes'+(_mq?' · <b>'+_mq+' nuevo'+(_mq===1?'':'s')+'</b>':'')+'</button>'}
     if(g.removalRequests)keys+='<button type="button" class="sp-key" data-a="inbox-rm" title="Modelos que piden eliminar sus fotos">🗑 <b>'+g.removalRequests+' pedido'+(g.removalRequests===1?'':'s')+' de baja</b></button>';
@@ -20963,7 +21014,7 @@ function cfgRules(){
   $('spcHide').disabled=!con;$('spcShow').disabled=!con;
   if(!con){$('spcHide').checked=false;$('spcShow').checked=false}
   $('spcStart').disabled=!con;$('spcEnd').disabled=!con;$('spcDates').style.opacity=con?'1':'.45';
-  var upl=$('spcUp').checked;['spcPhotoApr','spcComp','spcQuick'].forEach(function(id){var e=$(id);if(e&&!upl)e.disabled=true});if($('spcNoSelf'))$('spcNoSelf').disabled=!con;
+  var upl=$('spcUp').checked;['spcPhotoApr','spcComp','spcQuick'].forEach(function(id){var e=$(id);if(e&&!upl)e.disabled=true});try{var _k=$('spcKey');_k.disabled=!upl;_k.parentNode.style.opacity=upl?'1':'.4'}catch(e){}if($('spcNoSelf'))$('spcNoSelf').disabled=!con;
   if(pm&&pm.checked){['spcContest','spcHide','spcShow','spcTags','spcTagApr','spcTagShow','spcQuick','spcReact','spcDl','spcLeads'].forEach(function(id){var e=$(id);if(e)e.disabled=true});$('spcStart').disabled=true;$('spcEnd').disabled=true;$('spcPassWrap').style.display='block'}
   $('spConfig').querySelectorAll('.sp-checks label').forEach(function(l){var i=l.querySelector('input');if(i)l.classList.toggle('dis',!!i.disabled)});
 }
@@ -21244,7 +21295,9 @@ function bind(){
   ['spDrG','spDrSx','spDrAg','spDrWk','spDrSt','spDrAc'].forEach(function(i){$(i).addEventListener('change',function(){DR.shown=60;drRender();drChPaint()})});
   $('spDrCh').addEventListener('click',function(e){var b=e.target.closest('button[data-for]');if(!b)return;var sel=$(b.dataset.for);sel.value=sel.value===b.dataset.v?'':b.dataset.v;sel.dispatchEvent(new Event('change'))});
   $('spDrMore').addEventListener('click',function(){DR.shown+=60;drRender()});
-  $('spDir').addEventListener('click',function(e){if(e.target.closest('[data-drmkt]')){DR.mkOpen=!DR.mkOpen;drMkPaint();return}var _mc=e.target.closest('[data-dr=mks]');if(_mc){var _cd=_mc.closest('.sp-dcard'),_mm0=_cd&&DR.list[Number(_cd.dataset.k)];if(_mm0){DR.mko=DR.mko||{};DR.mko[mkKey(_mm0)]=!DR.mko[mkKey(_mm0)];drRender()}return}var mk=e.target.closest('[data-drmk]');if(mk){var i=mk.dataset.drmk;DR.qf=(DR.qf&&DR.qf.length===1&&DR.qf[0]===i)?null:[i];DR.shown=60;var qb=$('spDrQf');if(qb){qb.classList.toggle('red',!!DR.qf);qb.innerHTML='🎯 CUALIDADES Y MARCAS'+(DR.qf?' · '+DR.qf.length:'')}drRender();return}var b=e.target.closest('[data-dr]');if(!b)return;if(b.dataset.dr==='bulk'){drBulkMark();return}var _mm=b.closest('.sp-dcard');if(b.dataset.dr==='wacopy'&&_mm){var _m1=DR.list[Number(_mm.dataset.k)];if(_m1)waCopy({whatsapp:_m1.whatsapp});return}if(b.dataset.dr==='edit'&&_mm){var _m2=DR.list[Number(_mm.dataset.k)];if(_m2)drEdit(_m2);return}if(b.dataset.dr==='qfilter'){qPick({title:'🎯 FILTRAR POR CUALIDADES',admin:true,sel:DR.qf||[],ok:'FILTRAR',hint:'Se muestran las modelos que tienen <b>todas</b> las cualidades tildadas.'}).then(function(ids){if(ids===null)return;DR.qf=ids.length?ids:null;DR.shown=60;var qb=$('spDrQf');if(qb){qb.classList.toggle('red',!!DR.qf);qb.innerHTML='🎯 CUALIDADES Y MARCAS'+(DR.qf?' <small>'+DR.qf.length+'</small>':'')}drRender()});return}
+  $('spDir').addEventListener('click',function(e){var _dx=e.target.closest('[data-drmkdel]');if(_dx){e.stopPropagation();var _id=_dx.dataset.drmkdel,_n=DR.list.filter(function(m){return String(m.qa||'').split(',').indexOf(_id)>=0}).length;confirmDlg('🗑 BORRAR MARCA','¿Borrar «'+esc(qLabel(_id))+'»? Se saca de '+_n+' modelo'+(_n===1?'':'s')+' (solo tus marcas, nada más).','BORRAR').then(function(ok){if(ok){var mm={};mm[_id]='';qApply(mm,'✓ Marca borrada')}});return}
+  if(e.target.closest('[data-drmkmerge]')){var _ks=Object.keys((function(){var c={};DR.list.forEach(function(m){String(m.qa||'').split(',').filter(Boolean).forEach(function(i){c[i]=1})});return c})()),_dp=qDupes(_ks);if(_dp.n)qApply(_dp.map,'✓ Marcas repetidas unificadas');return}
+  if(e.target.closest('[data-drmkt]')){DR.mkOpen=!DR.mkOpen;drMkPaint();return}var _mc=e.target.closest('[data-dr=mks]');if(_mc){var _cd=_mc.closest('.sp-dcard'),_mm0=_cd&&DR.list[Number(_cd.dataset.k)];if(_mm0){DR.mko=DR.mko||{};DR.mko[mkKey(_mm0)]=!DR.mko[mkKey(_mm0)];drRender()}return}var mk=e.target.closest('[data-drmk]');if(mk){var i=mk.dataset.drmk;DR.qf=(DR.qf&&DR.qf.length===1&&DR.qf[0]===i)?null:[i];DR.shown=60;var qb=$('spDrQf');if(qb){qb.classList.toggle('red',!!DR.qf);qb.innerHTML='🎯 CUALIDADES Y MARCAS'+(DR.qf?' · '+DR.qf.length:'')}drRender();return}var b=e.target.closest('[data-dr]');if(!b)return;if(b.dataset.dr==='bulk'){drBulkMark();return}var _mm=b.closest('.sp-dcard');if(b.dataset.dr==='wacopy'&&_mm){var _m1=DR.list[Number(_mm.dataset.k)];if(_m1)waCopy({whatsapp:_m1.whatsapp});return}if(b.dataset.dr==='edit'&&_mm){var _m2=DR.list[Number(_mm.dataset.k)];if(_m2)drEdit(_m2);return}if(b.dataset.dr==='qfilter'){qPick({title:'🎯 FILTRAR POR CUALIDADES',admin:true,sel:DR.qf||[],ok:'FILTRAR',hint:'Se muestran las modelos que tienen <b>todas</b> las cualidades tildadas.'}).then(function(ids){if(ids===null)return;DR.qf=ids.length?ids:null;DR.shown=60;var qb=$('spDrQf');if(qb){qb.classList.toggle('red',!!DR.qf);qb.innerHTML='🎯 CUALIDADES Y MARCAS'+(DR.qf?' <small>'+DR.qf.length+'</small>':'')}drRender()});return}
     if(b.dataset.dr==='qual'){var cd=b.closest('.sp-dcard'),mq=DR.list[Number(cd.dataset.k)];if(mq)qEditModel(mq.ids[0].pid,mq.name,mq.ql,mq.qa,mq.ids,function(j){mq.qa=j;drRender()});return}
     if(b.dataset.dr==='review'){drReview();return}if(b.dataset.dr==='revexit'){DR.rev=false;drReset();drRender();return}if(b.dataset.dr==='revall'){drReviewAll();return}
     var card=b.closest('[data-k]'),m=card&&DR.list[Number(card.dataset.k)];if(!m)return;
@@ -21392,6 +21445,9 @@ function handleAct(a,el,e){
     case 'testi':openTestimonios();break;
     case 'cmpuse':cmpEntry();break;
     case 'catalog':openCatalog();break;
+    case 'pros':openPros();break;
+    case 'help6':helpPick();break;
+    case 'onlyoff':S.only=null;renderGrid();break;
     case 'svadm':editServices();break;
     case 'myrev':{var _m=getMe();if(_m)showModelReviews(S.gallery.id,_m.pid,'Mis reseñas');break}
     case 'revadm':adminReviews();break;
@@ -21476,7 +21532,7 @@ function handleAct(a,el,e){
     case 'uclose':if(!A.upl.busy)closeLayer('spUpload');break;
     case 'ugo':startUpload();break;
     case 'back':closeGallery();break;
-    case 'albclose':closeLayer('spAlb');break;
+    case 'albclose':closeLayer('spAlb');if(ALB.fromAdmin){ALB.fromAdmin=false;openLayer('spAdmin')}break;
     case 'albscan':albScan(ALB.g);break;
     case 'upload':if(S.gallery)openUpload(S.gallery);break;
     case 'mydata':if(S.gallery)openUpload(S.gallery,{dataOnly:true});break;
@@ -21530,9 +21586,18 @@ function init(){
   secretField($('spuKey'),true);var pw=$('spcPass');if(pw){secretField(pw,false);pw.setAttribute('autocomplete','off');pw.setAttribute('data-lpignore','true');pw.setAttribute('data-1p-ignore','true');pw.setAttribute('data-form-type','other');pw.name='tomauno_code_'+Math.random().toString(36).slice(2)}
   $('splRole').innerHTML=LEAD_ROLES.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');
   ensureHome();syncEntry();injectPin();bind();stamp();if(!window.__quickCast)refreshHome();
-  $('spAlb').addEventListener('click',function(e){var c=e.target.closest('[data-alb]');if(c&&ALB.g)openGallery(c.dataset.alb,{album:true,password:ALB.g.__password||'',fromAdmin:S.fromAdmin})});
+  (function(){/* V328: arrastrar la galería con el mouse (como en el celular) */
+    ['spGallery','spAlb'].forEach(function(id){var el=$(id),d=null,moved=false;if(!el)return;
+      el.addEventListener('mousedown',function(e){if(e.button!==0||e.target.closest('button,a,input,select,textarea,label,.sp-star,#spTop'))return;d={y:e.clientY,t:el.scrollTop};moved=false});
+      window.addEventListener('mousemove',function(e){if(!d||!el.classList.contains('open'))return;var dy=e.clientY-d.y;if(!moved&&Math.abs(dy)>6){moved=true;el.classList.add('sp-grab')}if(moved){el.scrollTop=d.t-dy;e.preventDefault()}});
+      window.addEventListener('mouseup',function(){if(d&&moved){el.classList.remove('sp-grab');setTimeout(function(){moved=false},0)}d=null});
+      el.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+      el.addEventListener('dragstart',function(e){e.preventDefault()});
+    })})();
+  $('spAlb').addEventListener('click',function(e){var pn=e.target.closest('[data-albcov]');if(pn&&ALB.g){e.stopPropagation();var a=ALB.list.filter(function(x){return x.id===pn.dataset.albcov})[0];if(!a||!a.coverFileId)return;post({action:'setSpecialCover',pin:PIN,galleryId:ALB.g.id,photoId:'EXT_'+a.coverFileId}).then(function(r){ALB.g.coverFileId=r.coverFileId;ALB.g.coverUrl=r.coverUrl;delete CACHE[ckey(ALB.g.id)];openAlbums(ALB.g,true);refreshHome();toast('📌 Portada del evento actualizada',3000)}).catch(function(er){toast(er.message||er,5000)});return}
+  var c=e.target.closest('[data-alb]');if(c&&ALB.g)openGallery(c.dataset.alb,{album:true,password:ALB.g.__password||'',fromAdmin:false})});
   var qs=new URLSearchParams(location.search),id=qs.get('especial');
-  if(id)setTimeout(function(){openGallery(id,{photoId:qs.get('foto')||''})},400);
+  if(id)setTimeout(function(){openGallery(id,{photoId:qs.get('foto')||'',compare:String(qs.get('comparar')||'').split(',').filter(Boolean)})},400);
   var rq=qs.get('resena');if(rq&&!id)setTimeout(function(){openReviewForm(rq,qs.get('rk')||'')},500);
   var dq=qs.get('datos');if(dq&&!id&&!rq)setTimeout(function(){openProDataForm(dq,qs.get('k')||'',qs.get('p')||'')},500);
   var pq=qs.get('profesional'),pl=qs.get('profesionales');if((pq||pl)&&!id)setTimeout(function(){openProsPublic(pq||'')},500);
