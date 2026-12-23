@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V350</div>
+<div id="v110Version">TOMAUNO FOTOS · V351</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16453,6 +16453,20 @@ body:has(#spViewer.open) #spPendTab{display:none}
 /* V350 · composite propio */
 .cs-df{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cs-f{display:flex;flex-direction:column;font-size:11px;color:#bbb;gap:3px}.cs-f input{background:#111;border:1px solid #333;color:#fff;border-radius:8px;padding:6px 8px;font-size:13px;min-width:0}
 .cp2-o{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.cp2-ol{display:flex;gap:8px;flex-wrap:wrap}.cp2-oc{display:flex;align-items:center;gap:6px;background:#0f0f10;border:1px solid #26262a;border-radius:10px;padding:4px 8px}.cp2-oc img{width:34px;height:46px;object-fit:cover;border-radius:5px;cursor:pointer}.cp2-oc b{font-size:12px;cursor:pointer;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* V351 · editor propio compacto + fecha testimonios */
+.cs-w.own{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:8px 14px;align-items:start}
+.cs-w.own canvas{grid-column:1;grid-row:1/4;max-height:calc(100vh - 250px)!important;margin:0 auto}
+.cs-w.own .cs-df{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px 6px;margin:0}
+.cs-w.own .cs-f{font-size:10px;gap:2px}.cs-w.own .cs-f input{font-size:11.5px;padding:4px 6px;border-radius:6px}
+.cs-w.own .cs-r{grid-column:2;grid-row:2}.cs-w.own .cs-ed{grid-column:2;grid-row:3}
+.cs-w.own .cs-a{grid-column:1/3;grid-row:4}
+@media(max-width:820px){.cs-w.own{display:flex}.cs-w.own canvas{max-height:60vh!important}}
+.cp2-ol:empty{display:none}.cp2-ol{margin:0 0 10px}
+.ts-dt{display:block;color:#888;font-size:10px;margin-top:2px}
+.cs-w.own .cs-f input{height:28px!important;padding:2px 6px!important;font-size:12px!important;border-radius:6px!important;box-sizing:border-box;width:100%}
+.cs-w.own .cs-r{gap:4px 10px}.cs-w.own .cs-r small{display:none}
+.cs-w.own .cs-f input{min-height:0!important;line-height:1.2!important;margin:0!important}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16805,7 +16819,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V350';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V351';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17633,8 +17647,8 @@ function renderTools(){
   if(g.printPrice>0&&!models)t.push(tb('print','🖨 IMPRIMIR 15x21 ('+selCount()+')','','Elegí fotos con ⭐ y pedí impresiones 15x21'));
   if(models)t.push(tb('faq','❓ PREGUNTAS','','Preguntas frecuentes'));
   if(models)pxPre();
-  if(models&&(PX.entrena||isAdm()))t.push(tb('entr','📷 ENTRÉNATE','','Practicá tus poses y expresiones con la cámara y mandale tus mejores fotos a Tomauno'+(PX.entrena?'':' (ahora está en pausa para las modelos)')));
-  if(models&&PX.hasActive)t.push(tb('prac','🏆 RETOS','','Practicá poses frente a la cámara con retos de Tomauno'));
+  if(models&&(PX.entrena||isAdm()))m.push(tb('entr','📷 ENTRÉNATE','','Practicá tus poses y expresiones con la cámara y mandale tus mejores fotos a Tomauno'+(PX.entrena?'':' (ahora está en pausa para las modelos)')));
+  if(models&&PX.hasActive)m.push(tb('prac','🏆 RETOS','','Practicá poses frente a la cámara con retos de Tomauno'));
   if(!adm&&(!models||getMe()))t.push(tb('help6','🤔 AYUDAME A ELEGIR','','Marcá con ⭐ entre 2 y 6 fotos tuyas y mandáselas a Tomauno para que te ayude a elegir'));
   if(!models||adm||CAST.key||CAST.pro)t.push(tb('selbox','⭐ MI SELECCIÓN ('+selCount()+')'));else m.push(tb('selbox','⭐ MI SELECCIÓN ('+selCount()+')'));
   if(models&&CAST.pro)t.push(tb('mycast','🎬 MIS ELEGIDAS ('+(CAST.view?CAST.view.models.filter(function(x){return x.mine}).length:0)+')','red'));
@@ -17651,10 +17665,10 @@ function renderTools(){
   if(!ownOnly()||getMe())m.push(tb('compo','🎨 COMPOSICIÓN'));
   if(g.contest&&(adm||g.resultsRevealed))m.push(tb('podium','🏆 VER PREMIADOS'));
   if(models&&adm){
-    var GRP=[['d','Diseño',['cmpuse','catalog','compo']],['b','Búsqueda y administración',['selbox','mf','qf','notes','gmark','mkmode','mkkey','mksel']],['c','Trabajo con clientes',['pros','testi','revadm','mysv']]],all=t.concat(m),gh=[];
+    var GRP=[['d','Diseño',['cmpuse','catalog','compo']],['b','Búsqueda y administración',['selbox','mf','qf','notes','gmark','mkmode','mkkey','mksel']],['c','Trabajo con clientes',['pros','testi','revadm','mysv']],['p','Práctica',['entr','prac']]],all=t.concat(m),gh=[];
     GRP.forEach(function(G){var it=all.filter(function(x){var mm=/data-act="([a-z0-9]+)"/.exec(x);return (mm&&G[2].indexOf(mm[1])>=0)||(G[0]==='b'&&/id="spMkSel"/.test(x))});if(!it.length)return;all=all.filter(function(x){return it.indexOf(x)<0});gh.push('<span class="tg tg-'+G[0]+'" title="'+G[1]+'">'+it.join('')+'</span>')});
     t=all.concat(gh);m=[];
-  }else if(adm){t=t.concat(m);m=[]}else{var _keep=m.filter(function(x){return /data-act="rmreq"/.test(x)});t=t.concat(m.filter(function(x){return _keep.indexOf(x)<0}));m=_keep}
+  }else if(adm){t=t.concat(m);m=[]}else{var _keep=m.filter(function(x){return /data-act="(rmreq|entr|prac)"/.test(x)});t=t.concat(m.filter(function(x){return _keep.indexOf(x)<0}));m=_keep}
   toolsOut(t,m,false);
   try{mkSelPaint();mkBarPaint();pmEnsure()}catch(e){}
   if(models&&!adm&&getMe())setTimeout(msgMeCount,60);
@@ -19775,8 +19789,8 @@ async function openCmpPanel(){
       +''
       +(m.n>=4?'<button type="button" class="sp-btn sm '+(c?'':'red')+'" data-cpm="mk" data-pid="'+esc(m.pid)+'" title="'+(c?'Armar uno nuevo (reemplaza al anterior cuando lo guardes con COPIAR LINK)':'Armar el composite de esta modelo')+'">🧩 '+(c?'REHACER':'GENERAR')+'</button>':'<small title="Necesita al menos 4 fotos">faltan fotos</small>')
       +(c?'<button type="button" class="sp-btn sm danger" data-cpm="del" data-pid="'+esc(m.pid)+'" title="Borrar el composite guardado (va a la papelera de Drive)">🗑</button>':'')+'</div></div>'}
-  var h='<div class="cp2-o"><button type="button" class="sp-btn sm red" data-cpm="own" title="Armar un composite desde cero con fotos de tu computadora, sin depender de ninguna modelo">＋ NUEVO COMPOSITE</button><span id="cp2Own" class="cp2-ol"></span></div><div class="cp2-t"><input id="cp2Q" type="search" placeholder="🔎 Buscar modelo…" autocomplete="off"><button type="button" class="sp-btn sm" data-cpm="f" data-v="1" id="cp2F" title="Mostrar solo las que ya tienen composite">✓ CON COMPOSITE <small>'+(r.list||[]).length+'</small></button>'
-    +(r.folderUrl?'<a class="sp-btn sm" href="'+esc(r.folderUrl)+'" target="_blank" rel="noopener" title="Abrir la carpeta _composites en Drive">📁 CARPETA</a>':'')+'<button type="button" class="sp-btn sm" data-cpm="use" title="Quién usó el composite y qué hizo">📊 USO</button></div><div class="cp2-l" id="cp2L">'+order.map(row).join('')+'</div>';
+  var h='<div class="cp2-t"><input id="cp2Q" type="search" placeholder="🔎 Buscar modelo…" autocomplete="off"><button type="button" class="sp-btn sm" data-cpm="f" data-v="1" id="cp2F" title="Mostrar solo las que ya tienen composite">✓ CON COMPOSITE <small>'+(r.list||[]).length+'</small></button>'
+    +(r.folderUrl?'<a class="sp-btn sm" href="'+esc(r.folderUrl)+'" target="_blank" rel="noopener" title="Abrir la carpeta _composites en Drive">📁 CARPETA</a>':'')+'<button type="button" class="sp-btn sm" data-cpm="use" title="Quién usó el composite y qué hizo">📊 USO</button><button type="button" class="sp-btn sm red" data-cpm="own" title="Armar un composite desde cero con fotos de tu computadora, sin depender de ninguna modelo">＋ NUEVO</button></div><div class="cp2-ol" id="cp2Own"></div><div class="cp2-l" id="cp2L">'+order.map(row).join('')+'</div>';
   dlg({title:'🧩 COMPOSITES · '+(r.list||[]).length+' guardados',html:h,wide:true,buttons:[],x:true});
   get({action:'compPropListV350',pin:PIN},0,20000).then(function(o){var el=$('cp2Own');if(!el)return;el.innerHTML=(o.list||[]).map(function(c){return '<span class="cp2-oc"><img alt="" data-cpm="ownopen" data-id="'+esc(c.id)+'" title="Abrir y seguir editando" src="'+esc(thumb({fileId:c.preview},240))+'"><b data-cpm="ownopen" data-id="'+esc(c.id)+'">'+esc(c.title)+'</b><button type="button" class="sp-btn sm danger" data-cpm="owndel" data-id="'+esc(c.id)+'" title="Borrar">🗑</button></span>'}).join('')}).catch(function(){});
   var box=$('spDlgB'),on=false;function flt(){var q=norm($('cp2Q').value||'');[].forEach.call(box.querySelectorAll('.cp2-r'),function(e){e.style.display=((!q||e.dataset.n.indexOf(q)>=0)&&(!on||e.dataset.h==='1'))?'':'none'})}
@@ -19800,6 +19814,7 @@ async function openCmpUse(){
   dlg({title:'🧩 USO DEL COMPOSITE ('+l.length+' modelos)',html:h,wide:true,buttons:[{t:'CERRAR',v:'no'}]})}
 /* V293 · testimonios de Tomauno */
 function tsNm(t){return (t.lk&&t.pid&&t.gid)?'<b class="ts-lk" data-mc="'+esc(t.gid)+'|'+esc(t.pid)+'" title="Ver su tarjeta">'+esc(t.name)+'</b>':'<b>'+esc(t.name)+'</b>'}
+function tsDt(t){if(!t.date)return '';try{return '<small class="ts-dt">'+new Date(t.date).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'})+'</small>'}catch(e){return ''}}
 function tsAbt(t){return t.about?(t.apid?'<small class="ts-ab ts-lk" data-mc="'+esc(t.agid)+'|'+esc(t.apid)+'" title="Ver su tarjeta">sobre '+esc(t.about)+'</small>':'<small class="ts-ab">sobre '+esc(t.about)+'</small>'):''}
 async function openModelCard(gid,pid){
   var d;try{d=await get({action:'modelCardV311',galleryId:gid,pid:pid,pin:isAdm()?PIN:''},0,12000)}catch(e){toast(e.message||'No se pudo abrir',3500);return}
@@ -19815,7 +19830,7 @@ async function openTestimonios(){
   var adm=admView(),list=[];
   try{var r=await get(adm?{action:'testimoniosV293',pin:PIN}:{action:'testimoniosV293'},0,12000);list=r.list||[]}catch(e){toast(e.message||'No se pudieron cargar',4000);return}
   function card(t){var st=t.state||'APROBADA',cl=adm?(st==='APROBADA'?' ok':st==='OCULTA'?' oc':' pd'):'';
-    return '<div class="ts-c'+cl+'" data-tid="'+esc(t.id)+'"><div class="ts-q">“</div><p>'+esc(t.text)+'</p><div class="ts-f">'+tsAv(t)+(t.stars?'<span class="ts-s">'+tsStars(t.stars)+'</span>':'')+tsNm(t)+(t.role?'<small>'+esc(t.role)+'</small>':'')+tsAbt(t)+'</div>'
+    return '<div class="ts-c'+cl+'" data-tid="'+esc(t.id)+'"><div class="ts-q">“</div><p>'+esc(t.text)+'</p><div class="ts-f">'+tsAv(t)+(t.stars?'<span class="ts-s">'+tsStars(t.stars)+'</span>':'')+tsNm(t)+(t.role?'<small>'+esc(t.role)+'</small>':'')+tsAbt(t)+tsDt(t)+'</div>'
     +(adm?'<div class="ts-a">'+(t.match?'<div class="ts-m">✓ Está en el sistema: <b>'+esc(t.match)+'</b></div>':'')+(st==='APROBADA'?'<span class="ts-st ok">✓ APROBADO</span><button type="button" class="sp-btn sm" data-ts="OCULTA" data-id="'+esc(t.id)+'" title="Sacarlo de la web pública">QUITAR</button>':'<span class="ts-st '+(st==='OCULTA'?'oc':'pd')+'">'+(st==='OCULTA'?'OCULTO':'⏳ PENDIENTE')+'</span><button type="button" class="sp-btn sm red" data-ts="APROBADA" data-id="'+esc(t.id)+'" title="Publicar este testimonio">✓ APROBAR</button>')+(t.wa?'<small>'+esc(t.wa)+'</small>':'')+'<button type="button" class="sp-btn sm" data-ts="BORRAR" data-id="'+esc(t.id)+'" title="Borrarlo para siempre">🗑</button></div>':'')+'</div>'}
   var h=(list.length?'<div class="ts-row" id="tsRow">'+list.map(card).join('')+'</div><div class="ts-pos" id="tsPos"></div>':'<div class="sp-state"><span class="big">💬</span>Todavía no hay testimonios.<br><small>¡Sé la primera persona en dejar el suyo!</small></div>')
     +'<div class="nw-x"><button type="button" class="sp-btn red" data-tsa="new" title="Dejar tu testimonio sobre Tomauno">✍ DEJAR MI TESTIMONIO</button>'+(adm?' <button type="button" class="sp-btn" data-tsa="inv" title="Copia un mensaje con el link para pedirle un testimonio a un profesional o cliente. Vos decidís a quién se lo mandás">🔗 COPIAR INVITACIÓN</button>':'')+'</div>';
@@ -19998,7 +20013,7 @@ async function tsStripPaint(){
   var okTs=!(!l.length||!(g&&g.modelsMode)||CAST.key||meLoading());S.tsN=okTs?l.length:0;
   if(!okTs||tsHid()){el.innerHTML='';el.style.display='none';tabsPaint();return}
   var hid=false;el.style.display='';
-  el.innerHTML='<div class="ts-h"><span class="sp-muted">Lo que cuentan quienes trabajaron con nosotros</span><span><button type="button" class="sp-btn sm" data-tsa="all" title="Leer todos los testimonios">VER TODOS</button><button type="button" class="sp-btn sm" data-tsa="mine" title="Contanos tu experiencia">✍ DEJAR EL MÍO</button></span></div>'+(hid?'':'<div class="ts-row ts-mini" id="tsMini">'+l.slice(0,12).map(function(t){return '<div class="ts-c" data-tsa="all"><div class="ts-q">“</div><p>'+esc(t.text)+'</p><div class="ts-f">'+tsAv(t)+(t.stars?'<span class="ts-s">'+tsStars(t.stars)+'</span>':'')+tsNm(t)+(t.role?'<small>'+esc(t.role)+'</small>':'')+tsAbt(t)+'</div></div>'}).join('')+'</div>');
+  el.innerHTML='<div class="ts-h"><span class="sp-muted">Lo que cuentan quienes trabajaron con nosotros</span><span><button type="button" class="sp-btn sm" data-tsa="all" title="Leer todos los testimonios">VER TODOS</button><button type="button" class="sp-btn sm" data-tsa="mine" title="Contanos tu experiencia">✍ DEJAR EL MÍO</button></span></div>'+(hid?'':'<div class="ts-row ts-mini" id="tsMini">'+l.slice(0,12).map(function(t){return '<div class="ts-c" data-tsa="all"><div class="ts-q">“</div><p>'+esc(t.text)+'</p><div class="ts-f">'+tsAv(t)+(t.stars?'<span class="ts-s">'+tsStars(t.stars)+'</span>':'')+tsNm(t)+(t.role?'<small>'+esc(t.role)+'</small>':'')+tsAbt(t)+tsDt(t)+'</div></div>'}).join('')+'</div>');
   try{mkRuleta($('tsMini'),true)}catch(e){}
   tabsPaint();
 }
@@ -20295,8 +20310,8 @@ async function cmpPick(slot){
   for(var i=1;i<=mine.length;i++){var p=mine[(at+i)%mine.length];if(!used[p.id]){nx=p;break}}
   if(!nx)return;var hide=cmpBusy('Cambiando foto…');try{await cmpImg(nx);CMP.sel[slot]=nx;delete CMP.adj[slot];cmpEdSync();cmpPaint()}catch(e){toast(e.message||e)}finally{hide()}
 }
-function cmpOwnForm(){var d=CMP.d,m=d.model||{};function I(k,l,v,w){return '<label class="cs-f" style="flex:1 1 '+w+'px">'+l+'<input data-cd="'+k+'" value="'+esc(v||'')+'" maxlength="60"></label>'}
-  return '<div class="cs-df"><label class="cs-f" style="flex:1 1 100%">Título para guardarlo<input id="csTitle" maxlength="80" value="'+esc(CMP.ownTitle||'')+'" placeholder="Ej: Composite de Javier"></label>'+I('name','Nombre',d.name,180)+I('age','Edad',m.age,70)+I('height','Altura (cm)',m.height,90)+I('bust','Busto',m.bust,70)+I('waist','Cintura',m.waist,70)+I('hip','Cadera',m.hip,70)+I('locality','Localidad',m.locality,120)+I('province','Provincia',m.province,120)+I('agency','Agencia',m.agency,120)+I('instagram','Instagram',d.instagram,140)+I('whatsapp','WhatsApp',d.whatsapp,140)+'</div>'}
+function cmpOwnForm(){var d=CMP.d,m=d.model||{};function I(k,l,v,sp){return '<label class="cs-f" style="grid-column:span '+(sp||1)+'">'+l+'<input data-cd="'+k+'" value="'+esc(v||'')+'" maxlength="60"></label>'}
+  return '<div class="cs-df"><label class="cs-f" style="grid-column:span 6">Título para guardarlo<input id="csTitle" maxlength="80" value="'+esc(CMP.ownTitle||'')+'" placeholder="Ej: Composite de Javier"></label>'+I('name','Nombre',d.name,6)+I('age','Edad',m.age,2)+I('height','Altura',m.height,2)+I('bust','Busto',m.bust,2)+I('waist','Cintura',m.waist,2)+I('hip','Cadera',m.hip,2)+I('agency','Agencia',m.agency,2)+I('locality','Localidad',m.locality,3)+I('province','Provincia',m.province,3)+I('instagram','Instagram',d.instagram,3)+I('whatsapp','WhatsApp',d.whatsapp,3)+'</div>'}
 function cmpOwnBase(){var sel=[];for(var i=0;i<5;i++)sel.push({id:'ph'+i,ph:true,fileId:''});return {d:{name:'',instagram:'',whatsapp:'',model:{}},sel:sel}}
 async function cmpOwnOpen(id){var hide=cmpBusy('Abriendo…');try{var r=await get({action:'compPropGetV350',pin:PIN,id:id},0,20000),st=r.state||{},sel=(st.slots||[]).map(function(sl,i){return sl&&sl.fid?{id:sl.fid,fileId:sl.fid,n:'foto'}:{id:'ph'+i,ph:true,fileId:''}});while(sel.length<5)sel.push({id:'ph'+sel.length,ph:true,fileId:''});hide();myComposite('',{id:r.id,title:r.title,d:st.d||{name:'',instagram:'',whatsapp:'',model:{}},sel:sel.slice(0,5),v:st.v,bw:st.bw,phone:st.phone,adj:st.adj||{}})}catch(e){hide();toast(e.message||e,5000)}}
 async function cmpOwnSave(){var b=document.querySelector('[data-cs=ownsave]'),hide=cmpBusy('Guardando tu composite…');if(b)b.disabled=true;
@@ -20326,7 +20341,7 @@ async function myComposite(asPid,own){
     await Promise.all(CMP.sel.map(cmpImg));await cmpLogos();
   }catch(e){hide();toast(e.message||e);return}
   hide();
-  var h='<div class="cs-w"><canvas id="csCv" title="Tocá una foto para editarla: arrastrala para moverla y usá el zoom"></canvas>'
+  var h='<div class="cs-w'+(me.own?' own':'')+'"><canvas id="csCv" title="Tocá una foto para editarla: arrastrala para moverla y usá el zoom"></canvas>'
    +'<div class="cs-ed" id="csEd" style="display:none"><b id="csEn"></b><input type="range" id="csZ" min="50" max="300" value="100" title="Zoom de esta foto"><button type="button" class="sp-btn sm" data-cs="fit" title="Mostrar la foto completa dentro del recuadro">⤢ COMPLETA</button><button type="button" class="sp-btn sm" data-cs="rst" title="Volver al encuadre original">↺ ORIGINAL</button><button type="button" class="sp-btn sm" data-cs="chg" title="Cambiar esta foto por otra tuya">🔄 CAMBIAR</button><button type="button" class="sp-btn sm" data-cs="swp" id="csSw" title="Tocá después otra foto del composite para intercambiar lugares">⇄ INTERCAMBIAR</button><button type="button" class="sp-btn sm red" data-cs="done" title="Terminar de editar">✓ LISTO</button></div>'
    +(me.own?cmpOwnForm():'')+'<div class="cs-r"><label class="cs-ph"><input type="checkbox" id="csH" checked> Horizontal</label><label class="cs-ph"><input type="checkbox" id="csV"> Vertical</label><label class="cs-ph"><input type="checkbox" id="csPh"> Incluir mi teléfono</label><label class="cs-ph"><input type="checkbox" id="csBw"> Blanco y negro</label>'+(me.own?'':'<button type="button" class="sp-btn sm" data-cs="mix" title="Cambiar todas las fotos por otras tuyas">🔀 MEZCLAR FOTOS</button>')+'<button type="button" class="sp-btn sm" data-cs="up" title="'+(me.admin?'Subir fotos desde tu equipo para usarlas en el composite. Clave para compartir: la clave de la galería + 00':'Usá fotos de tu celular o compu en el composite (opción premium)')+'">⬆ SUBIR FOTOS'+(me.admin?'':' 🔑')+'</button><span id="csKeyW" style="display:none"><input id="csKey" type="password" placeholder="Clave premium" autocomplete="off" maxlength="40" style="background:#111;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 8px;width:130px"> <button type="button" class="sp-btn sm red" data-cs="keyok">OK</button></span><input type="file" id="csFile" accept="image/*" multiple style="display:none"><small>Tocá una foto para moverla, hacerle zoom o cambiarla.</small></div>'
    +'<div class="cs-a"><button type="button" class="sp-btn sm red" data-cs="img" title="Descargar el composite como imagen">⬇ DESCARGAR</button><button type="button" class="sp-btn sm" data-cs="pdf" title="Descargar el composite en PDF">⬇ PDF</button><button type="button" class="sp-btn sm" data-cs="print" title="Imprimir el composite en tu impresora">🖨 IMPRIMIR</button>'+(me.own?'':'<button type="button" class="sp-btn sm" data-cs="order" title="Pedir que Tomauno te lo imprima en papel fotográfico de calidad, tamaño A4">🖨 PEDIR A4 · '+money(g0A4())+'</button>')+'<button type="button" class="sp-btn sm" data-cs="share" title="Compartir el composite en Instagram, WhatsApp u otra app">📤 COMPARTIR</button><button type="button" class="sp-btn sm" data-cs="copyimg" title="Copiar la imagen para pegarla en WhatsApp">📋 COPIAR IMAGEN</button>'+(me.own?'<button type="button" class="sp-btn sm red" data-cs="ownsave" title="Guardar este composite para volver a editarlo después">💾 GUARDAR</button>':me.admin?'<button type="button" class="sp-btn sm" data-cs="copy" id="csCp" title="Guardar una copia en la carpeta _composites de Drive (no cambia el composite de la modelo)">💾 GUARDAR COPIA</button>':'<button type="button" class="sp-btn sm" data-cs="link" id="csLk" title="Copiar el link para compartir tu composite">🔗 COPIAR LINK</button>')+'</div></div>';
