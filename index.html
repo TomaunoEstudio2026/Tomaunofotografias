@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V349</div>
+<div id="v110Version">TOMAUNO FOTOS · V350</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16449,6 +16449,10 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .px-shot .cm{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;font-size:10px;padding:2px 4px;line-height:1.2}
 
 .px-done .big.ok{background:#16a34a;color:#fff}
+
+/* V350 · composite propio */
+.cs-df{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cs-f{display:flex;flex-direction:column;font-size:11px;color:#bbb;gap:3px}.cs-f input{background:#111;border:1px solid #333;color:#fff;border-radius:8px;padding:6px 8px;font-size:13px;min-width:0}
+.cp2-o{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.cp2-ol{display:flex;gap:8px;flex-wrap:wrap}.cp2-oc{display:flex;align-items:center;gap:6px;background:#0f0f10;border:1px solid #26262a;border-radius:10px;padding:4px 8px}.cp2-oc img{width:34px;height:46px;object-fit:cover;border-radius:5px;cursor:pointer}.cp2-oc b{font-size:12px;cursor:pointer;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16801,7 +16805,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V349';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V350';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16810,7 +16814,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=349,SRV={v:null,warned:false};
+var SRV_MIN=350,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17902,7 +17906,7 @@ function pxSetup(r){
 function pxAudio(){try{if(!PX.ac){var C=window.AudioContext||window.webkitAudioContext;if(C)PX.ac=new C()}if(PX.ac&&PX.ac.state==='suspended')PX.ac.resume()}catch(e){}}
 function pxBeep(f,d){if(!PX.cfg.snd||!PX.ac)return;try{var o=PX.ac.createOscillator(),g=PX.ac.createGain();o.frequency.value=f;o.type='sine';g.gain.value=.25;o.connect(g);g.connect(PX.ac.destination);o.start();o.stop(PX.ac.currentTime+d)}catch(e){}}
 function pxClick(){if(!PX.cfg.snd||!PX.ac)return;try{var n=Math.floor(PX.ac.sampleRate*.12),b=PX.ac.createBuffer(1,n,PX.ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)*(i<n*.12?1:.5);var s=PX.ac.createBufferSource(),g=PX.ac.createGain();g.gain.value=.9;s.buffer=b;s.connect(g);g.connect(PX.ac.destination);s.start()}catch(e){}}
-function pxStop(){PX.run++;PX.vtm&&clearTimeout(PX.vtm);if(PX.stream){try{PX.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}PX.stream=null}if(PX.wl){try{PX.wl.release()}catch(e){}PX.wl=null}}
+function pxStop(){PX.run++;PX.paused=false;PX.vtm&&clearTimeout(PX.vtm);if(PX.stream){try{PX.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}PX.stream=null}if(PX.wl){try{PX.wl.release()}catch(e){}PX.wl=null}}
 async function pxCamStart(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Este navegador no permite usar la cámara. Probá con Chrome o Safari actualizado.');
   if(PX.stream){PX.stream.getTracks().forEach(function(t){t.stop()});PX.stream=null}
@@ -17913,7 +17917,7 @@ async function pxCamStart(){
     try{var tr=PX.stream.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.zoom&&cp.zoom.min!=null)await tr.applyConstraints({advanced:[{zoom:cp.zoom.min}]})}catch(e){}
   if(v.videoWidth){var ra=v.videoWidth/v.videoHeight,sa=window.innerWidth/window.innerHeight;PX.fit=Math.abs(ra/sa-1)<.25?'cover':'contain';var vq=$('pxVp');if(vq)vq.classList.toggle('contain',PX.fit==='contain')}
   v.classList.toggle('mir',PX.face==='user');try{if(navigator.wakeLock)PX.wl=await navigator.wakeLock.request('screen')}catch(e){}}
-function pxWait(ms,tok){return new Promise(function(ok,ko){var t0=Date.now();(function t(){if(PX.run!==tok)return ko('x');if(Date.now()-t0>=ms)return ok();setTimeout(t,80)})()})}
+function pxWait(ms,tok){return new Promise(function(ok,ko){var t0=Date.now();(function t(){if(PX.run!==tok)return ko('x');if(PX.paused)t0+=80;if(Date.now()-t0>=ms)return ok();setTimeout(t,80)})()})}
 function pxShowRef(i){var r=PX.r,imgs=(r.refs||[]).filter(function(x){return x.kind==='image'}),vid=(r.refs||[]).filter(function(x){return x.kind==='video'})[0],id=PX.seq&&PX.seq.length?PX.seq[i%PX.seq.length]:'',pip=$('pxPip'),gh=$('pxGh');
   if(id){var u=thumb({fileId:id},1000);pip.innerHTML='<img alt="" src="'+esc(u)+'"><span>REFERENCIA</span>';pip.style.display='';gh.src=u;gh.style.display=PX.cfg.ghost?'':'none'}
   else if(vid){pip.innerHTML='<video data-vid="'+esc(vid.id)+'" src="'+esc(vidSrc({fileId:vid.id}))+'" autoplay loop muted playsinline></video><span>REFERENCIA</span>';pip.style.display='';gh.style.display='none';var pv=pip.querySelector('video');if(pv)vidWatch(pv,function(){var im=document.createElement('img');im.alt='';im.src=thumb({fileId:vid.id,video:true},800);pv.replaceWith(im)})}
@@ -17928,7 +17932,7 @@ async function pxGo(){
   PX.seq=_im.length?(r.mode==='elegir'?PX.sel.slice():_im.map(function(x){return x.id})):[];if(_im.length)PX.cfg.n=PX.seq.length;
   var nt=$('pxNota');PX.nota=nt?String(nt.value||'').trim():'';
   pxAudio();
-  pxB('<div class="px-cam"><div class="px-vp" id="pxVp"><video id="pxV" playsinline muted autoplay></video><img class="px-ghost" id="pxGh" alt="" style="display:none"><div class="px-hudt" id="pxHt"></div><div class="px-cnt" id="pxCnt" style="display:none"></div><div class="px-pip" id="pxPip" style="display:none"></div><div class="px-bg" id="pxBg" style="display:none"><img alt=""><b></b></div><div class="px-bn" id="pxBn" style="display:none"></div><div class="px-flash" id="pxFl"></div><div class="px-msg" id="pxMsg">Abriendo cámara…</div></div><div class="px-bar"><button type="button" class="sp-btn sm" data-px="fit" title="Ver la cámara completa o llenando la pantalla">⤢ ENCUADRE</button><button type="button" class="sp-btn sm" data-px="flip" title="Cambiar entre cámara frontal y trasera">🔄 CÁMARA</button><button type="button" class="sp-btn sm" data-px="cancel" title="Cancelar la sesión">✕ CANCELAR</button></div></div>');
+  pxB('<div class="px-cam"><div class="px-vp" id="pxVp"><video id="pxV" playsinline muted autoplay></video><img class="px-ghost" id="pxGh" alt="" style="display:none"><div class="px-hudt" id="pxHt"></div><div class="px-cnt" id="pxCnt" style="display:none"></div><div class="px-pip" id="pxPip" style="display:none"></div><div class="px-bg" id="pxBg" style="display:none"><img alt=""><b></b></div><div class="px-bn" id="pxBn" style="display:none"></div><div class="px-flash" id="pxFl"></div><div class="px-msg" id="pxMsg">Abriendo cámara…</div></div><div class="px-bar"><button type="button" class="sp-btn sm" data-px="pause" id="pxPs" title="Pausar la cuenta regresiva (por ejemplo para buscar una silla)">⏸ PAUSA</button><button type="button" class="sp-btn sm" data-px="fit" title="Ver la cámara completa o llenando la pantalla">⤢ ENCUADRE</button><button type="button" class="sp-btn sm" data-px="flip" title="Cambiar entre cámara frontal y trasera">🔄 CÁMARA</button><button type="button" class="sp-btn sm" data-px="cancel" title="Cancelar la sesión">✕ CANCELAR</button></div></div>');
   var tok=++PX.run;PX.shots=[];PX.oks={};
   (function(){var pip=$('pxPip'),vp=$('pxVp'),SZ=[24,40,62];pip.title='Tocá para cambiar el tamaño · arrastrá para moverla';function ap(){pip.style.width=SZ[PX.pipSz]+'%'}ap();var d=null;pip.addEventListener('pointerdown',function(e){d={x:e.clientX,y:e.clientY,l:pip.offsetLeft,t:pip.offsetTop,m:false};try{pip.setPointerCapture(e.pointerId)}catch(x){}});pip.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.m&&Math.abs(dx)+Math.abs(dy)<8)return;d.m=true;pip.style.right='auto';pip.style.left=Math.max(0,Math.min(vp.clientWidth-pip.offsetWidth,d.l+dx))+'px';pip.style.top=Math.max(0,Math.min(vp.clientHeight-pip.offsetHeight,d.t+dy))+'px'});pip.addEventListener('pointerup',function(){if(d&&!d.m){PX.pipSz=(PX.pipSz+1)%3;ap()}d=null})})();
   try{
@@ -18055,6 +18059,7 @@ async function pxClickH(e){
   else if(a==='evsave')pxEvSave();else if(a==='evwa')pxEvWa();
   else if(a==='delr'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿SEGURO?';return}try{await post({action:'retoSaveV342',pin:PIN,id:id,del:true});toast('Reto borrado',2500);pxAdm()}catch(x){toast(x.message||x,5000)}}
   else if(a==='entlnk'){copyText(pxSiteUrl()+'/?entrena=1').then(function(){toast('✓ Link de ENTRÉNATE copiado. Pegalo en los grupos.',4000)})}
+  else if(a==='pause'){PX.paused=!PX.paused;b.textContent=PX.paused?'▶ SEGUIR':'⏸ PAUSA';b.classList.toggle('red',!!PX.paused);var pm=$('pxMsg');if(pm){if(PX.paused){pm.dataset.t=pm.textContent;pm.textContent='⏸ En pausa · tocá SEGUIR cuando estés lista';pm.style.display=''}else{pm.textContent=pm.dataset.t||'';if(!pm.textContent||$('pxCnt').style.display!=='none')pm.style.display='none'}}}
   else if(a==='fit'){PX.fit=PX.fit==='cover'?'contain':'cover';var vq=$('pxVp');if(vq)vq.classList.toggle('contain',PX.fit==='contain')}
   else if(a==='delses'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿SEGURO?';return}try{await post({action:'sesionDelV342',pin:PIN,sid:b.dataset.s});pxSes(PX.sesF)}catch(x){toast(x.message||x,5000)}}}
 function pxChange(e){var t=e.target;if(t.type==='file'&&e.type==='input')return;
@@ -19770,15 +19775,19 @@ async function openCmpPanel(){
       +''
       +(m.n>=4?'<button type="button" class="sp-btn sm '+(c?'':'red')+'" data-cpm="mk" data-pid="'+esc(m.pid)+'" title="'+(c?'Armar uno nuevo (reemplaza al anterior cuando lo guardes con COPIAR LINK)':'Armar el composite de esta modelo')+'">🧩 '+(c?'REHACER':'GENERAR')+'</button>':'<small title="Necesita al menos 4 fotos">faltan fotos</small>')
       +(c?'<button type="button" class="sp-btn sm danger" data-cpm="del" data-pid="'+esc(m.pid)+'" title="Borrar el composite guardado (va a la papelera de Drive)">🗑</button>':'')+'</div></div>'}
-  var h='<div class="cp2-t"><input id="cp2Q" type="search" placeholder="🔎 Buscar modelo…" autocomplete="off"><button type="button" class="sp-btn sm" data-cpm="f" data-v="1" id="cp2F" title="Mostrar solo las que ya tienen composite">✓ CON COMPOSITE <small>'+(r.list||[]).length+'</small></button>'
+  var h='<div class="cp2-o"><button type="button" class="sp-btn sm red" data-cpm="own" title="Armar un composite desde cero con fotos de tu computadora, sin depender de ninguna modelo">＋ NUEVO COMPOSITE</button><span id="cp2Own" class="cp2-ol"></span></div><div class="cp2-t"><input id="cp2Q" type="search" placeholder="🔎 Buscar modelo…" autocomplete="off"><button type="button" class="sp-btn sm" data-cpm="f" data-v="1" id="cp2F" title="Mostrar solo las que ya tienen composite">✓ CON COMPOSITE <small>'+(r.list||[]).length+'</small></button>'
     +(r.folderUrl?'<a class="sp-btn sm" href="'+esc(r.folderUrl)+'" target="_blank" rel="noopener" title="Abrir la carpeta _composites en Drive">📁 CARPETA</a>':'')+'<button type="button" class="sp-btn sm" data-cpm="use" title="Quién usó el composite y qué hizo">📊 USO</button></div><div class="cp2-l" id="cp2L">'+order.map(row).join('')+'</div>';
   dlg({title:'🧩 COMPOSITES · '+(r.list||[]).length+' guardados',html:h,wide:true,buttons:[],x:true});
+  get({action:'compPropListV350',pin:PIN},0,20000).then(function(o){var el=$('cp2Own');if(!el)return;el.innerHTML=(o.list||[]).map(function(c){return '<span class="cp2-oc"><img alt="" data-cpm="ownopen" data-id="'+esc(c.id)+'" title="Abrir y seguir editando" src="'+esc(thumb({fileId:c.preview},240))+'"><b data-cpm="ownopen" data-id="'+esc(c.id)+'">'+esc(c.title)+'</b><button type="button" class="sp-btn sm danger" data-cpm="owndel" data-id="'+esc(c.id)+'" title="Borrar">🗑</button></span>'}).join('')}).catch(function(){});
   var box=$('spDlgB'),on=false;function flt(){var q=norm($('cp2Q').value||'');[].forEach.call(box.querySelectorAll('.cp2-r'),function(e){e.style.display=((!q||e.dataset.n.indexOf(q)>=0)&&(!on||e.dataset.h==='1'))?'':'none'})}
   $('cp2Q').addEventListener('input',flt);
   box.addEventListener('click',async function(e){var b=e.target.closest('[data-cpm]');if(!b)return;var k=b.dataset.cpm;
     if(k==='f'){on=!on;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('red',on);flt();return}
     if(k==='use'){if(dlgResolve)dlgResolve({v:'no'});setTimeout(openCmpUse,80);return}
     if(k==='view'){cpvOpen((r.list||[]).slice(),b.dataset.pid);return}
+    if(k==='own'){if(dlgResolve)dlgResolve({v:'no'});setTimeout(function(){myComposite('',cmpOwnBase())},80);return}
+    if(k==='ownopen'){if(dlgResolve)dlgResolve({v:'no'});setTimeout(function(){cmpOwnOpen(b.dataset.id)},80);return}
+    if(k==='owndel'){if(!await confirmDlg('BORRAR COMPOSITE PROPIO','Se borra este composite y sus fotos (van a la papelera de Drive).','SÍ, BORRAR'))return;try{await post({action:'compPropDelV350',pin:PIN,id:b.dataset.id});toast('Borrado.');openCmpPanel()}catch(x){toast(x.message||x)}return}
     if(k==='mk'){if(dlgResolve)dlgResolve({v:'no'});setTimeout(function(){myComposite(b.dataset.pid)},80);return}
     if(k==='del'){if(!await confirmDlg('BORRAR COMPOSITE','Se borra el composite guardado de esta modelo (va a la papelera de Drive). Ella podrá generar otro.','SÍ, BORRAR')){return}
       try{await post({action:'compositeDeleteV302',pin:PIN,galleryId:g.id,pid:b.dataset.pid});CP.ht=0;toast('Composite borrado.');openCmpPanel()}catch(x){toast(x.message||x)}}});
@@ -20161,7 +20170,8 @@ function cmpBrand(c,r,o,cert){var F='Montserrat,Arial,sans-serif',z=26,x=r.x+r.w
   c.font='700 9px '+F;c.fillStyle='#e50914';var tx='@tomaunomodels',tw=c.measureText(tx).width;c.fillText(tx,x,yy+12);
   CMP.lk={x:x-tw,y:yy+3,w:tw,h:13};c.restore()}
 function cmpBusy(msg){var d=document.createElement('div');d.id='spBusy';d.className='sp-busy';d.innerHTML='<div><i></i><b>'+esc(msg)+'</b></div>';document.body.appendChild(d);return function(){d.remove()}}
-async function cmpImg(p){CMP.cache=CMP.cache||{};if(!CMP.cache[p.id])CMP.cache[p.id]=p.u?await new Promise(function(ok,ko){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ko(new Error('No pude leer esa imagen.'))};im.src=p.u}):await imageForCanvas(p);return CMP.cache[p.id]}
+async function cmpImg(p){CMP.cache=CMP.cache||{};if(p.ph&&!CMP.cache[p.id]){var pc=document.createElement('canvas');pc.width=600;pc.height=800;var px2=pc.getContext('2d');px2.fillStyle='#1c1c1f';px2.fillRect(0,0,600,800);px2.fillStyle='#555';px2.font='bold 90px sans-serif';px2.textAlign='center';px2.fillText('＋',300,420);px2.font='bold 34px sans-serif';px2.fillText('SUBIR FOTO',300,490);CMP.cache[p.id]=await new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.src=pc.toDataURL('image/png')})}
+  if(!CMP.cache[p.id])CMP.cache[p.id]=p.u?await new Promise(function(ok,ko){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ko(new Error('No pude leer esa imagen.'))};im.src=p.u}):await imageForCanvas(p);return CMP.cache[p.id]}
 async function cmpLogos(){if(!CMP.lgm)CMP.lgm=await loadImg(LOGO_MODELS_V287,false);if(!CMP.lgc)CMP.lgc=await loadImg(LOGO_CLASSIC_V289,false)}
 function cmpState(v,w){
   var ims=CMP.sel.map(function(p){return CMP.cache[p.id]});
@@ -20279,37 +20289,52 @@ function cmpBindCv(cv){var d=null,raf=0,pts={},pin=null;
   function up(e){delete pts[e.pointerId];if(pin){if(Object.keys(pts).length<2)pin=null;d=null;return}if(!d)return;var m=d.moved,n=d.n;d=null;if(!m&&cell(e)===n){sel(n)}}
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(e){delete pts[e.pointerId];pin=null;d=null})}
 async function cmpPick(slot){
+  if(CMP.me&&CMP.me.own){var cf=$('csFile');if(cf)cf.click();return}
   var mine=CMP.mine,cur=CMP.sel[slot],used={};CMP.sel.forEach(function(p){used[p.id]=1});
   var at=mine.findIndex(function(p){return p.id===cur.id}),nx=null;
   for(var i=1;i<=mine.length;i++){var p=mine[(at+i)%mine.length];if(!used[p.id]){nx=p;break}}
   if(!nx)return;var hide=cmpBusy('Cambiando foto…');try{await cmpImg(nx);CMP.sel[slot]=nx;delete CMP.adj[slot];cmpEdSync();cmpPaint()}catch(e){toast(e.message||e)}finally{hide()}
 }
+function cmpOwnForm(){var d=CMP.d,m=d.model||{};function I(k,l,v,w){return '<label class="cs-f" style="flex:1 1 '+w+'px">'+l+'<input data-cd="'+k+'" value="'+esc(v||'')+'" maxlength="60"></label>'}
+  return '<div class="cs-df"><label class="cs-f" style="flex:1 1 100%">Título para guardarlo<input id="csTitle" maxlength="80" value="'+esc(CMP.ownTitle||'')+'" placeholder="Ej: Composite de Javier"></label>'+I('name','Nombre',d.name,180)+I('age','Edad',m.age,70)+I('height','Altura (cm)',m.height,90)+I('bust','Busto',m.bust,70)+I('waist','Cintura',m.waist,70)+I('hip','Cadera',m.hip,70)+I('locality','Localidad',m.locality,120)+I('province','Provincia',m.province,120)+I('agency','Agencia',m.agency,120)+I('instagram','Instagram',d.instagram,140)+I('whatsapp','WhatsApp',d.whatsapp,140)+'</div>'}
+function cmpOwnBase(){var sel=[];for(var i=0;i<5;i++)sel.push({id:'ph'+i,ph:true,fileId:''});return {d:{name:'',instagram:'',whatsapp:'',model:{}},sel:sel}}
+async function cmpOwnOpen(id){var hide=cmpBusy('Abriendo…');try{var r=await get({action:'compPropGetV350',pin:PIN,id:id},0,20000),st=r.state||{},sel=(st.slots||[]).map(function(sl,i){return sl&&sl.fid?{id:sl.fid,fileId:sl.fid,n:'foto'}:{id:'ph'+i,ph:true,fileId:''}});while(sel.length<5)sel.push({id:'ph'+sel.length,ph:true,fileId:''});hide();myComposite('',{id:r.id,title:r.title,d:st.d||{name:'',instagram:'',whatsapp:'',model:{}},sel:sel.slice(0,5),v:st.v,bw:st.bw,phone:st.phone,adj:st.adj||{}})}catch(e){hide();toast(e.message||e,5000)}}
+async function cmpOwnSave(){var b=document.querySelector('[data-cs=ownsave]'),hide=cmpBusy('Guardando tu composite…');if(b)b.disabled=true;
+  try{var slots=[],imgs=[];for(var i=0;i<CMP.sel.length;i++){var p=CMP.sel[i];if(p.ph)slots.push({ph:1});else if(p.fileId&&!p.u)slots.push({fid:p.fileId});else{var bl=await (await fetch(p.u)).blob(),du=await pxResize(bl,1600);imgs.push({slot:i,data:du});slots.push({nw:1})}}
+    var tt=$('csTitle'),title=String((tt&&tt.value)||CMP.d.name||'Composite').trim();
+    var cv=cmpRender(CMP.v,(CMP.v?1920:1600)/1123*.5),bl2=await cmpBlob(cv,.8),pv=await new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(bl2)});
+    var r=await post({action:'compPropSaveV350',pin:PIN,id:CMP.ownId||'',title:title,state:JSON.stringify({v:CMP.v,bw:CMP.bw,phone:CMP.phone,adj:CMP.adj,d:{name:CMP.d.name||'',instagram:CMP.d.instagram||'',whatsapp:CMP.d.whatsapp||'',model:CMP.d.model||{}},slots:slots}),imgs:imgs,preview:pv},0,120000);
+    CMP.ownId=r.id;CMP.ownTitle=title;Object.keys(r.slots||{}).forEach(function(k){var i=Number(k),old=CMP.sel[i],fid=r.slots[k];CMP.cache[fid]=CMP.cache[old.id];CMP.sel[i]={id:fid,fileId:fid,n:old.n||'foto'}});
+    toast('✓ Composite guardado. Lo encontrás en COMPOSITES → MIS COMPOSITES',5000)}
+  catch(e){toast(e.message||e,6000)}finally{hide();if(b)b.disabled=false}}
 async function cmpShuffle(){
   var a=CMP.mine.slice(),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}
   var pick=a.slice(0,5),hide=cmpBusy('Mezclando las fotos…');try{await Promise.all(pick.map(cmpImg));CMP.sel=pick;CMP.adj={};CMP.sidx=-1;CMP.swap=false;try{cmpEdSync()}catch(x){}cmpPaint()}catch(e){toast(e.message||e)}finally{hide()}
 }
 function selByModel(){selEnsure();var by={};S.photos.forEach(function(p){if(SEL.items[p.id]&&p.photographerId&&!p.hidden&&!p.pending&&!p.broken){var k=String(p.photographerId);(by[k]=by[k]||[]).push(p)}});return by}
 function cmpEntry(){var by=selByModel(),k=Object.keys(by);if(k.length===1){myComposite(k[0]);return}openCmpPanel()}
-async function myComposite(asPid){
-  var g=S.gallery,me=asPid?{pid:String(asPid),token:'',admin:true}:getMe();if(!me)return;
-  var mine=S.photos.filter(function(p){return String(p.photographerId)===String(me.pid)});
-  if(mine.length<4){toast('Para tu composite de regalo necesitás al menos 4 fotos subidas (te faltan '+(4-mine.length)+').',5500);return}
+async function myComposite(asPid,own){
+  var g=S.gallery,me=own?{pid:'own',token:'',admin:true,own:true}:(asPid?{pid:String(asPid),token:'',admin:true}:getMe());if(!me)return;
+  var mine=own?[]:S.photos.filter(function(p){return String(p.photographerId)===String(me.pid)});
+  if(!own&&mine.length<4){toast('Para tu composite de regalo necesitás al menos 4 fotos subidas (te faltan '+(4-mine.length)+').',5500);return}
   var hide=cmpBusy('Creando el composite…');
   try{
-    var d=await post(me.admin?{action:'myModelData',galleryId:g.id,pid:me.pid,pin:PIN}:{action:'myModelData',galleryId:g.id,pid:me.pid,token:me.token});
+    var d=own?own.d:await post(me.admin?{action:'myModelData',galleryId:g.id,pid:me.pid,pin:PIN}:{action:'myModelData',galleryId:g.id,pid:me.pid,token:me.token});
+    if(own){CMP={me:me,mine:[],d:d,sel:own.sel,v:!!own.v,adj:own.adj||{},bw:!!own.bw,sidx:-1,swap:false,phone:!!own.phone,cert:false,cache:{},ownId:own.id||'',ownTitle:own.title||''}}else{
     var chosen=asPid?(selByModel()[String(me.pid)]||[]):[],a=mine.filter(function(p){return chosen.indexOf(p)<0}),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}
-    CMP={me:me,mine:mine,d:d,sel:chosen.slice(0,5).concat(a).slice(0,5),v:false,adj:{},bw:false,sidx:-1,swap:false,phone:false,cert:!!(d.model&&d.model.tomauno),cache:{}};
+    CMP={me:me,mine:mine,d:d,sel:chosen.slice(0,5).concat(a).slice(0,5),v:false,adj:{},bw:false,sidx:-1,swap:false,phone:false,cert:!!(d.model&&d.model.tomauno),cache:{}};}
     await Promise.all(CMP.sel.map(cmpImg));await cmpLogos();
   }catch(e){hide();toast(e.message||e);return}
   hide();
   var h='<div class="cs-w"><canvas id="csCv" title="Tocá una foto para editarla: arrastrala para moverla y usá el zoom"></canvas>'
    +'<div class="cs-ed" id="csEd" style="display:none"><b id="csEn"></b><input type="range" id="csZ" min="50" max="300" value="100" title="Zoom de esta foto"><button type="button" class="sp-btn sm" data-cs="fit" title="Mostrar la foto completa dentro del recuadro">⤢ COMPLETA</button><button type="button" class="sp-btn sm" data-cs="rst" title="Volver al encuadre original">↺ ORIGINAL</button><button type="button" class="sp-btn sm" data-cs="chg" title="Cambiar esta foto por otra tuya">🔄 CAMBIAR</button><button type="button" class="sp-btn sm" data-cs="swp" id="csSw" title="Tocá después otra foto del composite para intercambiar lugares">⇄ INTERCAMBIAR</button><button type="button" class="sp-btn sm red" data-cs="done" title="Terminar de editar">✓ LISTO</button></div>'
-   +'<div class="cs-r"><label class="cs-ph"><input type="checkbox" id="csH" checked> Horizontal</label><label class="cs-ph"><input type="checkbox" id="csV"> Vertical</label><label class="cs-ph"><input type="checkbox" id="csPh"> Incluir mi teléfono</label><label class="cs-ph"><input type="checkbox" id="csBw"> Blanco y negro</label><button type="button" class="sp-btn sm" data-cs="mix" title="Cambiar todas las fotos por otras tuyas">🔀 MEZCLAR FOTOS</button><button type="button" class="sp-btn sm" data-cs="up" title="'+(me.admin?'Subir fotos desde tu equipo para usarlas en el composite. Clave para compartir: la clave de la galería + 00':'Usá fotos de tu celular o compu en el composite (opción premium)')+'">⬆ SUBIR FOTOS'+(me.admin?'':' 🔑')+'</button><span id="csKeyW" style="display:none"><input id="csKey" type="password" placeholder="Clave premium" autocomplete="off" maxlength="40" style="background:#111;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 8px;width:130px"> <button type="button" class="sp-btn sm red" data-cs="keyok">OK</button></span><input type="file" id="csFile" accept="image/*" multiple style="display:none"><small>Tocá una foto para moverla, hacerle zoom o cambiarla.</small></div>'
-   +'<div class="cs-a"><button type="button" class="sp-btn sm red" data-cs="img" title="Descargar el composite como imagen">⬇ DESCARGAR</button><button type="button" class="sp-btn sm" data-cs="pdf" title="Descargar el composite en PDF">⬇ PDF</button><button type="button" class="sp-btn sm" data-cs="print" title="Imprimir el composite en tu impresora">🖨 IMPRIMIR</button><button type="button" class="sp-btn sm" data-cs="order" title="Pedir que Tomauno te lo imprima en papel fotográfico de calidad, tamaño A4">🖨 PEDIR A4 · '+money(g0A4())+'</button><button type="button" class="sp-btn sm" data-cs="share" title="Compartir el composite en Instagram, WhatsApp u otra app">📤 COMPARTIR</button><button type="button" class="sp-btn sm" data-cs="copyimg" title="Copiar la imagen para pegarla en WhatsApp">📋 COPIAR IMAGEN</button>'+(me.admin?'<button type="button" class="sp-btn sm" data-cs="copy" id="csCp" title="Guardar una copia en la carpeta _composites de Drive (no cambia el composite de la modelo)">💾 GUARDAR COPIA</button>':'<button type="button" class="sp-btn sm" data-cs="link" id="csLk" title="Copiar el link para compartir tu composite">🔗 COPIAR LINK</button>')+'</div></div>';
-  var pr=dlg({title:me.admin?'🧩 COMPOSITE · '+String(d.name||''):'🧩 MI COMPOSITE',html:h,wide:true,buttons:[],x:true});cmpTrack('abrio');
+   +(me.own?cmpOwnForm():'')+'<div class="cs-r"><label class="cs-ph"><input type="checkbox" id="csH" checked> Horizontal</label><label class="cs-ph"><input type="checkbox" id="csV"> Vertical</label><label class="cs-ph"><input type="checkbox" id="csPh"> Incluir mi teléfono</label><label class="cs-ph"><input type="checkbox" id="csBw"> Blanco y negro</label>'+(me.own?'':'<button type="button" class="sp-btn sm" data-cs="mix" title="Cambiar todas las fotos por otras tuyas">🔀 MEZCLAR FOTOS</button>')+'<button type="button" class="sp-btn sm" data-cs="up" title="'+(me.admin?'Subir fotos desde tu equipo para usarlas en el composite. Clave para compartir: la clave de la galería + 00':'Usá fotos de tu celular o compu en el composite (opción premium)')+'">⬆ SUBIR FOTOS'+(me.admin?'':' 🔑')+'</button><span id="csKeyW" style="display:none"><input id="csKey" type="password" placeholder="Clave premium" autocomplete="off" maxlength="40" style="background:#111;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 8px;width:130px"> <button type="button" class="sp-btn sm red" data-cs="keyok">OK</button></span><input type="file" id="csFile" accept="image/*" multiple style="display:none"><small>Tocá una foto para moverla, hacerle zoom o cambiarla.</small></div>'
+   +'<div class="cs-a"><button type="button" class="sp-btn sm red" data-cs="img" title="Descargar el composite como imagen">⬇ DESCARGAR</button><button type="button" class="sp-btn sm" data-cs="pdf" title="Descargar el composite en PDF">⬇ PDF</button><button type="button" class="sp-btn sm" data-cs="print" title="Imprimir el composite en tu impresora">🖨 IMPRIMIR</button>'+(me.own?'':'<button type="button" class="sp-btn sm" data-cs="order" title="Pedir que Tomauno te lo imprima en papel fotográfico de calidad, tamaño A4">🖨 PEDIR A4 · '+money(g0A4())+'</button>')+'<button type="button" class="sp-btn sm" data-cs="share" title="Compartir el composite en Instagram, WhatsApp u otra app">📤 COMPARTIR</button><button type="button" class="sp-btn sm" data-cs="copyimg" title="Copiar la imagen para pegarla en WhatsApp">📋 COPIAR IMAGEN</button>'+(me.own?'<button type="button" class="sp-btn sm red" data-cs="ownsave" title="Guardar este composite para volver a editarlo después">💾 GUARDAR</button>':me.admin?'<button type="button" class="sp-btn sm" data-cs="copy" id="csCp" title="Guardar una copia en la carpeta _composites de Drive (no cambia el composite de la modelo)">💾 GUARDAR COPIA</button>':'<button type="button" class="sp-btn sm" data-cs="link" id="csLk" title="Copiar el link para compartir tu composite">🔗 COPIAR LINK</button>')+'</div></div>';
+  var pr=dlg({title:me.own?'🧩 COMPOSITE PROPIO':me.admin?'🧩 COMPOSITE · '+String(d.name||''):'🧩 MI COMPOSITE',html:h,wide:true,buttons:[],x:true});cmpTrack('abrio');
   var box=$('spDlgB');cmpPaint();
   var cv=$('csCv');
   if(cv)cmpBindCv(cv);
+  [].forEach.call(box.querySelectorAll('[data-cd]'),function(i){i.addEventListener('input',function(){var k=i.dataset.cd;if(k==='name'||k==='instagram'||k==='whatsapp')CMP.d[k]=i.value;else{CMP.d.model=CMP.d.model||{};CMP.d.model[k]=i.value}cmpPaint()})});
   var bwc=$('csBw');if(bwc)bwc.addEventListener('change',function(){CMP.bw=bwc.checked;cmpPaint()});
   var csf=$('csFile');if(csf)csf.addEventListener('change',async function(){var fl=[].slice.call(csf.files||[]).slice(0,8);csf.value='';if(!fl.length)return;var hide=cmpBusy('Cargando tus fotos…');
     try{var at=CMP.sidx>=0?CMP.sidx:0;for(var i=0;i<fl.length;i++){var p={id:'u_'+Date.now()+'_'+i,u:URL.createObjectURL(fl[i]),n:fl[i].name,author:'',instagram:''};await cmpImg(p);CMP.mine.push(p);var sl=at+i;if(sl>4)sl=4;CMP.sel[sl]=p;delete CMP.adj[sl]}
@@ -20320,6 +20345,7 @@ async function myComposite(asPid){
   if(ch)ch.addEventListener('change',function(){orient(false)});if(cvv)cvv.addEventListener('change',function(){orient(true)});
   if(box)box.addEventListener('click',function(e){var b=e.target.closest('[data-cs]');if(!b)return;var k=b.dataset.cs;
     if(b.disabled)return;if(k==='close'){if(dlgResolve)dlgResolve({v:'no'});return}
+    if(k==='ownsave'){cmpOwnSave();return}
     if(k==='up'){if(me.admin||CMP.upOk||sessionStorage.getItem('TOMAUNO_COUP_'+g.id)){CMP.upOk=true;$('csFile').click()}else{$('csKeyW').style.display='';$('csKey').focus()}return}
     if(k==='keyok'){var kk=String($('csKey').value||'').trim(),pw=String(g.__password||'');if(kk&&pw&&(kk===pw+'00'||kk==='323334')){CMP.upOk=true;try{sessionStorage.setItem('TOMAUNO_COUP_'+g.id,'1')}catch(x){}$('csKeyW').style.display='none';toast('✓ Opción premium activada',2500);$('csFile').click()}else toast('Esa clave no es correcta.',3000);return}
     if(k!=='mix')cmpTrack(k);
@@ -22269,7 +22295,7 @@ function init(){
 }
 try{ctBind()}catch(e){}
 try{if(typeof window.luxAlert==='function'&&!window.__luxDd){var _lx=window.luxAlert,_ll={};window.__luxDd=1;window.luxAlert=function(t,m){var k=String(t)+'|'+String(m),n=Date.now();if(_ll[k]&&n-_ll[k]<4000)return;_ll[k]=n;return _lx.apply(this,arguments)}}}catch(e){}
-window.tomaunoSpecial={openPrac:function(i){return openPrac(i)},openEntrena:function(){return openEntrena()},openFaq:function(i){return openFaq(i)},openPrints:function(g){return openPrints(g)},openProsPublic:function(i){return openProsPublic(i)},closeForOrders:function(){try{if(!document.getElementById('spGallery')&&!document.getElementById('spAdmin'))return;S.fromAdmin=false;closeGallery();closeLayer('spAdmin')}catch(e){}},openProDataForm:function(a,b,c){return openProDataForm(a,b,c)},pollAlerts:function(){return pollAlerts()},openMsgInbox:function(g){return openMsgInbox(g)},crText:function(d,t){return crText(d,t)},crPdf:function(d,t){return crPdf(d,t)},renderGrid:function(){return renderGrid()},cpvOpen:function(l,p){return cpvOpen(l,p)},_ct:function(){return CT},openCatalog:function(){return openCatalog()},ctHtml:function(o){return ctHtml(o)},cmp:function(){return CMP},_S:function(){return S},_openMark:function(p){return openMark(p)},svParse:function(t){return svParse(t)},openCmpUse:function(){return openCmpUse()},openReviewForm:openReviewForm,renderCastStrip:renderCastStrip,openUpload:openUpload,cfgCopy:cfgCopy,cfgPaste:cfgPaste,openConfig:openConfig,openCastAdm:openCastAdm,openCastingLink:openCastingLink,al:AL,cast:CAST,openGallery:openGallery,openAdmin:openAdmin,state:S,admin:A,pollAlerts:pollAlerts,refreshHome:refreshHome,st:ST,syncEntry:syncEntry,openInbox:openInbox,castPostList:castPostList,castConvText:castConvText,castSelPhonesText:castSelPhonesText};
+window.tomaunoSpecial={openCmpPanel:function(){return openCmpPanel()},cmpOwn:function(){return myComposite('',cmpOwnBase())},openPrac:function(i){return openPrac(i)},openEntrena:function(){return openEntrena()},openFaq:function(i){return openFaq(i)},openPrints:function(g){return openPrints(g)},openProsPublic:function(i){return openProsPublic(i)},closeForOrders:function(){try{if(!document.getElementById('spGallery')&&!document.getElementById('spAdmin'))return;S.fromAdmin=false;closeGallery();closeLayer('spAdmin')}catch(e){}},openProDataForm:function(a,b,c){return openProDataForm(a,b,c)},pollAlerts:function(){return pollAlerts()},openMsgInbox:function(g){return openMsgInbox(g)},crText:function(d,t){return crText(d,t)},crPdf:function(d,t){return crPdf(d,t)},renderGrid:function(){return renderGrid()},cpvOpen:function(l,p){return cpvOpen(l,p)},_ct:function(){return CT},openCatalog:function(){return openCatalog()},ctHtml:function(o){return ctHtml(o)},cmp:function(){return CMP},_S:function(){return S},_openMark:function(p){return openMark(p)},svParse:function(t){return svParse(t)},openCmpUse:function(){return openCmpUse()},openReviewForm:openReviewForm,renderCastStrip:renderCastStrip,openUpload:openUpload,cfgCopy:cfgCopy,cfgPaste:cfgPaste,openConfig:openConfig,openCastAdm:openCastAdm,openCastingLink:openCastingLink,al:AL,cast:CAST,openGallery:openGallery,openAdmin:openAdmin,state:S,admin:A,pollAlerts:pollAlerts,refreshHome:refreshHome,st:ST,syncEntry:syncEntry,openInbox:openInbox,castPostList:castPostList,castConvText:castConvText,castSelPhonesText:castSelPhonesText};
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pollAlerts()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
