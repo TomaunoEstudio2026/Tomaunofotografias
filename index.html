@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V345</div>
+<div id="v110Version">TOMAUNO FOTOS · V346</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16428,6 +16428,16 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .px-cam .px-bar{position:absolute;left:0;right:0;bottom:12px;justify-content:center;z-index:2}
 
 .px-ar .im{position:relative}.px-ar .im .nof{pointer-events:none}.px-ent{max-width:520px;margin:0 auto}.px-ent h2{margin:6px 0 10px}.px-ent p{color:#ddd;line-height:1.55;margin:0 0 10px}
+
+/* V346 */
+.px-cfg label b{font-size:24px;line-height:1}
+.px-cam .px-pip{width:40%;max-width:none;touch-action:none;cursor:grab;z-index:3}
+.px-cam .px-vp.contain video,.px-cam .px-vp.contain .px-ghost{object-fit:contain}
+.px-bg{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.px-bg img{max-width:96%;max-height:82%;object-fit:contain;border-radius:10px}.px-bg b{color:#fff;font-size:14px;letter-spacing:1px;text-align:center;padding:0 10px}
+.px-bn{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:min(42vw,230px);font-weight:900;color:#fff;opacity:.85;text-shadow:0 4px 24px #000;pointer-events:none;z-index:2}
+.px-shot .rf{position:absolute;left:3px;bottom:3px;width:30px;height:40px;object-fit:cover;border:1px solid #fff;border-radius:4px}
+.px-nota{color:#ddd;font-size:12px;margin:4px 0 6px}
+.px-refs{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}.px-zm{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.7);border:1px solid #fff;border-radius:8px;padding:3px 7px;font-size:14px;cursor:zoom-in}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16780,7 +16790,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V345';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V346';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16789,7 +16799,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=345,SRV={v:null,warned:false};
+var SRV_MIN=346,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17824,7 +17834,7 @@ async function drRevInact(){
   drRender();toast('Revisión: '+del+' borrado'+(del===1?'':'s')+' · '+kept+' mantenido'+(kept===1?'':'s')+' · '+warned+' avisado'+(warned===1?'':'s'),5000)
 }
 /* ===== V342 · PRÁCTICA con cámara (retos) ===== */
-var PX={retos:null,nuevas:0,r:null,refId:'',cfg:{n:3,iv:5,ghost:true,flash:true,snd:true},shots:[],stream:null,face:'user',run:0,name:'',key:'',ed:null,ac:null,wl:null,sid:'',oks:{},sesF:''};
+var PX={retos:null,nuevas:0,r:null,refId:'',cfg:{n:3,iv:5,ghost:false,flash:true,snd:true},sel:[],selR:'',seq:[],fit:'cover',pipSz:1,nota:'',shots:[],stream:null,face:'user',run:0,name:'',key:'',ed:null,ac:null,wl:null,sid:'',oks:{},sesF:''};
 function pxSiteUrl(){return window.TOMAUNO_SITE||(/^https?:/.test(location.origin)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin:'https://tomaunofotografias.vercel.app')}
 function pxName(){var n='';try{n=localStorage.getItem('TOMAUNO_PRAC_NAME')||''}catch(e){}if(n)return n;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('TOMAUNO_SP_ME_')===0){var o=JSON.parse(localStorage.getItem(k)||'{}');if(o&&o.name)return o.name}}}catch(e){}return ''}
 function pxMe(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('TOMAUNO_SP_ME_')===0){var o=JSON.parse(localStorage.getItem(k)||'{}');if(o&&o.pid)return {pid:o.pid,galleryId:k.slice(14)}}}}catch(e){}return {pid:'',galleryId:''}}
@@ -17833,7 +17843,7 @@ function pxSub(t){var e=$('spPracS');if(e)e.textContent=t}
 async function pxLoad(){var seen=0;try{seen=Number(localStorage.getItem('TOMAUNO_PX_SEEN')||0)}catch(e){}
   var r=await get({action:'retosListV342',pin:isAdm()?PIN:'',since:seen},1);PX.retos=(r&&r.retos)||[];PX.nuevas=(r&&r.nuevas)||0;PX.entrena=!(r&&r.entrena===false);PX.libres=(r&&r.libres)||0;PX.entOff=(r&&r.entrenaOff)||'';return PX.retos}
 function pxReto(id){return (PX.retos||[]).filter(function(x){return x.id===id})[0]}
-function pxCover(r){var im=(r.refs||[]).filter(function(x){return x.kind==='image'})[0],vd=(r.refs||[]).filter(function(x){return x.kind==='video'})[0];return im?'<img alt="" loading="lazy" src="'+esc(thumb({fileId:im.id},480))+'">':vd?'<div class="nof">🎬</div><img alt="" loading="lazy" src="'+esc(thumb({fileId:vd.id,video:true},480))+'">':'<div class="nof">📷</div>'}
+function pxCover(r){var im=(r.refs||[]).filter(function(x){return x.kind==='image'})[0],vd=(r.refs||[]).filter(function(x){return x.kind==='video'})[0];return im?'<img alt="" loading="lazy" src="'+esc(thumb({fileId:im.id},480))+'">':vd?'<img alt="" loading="lazy" src="'+esc(thumb({fileId:vd.id,video:true},480))+'">':'<div class="nof">📷</div>'}
 async function openPrac(retoId){
   openLayer('spPrac');pxStop();$('spPracAdm').style.display=isAdm()?'':'none';pxName();PX.name=pxName();
   pxB('<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando…</div>');
@@ -17856,24 +17866,26 @@ function pxClose(){pxStop();closeLayer('spPrac')}
 function pxHome(){
   pxStop();pxSub('Elegí un reto y practicá frente a la cámara');var l=PX.retos||[];
   if(!l.length){pxB('<div class="px-empty">'+(isAdm()?'Todavía no creaste ningún reto activo. Tocá ⚙ RETOS arriba.':'Por ahora no hay retos activos. ¡Volvé pronto!')+'</div>');return}
-  pxB('<div class="px-intro">Armá tu sesión: la cámara dispara sola con cuenta regresiva. Apoyá el celular, imitá la pose de referencia y al final elegís las que querés enviar.</div><div class="px-cards">'+l.map(function(r){return '<button type="button" class="px-card" data-pxr="'+esc(r.id)+'" title="Empezar este reto"><div class="im">'+pxCover(r)+'</div><b>'+esc(r.name)+'</b><small>'+esc(r.desc||'')+'</small><span class="px-meta">'+(r.mode==='secuencia'?'Secuencia':'Elegís la pose')+' · '+pxN(r)+' tomas'+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</span></button>'}).join('')+'</div>')}
+  pxB('<div class="px-intro">Armá tu sesión: la cámara dispara sola con cuenta regresiva. Apoyá el celular, imitá la pose de referencia y al final elegís las que querés enviar.</div><div class="px-cards">'+l.map(function(r){return '<button type="button" class="px-card" data-pxr="'+esc(r.id)+'" title="Empezar este reto"><div class="im">'+pxCover(r)+'</div><b>'+esc(r.name)+'</b><small>'+esc(r.desc||'')+'</small><span class="px-meta">'+(r.mode==='secuencia'?'Secuencia · '+pxN(r)+' tomas':'Elegís tus poses')+((r.refs||[]).some(function(x){return x.kind==='video'})?' · 🎬':'')+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</span></button>'}).join('')+'</div>')}
 function pxN(r){var n=(r.refs||[]).filter(function(x){return x.kind==='image'}).length;return r.mode==='secuencia'&&n?n:r.tomas}
 function pxRefHtml(r){
   var imgs=(r.refs||[]).filter(function(x){return x.kind==='image'}),vid=(r.refs||[]).filter(function(x){return x.kind==='video'})[0],h='';
   if(vid)h+='<div class="px-vref"><div class="px-lbl">🎬 VIDEO DE REFERENCIA</div><video id="pxRefV" data-vid="'+esc(vid.id)+'" src="'+esc(vidSrc({fileId:vid.id}))+'" poster="'+esc(thumb({fileId:vid.id,video:true},800))+'" controls loop muted playsinline preload="metadata"></video></div>';
-  if(imgs.length){h+='<div class="px-lbl">'+(r.mode==='elegir'?'👆 ELEGÍ LA POSE QUE QUERÉS PRACTICAR':'ORDEN DE LAS POSES')+'</div><div class="px-refs">'+imgs.map(function(x,i){return '<button type="button" class="px-ref'+(r.mode==='elegir'&&PX.refId===x.id?' on':'')+'" data-pxref="'+esc(x.id)+'"'+(r.mode==='elegir'?'':' disabled')+'><img alt="" loading="lazy" src="'+esc(thumb({fileId:x.id},480))+'">'+(r.mode==='secuencia'?'<i>'+(i+1)+'</i>':'')+'</button>'}).join('')+'</div>'}
+  if(imgs.length){h+='<div class="px-lbl">'+(r.mode==='elegir'?'👆 ELEGÍ LAS POSES QUE TE ANIMÁS A HACER (podés elegir varias)':'ORDEN DE LAS POSES')+'</div><div class="px-refs">'+imgs.map(function(x,i){return '<button type="button" class="px-ref'+(r.mode==='elegir'&&PX.sel.indexOf(x.id)>=0?' on':'')+'" data-pxref="'+esc(x.id)+'"'+(r.mode==='elegir'?'':' disabled')+'><img alt="" loading="lazy" src="'+esc(thumb({fileId:x.id},480))+'">'+(r.mode==='secuencia'?'<i>'+(i+1)+'</i>':'<i style="'+(PX.sel.indexOf(x.id)>=0?'':'display:none')+'">'+(PX.sel.indexOf(x.id)+1)+'</i>')+'<span class="px-zm" role="button" data-pxbig="'+esc(x.id)+'" title="Ver la foto en grande">🔍</span></button>'}).join('')+'</div>'}
   return h}
 function pxTg(k,l,t){return '<button type="button" class="px-tg'+(PX.cfg[k]?' on':'')+'" data-pxtg="'+k+'" title="'+t+'">'+l+'</button>'}
+function pxSelTxt(r){var n=PX.cfg.n;if(r.mode==='secuencia')return 'Vas a hacer <b>'+n+' toma'+(n===1?'':'s')+'</b>: una por cada pose, en orden.';return n?'Elegiste <b>'+n+' pose'+(n===1?'':'s')+'</b>: una toma por cada una.':'Tocá las poses que te animás a hacer.'}
+function pxSelPaint(){var r=PX.r;if(!r)return;document.querySelectorAll('#spPracB .px-ref').forEach(function(x){var k=PX.sel.indexOf(x.dataset.pxref),i=x.querySelector('i');x.classList.toggle('on',k>=0);if(i){i.style.display=k>=0?'':'none';i.textContent=k+1}});PX.cfg.n=PX.sel.length;var t=$('pxSelTxt');if(t)t.innerHTML=pxSelTxt(r)}
 function pxSetup(r){
   PX.r=r;pxStop();pxSub(r.name);var imgs=(r.refs||[]).filter(function(x){return x.kind==='image'});
-  if(r.mode==='elegir'&&!imgs.some(function(x){return x.id===PX.refId}))PX.refId=imgs[0]?imgs[0].id:'';
-  PX.cfg.n=pxN(r);PX.cfg.iv=r.interval;var fix=r.mode==='secuencia'&&imgs.length>0;
+  if(PX.selR!==r.id){PX.sel=[];PX.selR=r.id}PX.sel=PX.sel.filter(function(id){return imgs.some(function(x){return x.id===id})});
+  var fix=imgs.length>0;PX.cfg.n=fix?(r.mode==='secuencia'?imgs.length:PX.sel.length):pxN(r);PX.cfg.iv=r.interval;
   pxB('<div class="px-setup"><div class="px-st"><h2>'+(r.libre?'📷 ':'')+esc(r.name)+'</h2><p>'+esc(r.desc||'')+'</p>'+pxRefHtml(r)+'</div><div class="px-cfg"><div class="px-lbl">⚙ TU SESIÓN</div>'
-   +(fix?'<div class="px-who">Vas a hacer <b>'+PX.cfg.n+' toma'+(PX.cfg.n===1?'':'s')+'</b>: una por cada pose, en orden.</div>':'<label><span>Cantidad de tomas <b id="pxNv">'+PX.cfg.n+'</b></span><input type="range" id="pxN" min="1" max="10" value="'+PX.cfg.n+'"></label>')
+   +(fix?'<div class="px-who" id="pxSelTxt">'+pxSelTxt(r)+'</div>':'<label><span>Cantidad de tomas <b id="pxNv">'+PX.cfg.n+'</b></span><input type="range" id="pxN" min="1" max="10" value="'+PX.cfg.n+'"></label>')
    +'<label title="Podés hacerlo más rápido o más lento que lo sugerido"><span>Segundos entre tomas <b id="pxIv">'+PX.cfg.iv+'s</b></span><input type="range" id="pxI" min="2" max="20" value="'+PX.cfg.iv+'"></label>'
    +'<div class="px-tgs">'+(r.libre?'':pxTg('ghost','👻 Fantasma','Superpone la referencia en la cámara'))+pxTg('flash','⚡ Flash','Destello de pantalla al disparar')+pxTg('snd','🔊 Sonido','Click de obturador y bips de la cuenta')+'</div>'
    +(PX.name?'<div class="px-who">Participás como <b>'+esc(PX.name)+'</b> <button type="button" class="px-link" data-px="rename">cambiar</button></div>':'<label>Tu nombre<input type="text" id="pxNm" maxlength="60" placeholder="Nombre y apellido" autocomplete="name"></label>')
-   +(r.hasKey&&!isAdm()?'<label>Clave del reto<input type="password" id="pxKey" maxlength="40" autocomplete="off" value="'+esc(PX.key)+'"></label>':'')
+   +(r.libre?'<label>Título o qué querés mostrar (opcional)<input type="text" id="pxNota" maxlength="140" placeholder="Ej: mis primeras poses de pasarela" value="'+esc(PX.nota||'')+'"></label>':'')+(r.hasKey&&!isAdm()?'<label>Clave del reto<input type="password" id="pxKey" maxlength="40" autocomplete="off" value="'+esc(PX.key)+'"></label>':'')
    +'<button type="button" class="sp-btn red px-go" data-px="go" title="Abre la cámara y empieza la cuenta regresiva">● COMENZAR SESIÓN</button><button type="button" class="sp-btn sm" data-px="'+(r.libre?'close':'home')+'">'+(r.libre?'← VOLVER':'← OTROS RETOS')+'</button></div></div>')}
 function pxAudio(){try{if(!PX.ac){var C=window.AudioContext||window.webkitAudioContext;if(C)PX.ac=new C()}if(PX.ac&&PX.ac.state==='suspended')PX.ac.resume()}catch(e){}}
 function pxBeep(f,d){if(!PX.cfg.snd||!PX.ac)return;try{var o=PX.ac.createOscillator(),g=PX.ac.createGain();o.frequency.value=f;o.type='sine';g.gain.value=.25;o.connect(g);g.connect(PX.ac.destination);o.start();o.stop(PX.ac.currentTime+d)}catch(e){}}
@@ -17883,39 +17895,43 @@ async function pxCamStart(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Este navegador no permite usar la cámara. Probá con Chrome o Safari actualizado.');
   if(PX.stream){PX.stream.getTracks().forEach(function(t){t.stop()});PX.stream=null}
   var por=window.innerHeight>window.innerWidth;
-  PX.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:PX.face,width:{ideal:por?1080:1920},height:{ideal:por?1920:1080},aspectRatio:{ideal:por?9/16:16/9}},audio:false});
-  if(por){var _v=document.createElement('video');_v.srcObject=PX.stream;_v.muted=true;try{await _v.play()}catch(e){}await new Promise(function(ok){if(_v.videoWidth)return ok();_v.onloadedmetadata=function(){ok()};setTimeout(ok,2000)});
-    if(_v.videoWidth>_v.videoHeight){try{var st2=await navigator.mediaDevices.getUserMedia({video:{facingMode:PX.face,width:{exact:720},height:{exact:1280}},audio:false});PX.stream.getTracks().forEach(function(t){t.stop()});PX.stream=st2}catch(e){}}
-    _v.srcObject=null}
+  PX.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:PX.face,width:{ideal:por?1080:1920},height:{ideal:por?1440:1080}},audio:false});
   var v=$('pxV');v.srcObject=PX.stream;v.muted=true;try{await v.play()}catch(e){}
   await new Promise(function(ok){if(v.videoWidth)return ok();v.onloadedmetadata=function(){ok()};setTimeout(ok,2500)});
-    v.classList.toggle('mir',PX.face==='user');try{if(navigator.wakeLock)PX.wl=await navigator.wakeLock.request('screen')}catch(e){}}
+    try{var tr=PX.stream.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.zoom&&cp.zoom.min!=null)await tr.applyConstraints({advanced:[{zoom:cp.zoom.min}]})}catch(e){}
+  if(v.videoWidth){var ra=v.videoWidth/v.videoHeight,sa=window.innerWidth/window.innerHeight;PX.fit=Math.abs(ra/sa-1)<.25?'cover':'contain';var vq=$('pxVp');if(vq)vq.classList.toggle('contain',PX.fit==='contain')}
+  v.classList.toggle('mir',PX.face==='user');try{if(navigator.wakeLock)PX.wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function pxWait(ms,tok){return new Promise(function(ok,ko){var t0=Date.now();(function t(){if(PX.run!==tok)return ko('x');if(Date.now()-t0>=ms)return ok();setTimeout(t,80)})()})}
-function pxShowRef(i){var r=PX.r,imgs=(r.refs||[]).filter(function(x){return x.kind==='image'}),vid=(r.refs||[]).filter(function(x){return x.kind==='video'})[0],id=r.mode==='elegir'?PX.refId:(imgs.length?imgs[i%imgs.length].id:''),pip=$('pxPip'),gh=$('pxGh');
+function pxShowRef(i){var r=PX.r,imgs=(r.refs||[]).filter(function(x){return x.kind==='image'}),vid=(r.refs||[]).filter(function(x){return x.kind==='video'})[0],id=PX.seq&&PX.seq.length?PX.seq[i%PX.seq.length]:'',pip=$('pxPip'),gh=$('pxGh');
   if(id){var u=thumb({fileId:id},1000);pip.innerHTML='<img alt="" src="'+esc(u)+'"><span>REFERENCIA</span>';pip.style.display='';gh.src=u;gh.style.display=PX.cfg.ghost?'':'none'}
   else if(vid){pip.innerHTML='<video data-vid="'+esc(vid.id)+'" src="'+esc(vidSrc({fileId:vid.id}))+'" autoplay loop muted playsinline></video><span>REFERENCIA</span>';pip.style.display='';gh.style.display='none';var pv=pip.querySelector('video');if(pv)vidWatch(pv,function(){var im=document.createElement('img');im.alt='';im.src=thumb({fileId:vid.id,video:true},800);pv.replaceWith(im)})}
   else{pip.style.display='none';gh.style.display='none'}}
-function pxCapture(){var v=$('pxV'),w=v.videoWidth,h=v.videoHeight;if(!w)return Promise.resolve(null);var vp=$('pxVp'),ar=vp&&vp.clientHeight?vp.clientWidth/vp.clientHeight:w/h,sx=0,sy=0,sw=w,sh=h;if(w/h>ar){sw=Math.round(h*ar);sx=Math.round((w-sw)/2)}else{sh=Math.round(w/ar);sy=Math.round((h-sh)/2)}var sc=Math.min(1,1280/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*sc);c.height=Math.round(sh*sc);c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return new Promise(function(ok){c.toBlob(function(b){ok(b)},'image/jpeg',.86)})}
+function pxCapture(){var v=$('pxV'),w=v.videoWidth,h=v.videoHeight;if(!w)return Promise.resolve(null);var vp=$('pxVp'),ar=vp&&vp.clientHeight&&PX.fit==='cover'?vp.clientWidth/vp.clientHeight:w/h,sx=0,sy=0,sw=w,sh=h;if(w/h>ar){sw=Math.round(h*ar);sx=Math.round((w-sw)/2)}else{sh=Math.round(w/ar);sy=Math.round((h-sh)/2)}var sc=Math.min(1,1280/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*sc);c.height=Math.round(sh*sc);c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return new Promise(function(ok){c.toBlob(function(b){ok(b)},'image/jpeg',.86)})}
 async function pxGo(){
   var r=PX.r;if(!r)return;
   var nm=$('pxNm');if(nm){PX.name=String(nm.value||'').trim();if(!PX.name){toast('Escribí tu nombre para empezar.',3000);nm.focus();return}try{localStorage.setItem('TOMAUNO_PRAC_NAME',PX.name)}catch(e){}}
   var kk=$('pxKey');PX.key=kk?String(kk.value||'').trim():'';
-  if(r.mode==='elegir'&&!PX.refId&&(r.refs||[]).some(function(x){return x.kind==='image'})){toast('Elegí primero una pose.',3000);return}
+  var _im=(r.refs||[]).filter(function(x){return x.kind==='image'});if(r.mode==='elegir'&&_im.length&&!PX.sel.length){toast('Elegí al menos una pose.',3000);return}
+  PX.seq=_im.length?(r.mode==='elegir'?PX.sel.slice():_im.map(function(x){return x.id})):[];if(_im.length)PX.cfg.n=PX.seq.length;
+  var nt=$('pxNota');PX.nota=nt?String(nt.value||'').trim():'';
   pxAudio();
-  pxB('<div class="px-cam"><div class="px-vp" id="pxVp"><video id="pxV" playsinline muted autoplay></video><img class="px-ghost" id="pxGh" alt="" style="display:none"><div class="px-hudt" id="pxHt"></div><div class="px-cnt" id="pxCnt" style="display:none"></div><div class="px-pip" id="pxPip" style="display:none"></div><div class="px-flash" id="pxFl"></div><div class="px-msg" id="pxMsg">Abriendo cámara…</div></div><div class="px-bar"><button type="button" class="sp-btn sm" data-px="flip" title="Cambiar entre cámara frontal y trasera">🔄 CÁMARA</button><button type="button" class="sp-btn sm" data-px="cancel" title="Cancelar la sesión">✕ CANCELAR</button></div></div>');
+  pxB('<div class="px-cam"><div class="px-vp" id="pxVp"><video id="pxV" playsinline muted autoplay></video><img class="px-ghost" id="pxGh" alt="" style="display:none"><div class="px-hudt" id="pxHt"></div><div class="px-cnt" id="pxCnt" style="display:none"></div><div class="px-pip" id="pxPip" style="display:none"></div><div class="px-bg" id="pxBg" style="display:none"><img alt=""><b></b></div><div class="px-bn" id="pxBn" style="display:none"></div><div class="px-flash" id="pxFl"></div><div class="px-msg" id="pxMsg">Abriendo cámara…</div></div><div class="px-bar"><button type="button" class="sp-btn sm" data-px="fit" title="Ver la cámara completa o llenando la pantalla">⤢ ENCUADRE</button><button type="button" class="sp-btn sm" data-px="flip" title="Cambiar entre cámara frontal y trasera">🔄 CÁMARA</button><button type="button" class="sp-btn sm" data-px="cancel" title="Cancelar la sesión">✕ CANCELAR</button></div></div>');
   var tok=++PX.run;PX.shots=[];PX.oks={};
+  (function(){var pip=$('pxPip'),vp=$('pxVp'),SZ=[24,40,62];pip.title='Tocá para cambiar el tamaño · arrastrá para moverla';function ap(){pip.style.width=SZ[PX.pipSz]+'%'}ap();var d=null;pip.addEventListener('pointerdown',function(e){d={x:e.clientX,y:e.clientY,l:pip.offsetLeft,t:pip.offsetTop,m:false};try{pip.setPointerCapture(e.pointerId)}catch(x){}});pip.addEventListener('pointermove',function(e){if(!d)return;var dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.m&&Math.abs(dx)+Math.abs(dy)<8)return;d.m=true;pip.style.right='auto';pip.style.left=Math.max(0,Math.min(vp.clientWidth-pip.offsetWidth,d.l+dx))+'px';pip.style.top=Math.max(0,Math.min(vp.clientHeight-pip.offsetHeight,d.t+dy))+'px'});pip.addEventListener('pointerup',function(){if(d&&!d.m){PX.pipSz=(PX.pipSz+1)%3;ap()}d=null})})();
   try{
     await pxCamStart();if(PX.run!==tok)return;
-    try{var s0=await post({action:'sesionNuevaV342',retoId:r.id,name:PX.name,clave:PX.key,pid:pxMe().pid,galleryId:pxMe().galleryId});PX.sid=s0.sid}catch(e){pxStop();toast(e.message||e,5000);pxSetup(r);return}
+    try{var s0=await post({action:'sesionNuevaV342',retoId:r.id,name:PX.name,clave:PX.key,pid:pxMe().pid,galleryId:pxMe().galleryId,nota:PX.nota});PX.sid=s0.sid}catch(e){pxStop();toast(e.message||e,5000);pxSetup(r);return}
     var n=PX.cfg.n,iv=PX.cfg.iv,msg=$('pxMsg'),cnt=$('pxCnt'),ht=$('pxHt');
     pxShowRef(0);msg.style.display='';
-    for(var p=8;p>=1;p--){msg.textContent='Apoyá el celular, ponete en posición… empieza en '+p;if(p<=3)pxBeep(660,.08);await pxWait(1000,tok)}
-    msg.style.display='none';cnt.style.display='';
+    var bn=$('pxBn');bn.style.display='';msg.textContent='Apoyá el celular y ponete en posición';
+    for(var p=8;p>=1;p--){bn.textContent=p;if(p<=3)pxBeep(660,.08);await pxWait(1000,tok)}
+    bn.style.display='none';msg.style.display='none';cnt.style.display='';
     for(var i=0;i<n;i++){
       ht.innerHTML='📷 TOMA <b>'+String(i+1).padStart(2,'0')+'</b> DE '+n;pxShowRef(i);
+      if(PX.seq[i%(PX.seq.length||1)]){var bg=$('pxBg');bg.querySelector('img').src=thumb({fileId:PX.seq[i%PX.seq.length]},1400);bg.querySelector('b').textContent='POSE '+(i+1)+' DE '+n+' · MIRÁ LOS DETALLES';bg.style.display='';pxBeep(520,.08);await pxWait(3000,tok);bg.style.display='none'}
       for(var s=iv;s>=1;s--){cnt.innerHTML='<b>'+String(s).padStart(2,'0')+'</b>';if(s<=3)pxBeep(s===1?880:660,.1);await pxWait(1000,tok)}
       cnt.innerHTML='';pxClick();if(PX.cfg.flash){var fl=$('pxFl');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}
-      var bl=await pxCapture();if(bl)PX.shots.push({blob:bl,url:URL.createObjectURL(bl)});await pxWait(700,tok)}
+      var bl=await pxCapture();if(bl)PX.shots.push({blob:bl,url:URL.createObjectURL(bl),ref:PX.seq.length?PX.seq[i%PX.seq.length]:''});await pxWait(700,tok)}
     pxStop();pxReview()
   }catch(e){if(e==='x')return;pxStop();toast(String(e&&e.message||e),6000);pxSetup(r)}}
 function pxReview(){
@@ -17926,7 +17942,7 @@ async function pxSend(){
   if(!PX.shots.length||!PX.sid)return;if(!Object.keys(PX.oks).some(function(k){return PX.oks[k]})){toast('Tildá con ✓ al menos una imagen para enviar.',3500);return}var pg=$('pxProg'),btn=document.querySelector('#spPracB [data-px=send]');if(btn)btn.disabled=true;
   try{
     for(var i=0;i<PX.shots.length;i++){var sh=PX.shots[i];if(sh.up)continue;pg.textContent='Subiendo '+(i+1)+' de '+PX.shots.length+'…';var d=await pxBlob64(sh.blob);
-      try{await post({action:'sesionFotoV342',sid:PX.sid,data:d})}catch(e1){await post({action:'sesionFotoV342',sid:PX.sid,data:d})}sh.up=1}
+      try{await post({action:'sesionFotoV342',sid:PX.sid,data:d,ref:sh.ref||''})}catch(e1){await post({action:'sesionFotoV342',sid:PX.sid,data:d,ref:sh.ref||''})}sh.up=1}
     var oks=Object.keys(PX.oks).filter(function(k){return PX.oks[k]}).map(Number);
     await post({action:'sesionFinV342',sid:PX.sid,oks:oks});
     pxDone(oks.length)
@@ -17939,13 +17955,13 @@ async function pxAdm(){
   openLayer('spPrac');pxStop();$('spPracAdm').style.display='';pxSub('Administrar retos');pxB('<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando…</div>');
   try{await pxLoad()}catch(e){pxB('<div class="sp-state">'+esc(e.message||e)+'</div>');return}
   var l=PX.retos||[];
-  pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn red" data-px="new" title="Crear un reto nuevo con sus fotos de referencia">＋ NUEVO RETO</button><button type="button" class="sp-btn" data-px="ses" data-r="" title="Ver todas las sesiones enviadas por las modelos">📸 VER SESIONES'+(PX.nuevas?' <b class="px-nw">'+PX.nuevas+' nueva'+(PX.nuevas===1?'':'s')+'</b>':'')+'</button><button type="button" class="sp-btn sm" data-px="home" title="Ver cómo lo ven las modelos">👁 VER COMO MODELO</button></div><div class="px-row"><button type="button" class="sp-btn sm" data-px="entsw" title="Prender o apagar ENTRÉNATE (cámara libre) para las modelos">📷 ENTRÉNATE: <b>'+pxEntInfo()+'</b> · '+(PX.entrena===false?'ACTIVAR':'PAUSAR')+'</button><button type="button" class="sp-btn sm" data-px="ses" data-r="LIBRE" title="Ver las sesiones de práctica libre">📸 SESIONES LIBRES ('+(PX.libres||0)+')</button></div>'
-   +(l.length?l.map(function(r){return '<div class="px-ar"><div class="im">'+pxCover(r)+'</div><div class="in"><b>'+esc(r.name)+'</b> <span class="px-chip'+(r.active?' on':'')+'">'+(r.active?'ACTIVO':'PAUSADO')+'</span><small>'+(r.mode==='secuencia'?'Secuencia':'Elige la pose')+' · '+r.tomas+' tomas · '+r.interval+'s · '+(r.refs||[]).length+' referencias · '+(r.sesiones||0)+' sesiones'+(r.hasKey?' · 🔑 '+esc(r.key):'')+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</small></div><div class="ac"><button type="button" class="sp-btn sm" data-px="tog" data-r="'+esc(r.id)+'" title="'+(r.active?'Pausar: deja de verse para las modelos':'Activar: las modelos lo pueden hacer')+'">'+(r.active?'⏸ PAUSAR':'▶ ACTIVAR')+'</button><button type="button" class="sp-btn sm" data-px="edit" data-r="'+esc(r.id)+'" title="Editar el reto y sus fotos">✏ EDITAR</button><button type="button" class="sp-btn sm" data-px="lnk" data-r="'+esc(r.id)+'" title="Copiar el link propio de este reto, para usarlo en clase sin entrar a la web">🔗 LINK</button><button type="button" class="sp-btn sm" data-px="ses" data-r="'+esc(r.id)+'" title="Ver las sesiones de este reto">📸 '+(r.sesiones||0)+'</button></div></div>'}).join(''):'<div class="px-empty">Todavía no hay retos. Creá el primero con ＋ NUEVO RETO.</div>')+'</div>')}
+  pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn red" data-px="new" title="Crear un reto nuevo con sus fotos de referencia">＋ NUEVO RETO</button><button type="button" class="sp-btn" data-px="ses" data-r="" title="Ver todas las sesiones enviadas por las modelos">📸 VER SESIONES'+(PX.nuevas?' <b class="px-nw">'+PX.nuevas+' nueva'+(PX.nuevas===1?'':'s')+'</b>':'')+'</button><button type="button" class="sp-btn sm" data-px="home" title="Ver cómo lo ven las modelos">👁 VER COMO MODELO</button></div><div class="px-row"><button type="button" class="sp-btn sm" data-px="entsw" title="Prender o apagar ENTRÉNATE (cámara libre) para las modelos">📷 ENTRÉNATE: <b>'+pxEntInfo()+'</b> · '+(PX.entrena===false?'ACTIVAR':'PAUSAR')+'</button><button type="button" class="sp-btn sm" data-px="ses" data-r="LIBRE" title="Ver las sesiones de práctica libre">📸 SESIONES LIBRES ('+(PX.libres||0)+')</button><button type="button" class="sp-btn sm" data-px="entlnk" title="Copiar el link directo a ENTRÉNATE para pasarlo a los grupos">🔗 LINK ENTRÉNATE</button></div>'
+   +(l.length?l.map(function(r){return '<div class="px-ar"><div class="im">'+pxCover(r)+'</div><div class="in"><b>'+esc(r.name)+'</b> <span class="px-chip'+(r.active?' on':'')+'">'+(r.active?'ACTIVO':'PAUSADO')+'</span><small>'+(r.mode==='secuencia'?'Secuencia':'Elige sus poses')+' · '+r.tomas+' tomas · '+r.interval+'s · '+(r.refs||[]).length+' referencias'+((r.refs||[]).some(function(x){return x.kind==='video'})?' (🎬 con video)':'')+' · '+(r.sesiones||0)+' sesiones'+(r.hasKey?' · 🔑 '+esc(r.key):'')+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</small></div><div class="ac"><button type="button" class="sp-btn sm" data-px="tog" data-r="'+esc(r.id)+'" title="'+(r.active?'Pausar: deja de verse para las modelos':'Activar: las modelos lo pueden hacer')+'">'+(r.active?'⏸ PAUSAR':'▶ ACTIVAR')+'</button><button type="button" class="sp-btn sm" data-px="edit" data-r="'+esc(r.id)+'" title="Editar el reto y sus fotos">✏ EDITAR</button><button type="button" class="sp-btn sm" data-px="lnk" data-r="'+esc(r.id)+'" title="Copiar el link propio de este reto, para usarlo en clase sin entrar a la web">🔗 LINK</button><button type="button" class="sp-btn sm" data-px="ses" data-r="'+esc(r.id)+'" title="Ver las sesiones de este reto">📸 '+(r.sesiones||0)+'</button><button type="button" class="sp-btn sm" data-px="delr" data-r="'+esc(r.id)+'" title="Borrar este reto">🗑</button></div></div>'}).join(''):'<div class="px-empty">Todavía no hay retos. Creá el primero con ＋ NUEVO RETO.</div>')+'</div>')}
 function pxResize(file,max){return new Promise(function(ok,ko){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.86))};im.onerror=function(){URL.revokeObjectURL(u);ko(new Error('No pude leer esa imagen.'))};im.src=u})}
 function pxEditNew(){PX.ed={id:'',name:'',desc:'',mode:'elegir',tomas:3,interval:5,key:'',until:'',active:true,refs:[],add:[],rm:[],vid:null,vlink:''};pxEdPaint()}
 function pxEdPaint(){var e=PX.ed;pxSub(e.id?'Editar reto':'Nuevo reto');
   pxB('<div class="px-form"><label>Nombre del reto<input type="text" id="pxEn" maxlength="60" value="'+esc(e.name)+'" placeholder="Ej: Cara de modelo"></label><label>Descripción corta<input type="text" id="pxEd" maxlength="300" value="'+esc(e.desc)+'" placeholder="Qué tienen que lograr"></label>'
-   +'<div class="px-row"><label>Modalidad<select id="pxEm"><option value="elegir"'+(e.mode==='elegir'?' selected':'')+'>Elige una pose de la galería</option><option value="secuencia"'+(e.mode==='secuencia'?' selected':'')+'>Secuencia: una pose por toma</option></select></label><label title="En secuencia con fotos se hace una toma por foto; este número vale si usás solo video">Tomas'+(e.mode==='secuencia'?' (solo si no hay fotos)':'')+'<input type="number" id="pxEt" min="1" max="10" value="'+e.tomas+'"></label><label title="Es lo sugerido: cada modelo puede cambiarlo en su sesión">Segundos sugeridos<input type="number" id="pxEi" min="2" max="20" value="'+e.interval+'"></label></div>'
+   +'<div class="px-row"><label>Modalidad<select id="pxEm"><option value="elegir"'+(e.mode==='elegir'?' selected':'')+'>Elige las poses que se anima a hacer</option><option value="secuencia"'+(e.mode==='secuencia'?' selected':'')+'>Secuencia: una pose por toma</option></select></label><label title="En secuencia con fotos se hace una toma por foto; este número vale si usás solo video">Tomas'+(e.mode==='secuencia'?' (solo si no hay fotos)':'')+'<input type="number" id="pxEt" min="1" max="10" value="'+e.tomas+'"></label><label title="Es lo sugerido: cada modelo puede cambiarlo en su sesión">Segundos sugeridos<input type="number" id="pxEi" min="2" max="20" value="'+e.interval+'"></label></div>'
    +'<div class="px-row"><label>Clave (opcional)<input type="text" id="pxEk" maxlength="40" value="'+esc(e.key)+'" placeholder="vacía = libre"></label><label>Abierto hasta (opcional)<input type="date" id="pxEu" value="'+esc(e.until)+'"></label><label>Estado<select id="pxEa"><option value="1"'+(e.active?' selected':'')+'>Activo</option><option value="0"'+(!e.active?' selected':'')+'>Pausado</option></select></label></div>'
    +'<div class="px-lbl">📷 FOTOS DE REFERENCIA</div><div class="px-refs ed">'+e.refs.filter(function(x){return x.kind==='image'&&e.rm.indexOf(x.id)<0}).map(function(x){return '<div class="px-ref"><img alt="" src="'+esc(thumb({fileId:x.id},480))+'"><button type="button" class="px-x" data-px="rmref" data-i="'+esc(x.id)+'" title="Quitar esta foto del reto">✕</button></div>'}).join('')+e.add.map(function(x,i){return '<div class="px-ref"><img alt="" src="'+x.data+'"><button type="button" class="px-x" data-px="rmadd" data-i="'+i+'" title="Quitar">✕</button></div>'}).join('')+'<label class="px-ref px-plus" title="Agregar fotos de referencia"><span>＋</span><input type="file" id="pxEf" accept="image/*" multiple style="display:none"></label></div>'
    +'<div class="px-lbl">🎬 VIDEO DE REFERENCIA (opcional)</div><div class="px-row"><label class="sp-btn sm" title="Subir un video corto desde tu equipo (hasta 25 MB)">'+(e.vid?'✓ '+esc(e.vid.name):(e.refs.some(function(x){return x.kind==='video'})?'Reemplazar video':'⬆ SUBIR VIDEO'))+'<input type="file" id="pxEv" accept="video/*" style="display:none"></label><label style="flex:1">o link de Drive<input type="text" id="pxEl" value="'+esc(e.vlink)+'" placeholder="https://drive.google.com/file/d/…"></label></div>'
@@ -17962,12 +17978,14 @@ async function pxSes(retoId){
   PX.sesF=retoId||'';pxSub('Sesiones de las modelos');pxB('<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando…</div>');
   try{var r=await get({action:'sesionesListV342',pin:PIN,retoId:PX.sesF},1);try{localStorage.setItem('TOMAUNO_PX_SEEN',String(Date.now()))}catch(e){}PX.nuevas=0;PX.ses=r.sesiones||[]}catch(e){pxB('<div class="sp-state">'+esc(e.message||e)+'</div>');return}
   var l=PX.ses;
-  pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn sm" data-px="adm" title="Volver a los retos">← RETOS</button><b>'+l.length+' sesión'+(l.length===1?'':'es')+'</b>'+(l.length?'<button type="button" class="sp-btn sm" data-px="clean" title="Borra de Drive las fotos que las modelos NO tildaron, en estas sesiones">🧹 BORRAR LAS SIN ✓</button>':'')+'</div>'+(l.length?l.map(function(x){return '<div class="px-ses" data-sid="'+esc(x.id)+'"><div class="hd"><b>'+esc(x.name)+'</b> <span>'+esc(x.reto)+' · '+pxFechaCorta(x.t)+' · '+x.fotos.length+' tomas · <b class="ok">✓ '+x.oks+'</b></span></div><div class="px-shots sm">'+x.fotos.map(function(f,i){return '<div class="px-shot'+(f.ok?' on':'')+'" data-pxbig="'+esc(f.id)+'"><img alt="" loading="lazy" src="'+esc(thumb({fileId:f.id},480))+'">'+(f.ok?'<em>✓</em>':'')+'</div>'}).join('')+'</div><div class="px-row"><a class="sp-btn sm" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/'+esc(x.folderId)+'" title="Abrir la carpeta de esta sesión en Drive">📂 DRIVE</a><button type="button" class="sp-btn sm" data-px="cleans" data-s="'+esc(x.id)+'" title="Borrar de Drive solo las fotos sin ✓ de esta sesión">🧹 SIN ✓</button><button type="button" class="sp-btn sm" data-px="delses" data-s="'+esc(x.id)+'" title="Borrar esta sesión y sus fotos">🗑</button></div></div>'}).join(''):'<div class="px-empty">Todavía no hay sesiones enviadas.</div>')+'</div>')}
+  pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn sm" data-px="adm" title="Volver a los retos">← RETOS</button><b>'+l.length+' sesión'+(l.length===1?'':'es')+'</b>'+(l.length?'<button type="button" class="sp-btn sm" data-px="clean" title="Borra de Drive las fotos que las modelos NO tildaron, en estas sesiones">🧹 BORRAR LAS SIN ✓</button>':'')+'</div>'+(l.length?l.map(function(x){return '<div class="px-ses" data-sid="'+esc(x.id)+'"><div class="hd"><b>'+esc(x.name)+'</b> <span>'+esc(x.reto)+' · '+pxFechaCorta(x.t)+' · '+x.fotos.length+' tomas · <b class="ok">✓ '+x.oks+'</b></span></div>'+(x.nota?'<div class="px-nota">“'+esc(x.nota)+'”</div>':'')+pxAnimo(x)+'<div class="px-shots sm">'+x.fotos.map(function(f,i){return '<div class="px-shot'+(f.ok?' on':'')+'" data-pxbig="'+esc(f.id)+'"><img alt="" loading="lazy" src="'+esc(thumb({fileId:f.id},480))+'">'+(f.ref?'<img class="rf" alt="" title="Pose de referencia" src="'+esc(thumb({fileId:f.ref},160))+'">':'')+(f.ok?'<em>✓</em>':'')+'</div>'}).join('')+'</div><div class="px-row"><a class="sp-btn sm" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/'+esc(x.folderId)+'" title="Abrir la carpeta de esta sesión en Drive">📂 DRIVE</a><button type="button" class="sp-btn sm" data-px="cleans" data-s="'+esc(x.id)+'" title="Borrar de Drive solo las fotos sin ✓ de esta sesión">🧹 SIN ✓</button><button type="button" class="sp-btn sm" data-px="delses" data-s="'+esc(x.id)+'" title="Borrar esta sesión y sus fotos">🗑</button></div></div>'}).join(''):'<div class="px-empty">Todavía no hay sesiones enviadas.</div>')+'</div>')}
+function pxAnimo(x){var rt=pxReto(x.retoId),N=rt?(rt.refs||[]).filter(function(y){return y.kind==='image'}).length:0,u={};x.fotos.forEach(function(f){if(f.ref)u[f.ref]=1});var K=Object.keys(u).length;return N&&K?'<div class="px-nota">🎯 Se animó a '+K+' de '+N+' poses</div>':''}
 function pxBig(fid){var d=document.createElement('div');d.className='px-bigov';d.innerHTML='<img alt="" src="'+esc(thumb({fileId:fid},1600))+'"><button type="button" title="Cerrar">✕</button>';d.addEventListener('click',function(){d.remove()});document.body.appendChild(d)}
 async function pxClickH(e){
   var t=e.target,b;
   if(b=t.closest('[data-pxr]')){var r=pxReto(b.dataset.pxr);if(r)pxSetup(r);return}
-  if(b=t.closest('[data-pxref]')){PX.refId=b.dataset.pxref;pxAudio();pxBeep(880,.06);document.querySelectorAll('#spPracB .px-ref').forEach(function(x){x.classList.toggle('on',x.dataset.pxref===PX.refId)});return}
+  if(b=t.closest('[data-pxbig]')){pxBig(b.dataset.pxbig);return}
+  if(b=t.closest('[data-pxref]')){var rid=b.dataset.pxref,ix=PX.sel.indexOf(rid);if(ix>=0)PX.sel.splice(ix,1);else PX.sel.push(rid);pxAudio();pxBeep(ix>=0?520:880,.06);pxSelPaint();return}
   if(b=t.closest('[data-pxtg]')){var k=b.dataset.pxtg;PX.cfg[k]=!PX.cfg[k];b.classList.toggle('on',PX.cfg[k]);return}
   if(b=t.closest('[data-pxok]')){var i=Number(b.dataset.pxok);PX.oks[i]=!PX.oks[i];pxAudio();pxBeep(PX.oks[i]?880:520,.06);b.textContent=PX.oks[i]?'✓':'';b.parentNode.classList.toggle('on',!!PX.oks[i]);return}
   if(b=t.closest('[data-pxbig]')){pxBig(b.dataset.pxbig);return}
@@ -17986,6 +18004,9 @@ async function pxClickH(e){
   else if(a==='rmadd'){pxEdRead();PX.ed.add.splice(Number(b.dataset.i),1);pxEdPaint()}
   else if(a==='saveed')pxEdSave();
   else if(a==='delreto'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿SEGURO? TOCÁ DE NUEVO';return}try{await post({action:'retoSaveV342',pin:PIN,id:PX.ed.id,del:true});toast('Reto borrado',2500);pxAdm()}catch(x){toast(x.message||x,5000)}}
+  else if(a==='delr'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿SEGURO?';return}try{await post({action:'retoSaveV342',pin:PIN,id:id,del:true});toast('Reto borrado',2500);pxAdm()}catch(x){toast(x.message||x,5000)}}
+  else if(a==='entlnk'){copyText(pxSiteUrl()+'/?entrena=1').then(function(){toast('✓ Link de ENTRÉNATE copiado. Pegalo en los grupos.',4000)})}
+  else if(a==='fit'){PX.fit=PX.fit==='cover'?'contain':'cover';var vq=$('pxVp');if(vq)vq.classList.toggle('contain',PX.fit==='contain')}
   else if(a==='delses'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿SEGURO?';return}try{await post({action:'sesionDelV342',pin:PIN,sid:b.dataset.s});pxSes(PX.sesF)}catch(x){toast(x.message||x,5000)}}}
 function pxChange(e){var t=e.target;if(t.type==='file'&&e.type==='input')return;
   if(t.id==='pxN'){PX.cfg.n=Number(t.value);$('pxNv').textContent=t.value}else if(t.id==='pxI'){PX.cfg.iv=Number(t.value);$('pxIv').textContent=t.value+'s'}
@@ -18035,7 +18056,7 @@ function renderFlt(){
   try{nwChip()}catch(e){}try{fltVis()}catch(e){}try{renderMeBar(1)}catch(e){}
   var el=$('spFltChips'),g=S.gallery,adm=admView(),P=S.photos,d=[['','TODAS',(S.loading&&S.loadTotal>P.length?P.length+' de '+S.loadTotal:P.length)]];
   if(S.newSince>0){var nn=P.filter(function(p){return Date.parse(p.date||'')>S.newSince}).length;if(nn)d.push(['new','🆕 NUEVAS',nn])}
-  if(g.modelsMode&&S.revSum){var _r5=P.filter(function(p){return rv5(p)}).length,_jb=P.filter(function(p){return jobsOf(p)}).length;if(_r5)d.push(['rv5','⭐ MEJOR VALORADAS',_r5]);if(_jb)d.push(['job','🎬 YA TRABAJARON',_jb])}
+  if(g.modelsMode&&S.revSum){var _r5=P.filter(function(p){return rv5(p)}).length,_jbm={},_jb=0;P.forEach(function(p){if(jobsOf(p)){var k=String(p.photographerId||p.author||p.id);if(!_jbm[k]){_jbm[k]=1;_jb++}}});if(_r5)d.push(['rv5','⭐ MEJOR VALORADAS',_r5]);if(_jb)d.push(['job','🎬 YA TRABAJARON',_jb])}
   if(adm)d.push(['dl','⬇ DESCARGADAS',P.filter(function(p){return Number(p.downloadCount||0)>0}).length]);
   if(g.contest){if(adm)d.push(['voted','🗳 CON VOTOS',P.filter(function(p){return p.voteCount>0}).length]);d.push(['mine','♥ MIS VOTOS',P.filter(function(p){return p.voted}).length])}
   if(adm&&g.reactions)d.push(['react','❤️ CON REACCIONES',P.filter(function(p){return rsum(p)>0}).length]);
@@ -21291,7 +21312,8 @@ function markSeenFor(gid,kinds){
 async function pollAlerts(){
   if(!isAdm()||AL.busy)return;AL.busy=true;
   try{
-    var r=await get({action:'specialAlerts',pin:PIN},0,30000),cur={},tot=0,gs=r.galleries||[];
+    var _pxs=0;try{_pxs=Number(localStorage.getItem('TOMAUNO_PX_SEEN')||0)}catch(e){}var r=await get({action:'specialAlerts',pin:PIN,pxs:_pxs},0,30000),cur={},tot=0,gs=r.galleries||[];
+    try{var pn=Number(r.pracNew)||0;PX.nuevas=pn;var pb=$('spPxBtn');if(pb)pb.innerHTML='🎯 RETOS'+(pn?' <b class="px-nw">'+pn+'</b>':'');if(pn>(AL.pxN||0)&&AL.pxInit){toast('🎯 Nueva sesión de práctica: '+(r.pracWho||''),6000)}AL.pxN=pn;AL.pxInit=true}catch(e){}
     var seen0=loadSeen();gs.forEach(function(g){cur[g.id]=g;tot+=g.newLeads+g.pendingTags+g.pendingPhotos+Math.max(0,(g.castEvents||0)-((seen0[g.id]||{}).c||0))+Math.max(0,(g.newUploads||0)-((seen0[g.id]||{}).u||0))+Math.max(0,(g.removals||0)-((seen0[g.id]||{}).r||0))+Math.max(0,(g.modelMsgs||0)-((seen0[g.id]||{}).m||0))+(g.pendRev||0)+(g.pendTesti||0)+(g.pendPro||0)+(g.pendPrint||0)+Math.max(0,(g.compoN||0)-((seen0[g.id]||{}).k||0))});AL.cur=cur;AL.tst=r.pendTesti||0;try{var _kp=function(p){return pendCount(cur[p.g.id]||p.g,p.kind)>0};var _n0=AL.stack.length+AL.queue.length;AL.stack=AL.stack.filter(_kp);AL.queue=AL.queue.filter(_kp);while(AL.stack.length<NMAX&&AL.queue.length)AL.stack.push(AL.queue.shift());if(_n0!==AL.stack.length+AL.queue.length)paintNotify()}catch(e){}try{PT.rows=pendRowsAL({galleries:gs});PT.tot=PT.rows.reduce(function(n,x){return n+x.n},0);pendTabPaint()}catch(e){}var _sg=tot+'|'+AL.tst+'|'+gs.map(function(g){return g.pendRev||0}).join(',');if(AL.sig!==_sg){AL.sig=_sg;try{if(S.gallery&&admView()&&isOpen('spGallery'))renderTools()}catch(e){}}setEntryBadge(tot);try{pendBadge(tot)}catch(e){}
     var seen=loadSeen(),ns={};
     gs.forEach(function(g){var s=seen[g.id]||{l:0,t:0,p:0};ns[g.id]={l:Math.min(s.l||0,g.newLeads),t:Math.min(s.t||0,g.pendingTags),p:Math.min(s.p||0,g.pendingPhotos),c:Math.min(s.c||0,g.castEvents||0),u:Math.min(s.u||0,g.newUploads||0),r:Math.min(s.r||0,g.removals||0),m:Math.min(s.m||0,g.modelMsgs||0),v:Math.min(s.v||0,g.pendRev||0),w:Math.min(s.w||0,g.pendTesti||0),x:Math.min(s.x||0,g.pendPro||0),y:Math.min(s.y||0,g.pendPrint||0),k:Math.min(s.k||0,g.compoN||0)}});
@@ -22185,6 +22207,7 @@ function init(){
   var rq=qs.get('resena');if(rq&&!id)setTimeout(function(){openReviewForm(rq,qs.get('rk')||'')},500);
   var dq=qs.get('datos');if(dq&&!id&&!rq)setTimeout(function(){openProDataForm(dq,qs.get('k')||'',qs.get('p')||'')},500);
   var xq=qs.get('practica');if(xq&&!id)setTimeout(function(){openPrac(xq)},500);
+  if(qs.get('entrena')&&!id&&!xq)setTimeout(function(){openEntrena()},500);
   var pq=qs.get('profesional'),pl=qs.get('profesionales');if((pq||pl)&&!id)setTimeout(function(){openProsPublic(pq||'')},500);
   var tq=qs.get('testimonio');if(tq&&!id&&!qs.get('resena')&&!qs.get('datos'))setTimeout(function(){newTestimonio()},700);
   var cq=qs.get('casting');if(cq&&!id&&!rq&&!qs.get('datos'))setTimeout(function(){openCastingLink(cq)},500);
