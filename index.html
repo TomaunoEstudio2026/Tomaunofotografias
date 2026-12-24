@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V354</div>
+<div id="v110Version">TOMAUNO FOTOS · V355</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16481,6 +16481,10 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .sp-sys .sp-btn{font-size:10.5px!important;padding:5px 8px!important;min-height:0!important}
 .sp-sys select{font-size:11px}
 #spSel .sp-row{gap:5px}#spSel .sp-row .sp-btn{font-size:10.5px!important;padding:5px 9px!important;min-height:0!important}
+
+/* V355 · la barra espera a tener todos sus botones y aparece una sola vez */
+#spTools.tbw,#spSys.tbw{visibility:hidden}
+#spTools.tbw{min-height:130px}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16832,7 +16836,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V354';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V355';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16841,7 +16845,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=352,SRV={v:null,warned:false};
+var SRV_MIN=355,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -16876,7 +16880,7 @@ var toastT;
 function toast(m,ms){var t=$('spToast');if(!t)return;t.textContent=String(m);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},ms||3200)}
 function wait(on,txt){var w=$('spWait');if(!w)return;if(txt)$('spWaitTxt').textContent=txt;w.classList.toggle('open',!!on)}
 function syncLock(){document.documentElement.classList.toggle('sp-lock',layers.some(function(i){return i!=='spDialog'}));updateScroll()}
-function pxPre(){if(PX.preDone)return;PX.preDone=1;get({action:'retosListV342'},0,9000).then(function(r){PX.hasActive=!!((r&&r.retos)||[]).length;PX.entrena=!(r&&r.entrena===false);try{renderTools()}catch(e){}try{renderMeBar()}catch(e){}pxDevLoad().then(function(){if(PX.devN){try{renderMeBar()}catch(e){}toast('💬 Tenés una devolución de Tomauno en ENTRÉNATE',6000)}})}).catch(function(){PX.preDone=0})}
+function pxPre(){if(PX.preDone)return PX.preP;PX.preDone=1;PX.preP=get({action:'retosListV342'},0,9000).then(function(r){PX.hasActive=!!((r&&r.retos)||[]).length;PX.entrena=!(r&&r.entrena===false);try{renderTools()}catch(e){}try{renderMeBar()}catch(e){}pxDevLoad().then(function(){if(PX.devN){try{renderMeBar()}catch(e){}toast('💬 Tenés una devolución de Tomauno en ENTRÉNATE',6000)}})}).catch(function(){PX.preDone=0});return PX.preP}
 function openLayer(id){var el=$(id);if(!el)return;el.classList.add('open');el.setAttribute('aria-hidden','false');if(layers.indexOf(id)<0)layers.push(id);syncLock()}
 function closeLayer(id){var el=$(id);if(el){el.classList.remove('open');el.setAttribute('aria-hidden','true')}layers=layers.filter(function(x){return x!==id});syncLock()}
 function isOpen(id){return layers.indexOf(id)>=0}
@@ -17196,15 +17200,16 @@ async function openGallery(id,opts){
       if(g.modelsMode&&g.__password)await probeKey(g.id,g.__password);
     }
     if(g.albumsMode&&!opts.album){wait(false);await openAlbums(g,adm);return}
-    S.gallery=g;S.admin=adm;S.asPublic=false;S.photos=[];S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.qf=null;S.pidSet=null;S.only=(opts.compare&&opts.compare.length)?opts.compare.map(String):null;S.meInit='';S.meUnread=0;S.mcache=null;var _s2=$('spSearch');if(_s2)_s2.value='';
+    S.gallery=g;S.admin=adm;S.asPublic=false;S.photos=[];S.view=[];S.filter='';S.flt='';S.idx=0;S.newSince=Number(opts.newSince||0);S.q='';S.mf=null;S.qf=null;S.pidSet=null;S.only=(opts.compare&&opts.compare.length)?opts.compare.map(String):null;S.meInit='';S.meUnread=0;S.mcache=null;S.tbWait=true;clearTimeout(S.tbT);S.tbT=setTimeout(tbReveal,3500);var _s2=$('spSearch');if(_s2)_s2.value='';
     showShell(g);wait(false);if(opts.thenCast)openCast();
     if(opts.q){S.q=String(opts.q);if(_s2)_s2.value=S.q;toast('⏳ Buscando las fotos de «'+S.q+'»… aguardá unos segundos, por favor',7000)}
     if(S.newSince)S.flt='new';
     var ok=await loadPhotos({view:true});
+    if(!ok||!g.modelsMode)tbReveal();
     if(ok&&g.modelsMode&&!adm)loadOwnPrivV299();
     if(ok&&g.modelsMode&&adm)qLoadCustom();
     if(ok&&(opts.photoId||S.newSince||opts.q)&&S.loadAll)await S.loadAll;
-    if(ok&&g.modelsMode&&seq===S.seq){await loadCastings();if(CAST.key&&!CAST.pro&&!adm)proEnter()}
+    if(ok&&g.modelsMode&&seq===S.seq){await loadCastings();await Promise.race([Promise.all([pxPre(),mkEnsure()]),new Promise(function(r){setTimeout(r,1500)})]);if(seq===S.seq)tbReveal();if(CAST.key&&!CAST.pro&&!adm)proEnter()}
     if(ok&&S.newSince&&seq===S.seq){S.flt='new';renderFilters();renderFlt();renderGrid()}
     if(ok&&opts.q&&seq===S.seq){S.q=String(opts.q);if(_s2)_s2.value=S.q;renderGrid()}
     if(ok&&opts.photoId&&seq===S.seq){if(!S.view.some(function(p){return String(p.id)===String(opts.photoId)})){S.filter='';S.flt='';S.q='';if(_s2)_s2.value='';renderFilters();renderFlt();renderGrid()}openViewer(opts.photoId)}
@@ -17642,9 +17647,10 @@ function fltVis(){
   var el=$('spGallery');if(!el)return;var act=fltActive();
   el.classList.remove('sp-fhide');
 }
+function tbReveal(){clearTimeout(S.tbT);if(!S.tbWait)return;S.tbWait=false;var a=$('spTools'),b=$('spSys');if(a)a.classList.remove('tbw');if(b)b.classList.remove('tbw');try{if(S.gallery)renderTools()}catch(e){}}
 function toolsOut(t,m,noFilt){
   var h=t.join('')+(m.length?tb('more','⋯ MÁS',''):'')+(m.length?'<div class="sp-more" id="spMore"'+(S.moreOpen?'':' style="display:none"')+'>'+m.join('')+'</div>':'');
-  $('spTools').innerHTML=h;fltVis();
+  $('spTools').innerHTML=h;$('spTools').classList.toggle('tbw',!!S.tbWait);var _sb=$('spSys');if(_sb)_sb.classList.toggle('tbw',!!S.tbWait);fltVis();
 }
 function renderTools(){
   var g=S.gallery,t=[],m=[],adm=admView(),models=!!g.modelsMode;
@@ -17683,7 +17689,7 @@ function renderTools(){
   if(!ownOnly()||getMe())m.push(tb('compo','🎨 COMPOSICIÓN'));
   if(models&&(PX.hasActive||adm))m.push(tb('prac','🏆 RETOS','','Practicá poses frente a la cámara con retos de Tomauno'));
   if(g.contest&&(adm||g.resultsRevealed))m.push(tb('podium','🏆 VER PREMIADOS'));
-  if(adm){var SYSO=['play','faq','greload','diag','dups','share'],SYS=[];[t,m].forEach(function(L){for(var i=L.length-1;i>=0;i--){var mm=/data-act="([a-z0-9]+)"/.exec(L[i]);if(mm&&SYSO.indexOf(mm[1])>=0){SYS.push([SYSO.indexOf(mm[1]),L[i]]);L.splice(i,1)}}});SYS.sort(function(a,b){return a[0]-b[0]});var _sy=$('spSys');if(_sy)_sy.innerHTML=SYS.map(function(x){return x[1]}).join('')}
+  if(adm){var SYSO=['play','faq','greload','diag','dups','share'],SYS=[];[t,m].forEach(function(L){for(var i=L.length-1;i>=0;i--){var mm=/data-act="([a-z0-9]+)"/.exec(L[i]);if(mm&&SYSO.indexOf(mm[1])>=0){SYS.push([SYSO.indexOf(mm[1]),L[i]]);L.splice(i,1)}}});SYS.sort(function(a,b){return a[0]-b[0]});var _sy=$('spSys');if(_sy){_sy.innerHTML=SYS.map(function(x){return x[1]}).join('');_sy.classList.toggle('tbw',!!S.tbWait)}}
   if(models&&adm){
     var GRP=[['d','Diseño',['cmpuse','catalog','compo','prac']],['b','Búsqueda y administración',['selbox','selasg','mf','qf','notes','gmark','mkmode','mkkey','mksel']],['c','Trabajo con clientes',['pros','testi','revadm','mysv']],['p','Práctica',['entr']]],all=t.concat(m),gh=[];
     GRP.forEach(function(G){var it=all.filter(function(x){var mm=/data-act="([a-z0-9]+)"/.exec(x);return (mm&&G[2].indexOf(mm[1])>=0)||(G[0]==='b'&&/id="spMkSel"/.test(x))});if(!it.length)return;all=all.filter(function(x){return it.indexOf(x)<0});gh.push('<span class="tg tg-'+G[0]+'" title="'+G[1]+'">'+it.join('')+'</span>')});
@@ -19902,7 +19908,7 @@ async function newTestimonio(){
 function meAny(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('TOMAUNO_SP_ME_')===0){var o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.pid&&o.token){o.gid=k.slice(14);return o}}}}catch(e){}return null}
 /* ===== V324 · PROFESIONALES ===== */
 var PR={list:null,t:0,busy:false,q:'',role:''};
-var PR_ROLES=['Fotógrafo/a','Maquillador/a','Estilista','Diseñador/a de moda','Asesora de Imagen','Productora','Instructora de Pasarela','Directora de agencia','Cuidados de la Piel','Cosmetóloga','Licenciada en Marketing','Nutricionista','Profe de Actuación','Psicóloga','Estudio / Locación','Otro'];
+var PR_ROLES=['Fotógrafo/a','Maquillador/a','Estilista','Diseñador/a de moda','Asesora de Imagen','Productora','Instructora de Pasarela','Directora de agencia','Cuidados de la Piel','Cosmetóloga','Showroom','Boutique','Alquiler de vestidos','Licenciada en Marketing','Nutricionista','Profe de Actuación','Psicóloga','Estudio / Locación','Otro'];
 function prElig(){var g=S.gallery;return !!(g&&g.modelsMode&&!CAST.key&&!meLoading())}
 function prMine(){try{return JSON.parse(localStorage.getItem('TOMAUNO_PRO_MINE')||'null')}catch(e){return null}}
 async function prLoad(force){
