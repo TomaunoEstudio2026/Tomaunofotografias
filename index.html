@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V362</div>
+<div id="v110Version">TOMAUNO FOTOS · V364</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16851,7 +16851,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V362';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V364';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16860,7 +16860,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=360,SRV={v:null,warned:false};
+var SRV_MIN=361,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17566,7 +17566,7 @@ async function hidDeleteAll(){
   if(isOpen('spViewer'))closeViewer();renderAll();
   toast('✓ '+n+' foto'+(n===1?'':'s')+' eliminada'+(n===1?'':'s')+' del sistema',5500);
 }
-function mkBarPaint(){
+function mkBarPaint(){try{mkStripPaint()}catch(e){}
   var info=document.querySelector('#spGallery .sp-info');if(!info)return;var el=$('spMkBar');
   if(!MK.mode){if(el)el.style.display='none';return}
   if(!el){el=document.createElement('div');el.id='spMkBar';el.className='sp-mkbar';var tl=$('spTools');info.insertBefore(el,tl.nextSibling)}
@@ -17655,6 +17655,17 @@ async function mkNext(n){
   var ids=S.view.slice(ai+1,ai+1+n).map(function(x){return String(x.id)});if(!ids.length){toast('No hay fotos siguientes.');return}
   MK.anchor=ids[ids.length-1];await mkApply(ids,true);
 }
+/* V363 · marcas a la vista (hasta 8) para quien marca; el resto en MÁS MARCAS */
+function mkStripPaint(){
+  var info=document.querySelector('#spGallery .sp-info');if(!info)return;var el=$('spMkStrip');
+  if(!S.gallery||!mkOK()||MK.gid!==S.gallery.id||!MK.list.length){if(el)el.style.display='none';return}
+  var cnt={};MK.list.forEach(function(m){cnt[m.tag]=(cnt[m.tag]||0)+1});
+  var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b,'es')});
+  if(!el){el=document.createElement('div');el.id='spMkStrip';el.className='sp-mkpub';info.insertBefore(el,$('spTools'))}
+  var cur=String(S.flt||'').indexOf('mk:')===0?S.flt.slice(3).split('||'):[],sh=ks.slice(0,8);cur.forEach(function(t){if(ks.indexOf(t)>=0&&sh.indexOf(t)<0)sh.push(t)});
+  el.style.display='';
+  el.innerHTML='<div class="mkp-row">'+sh.map(function(t){var c=MKC[mkCi(t)];return '<button type="button" class="mkp-chip'+(cur.indexOf(t)>=0?' on':'')+'" data-act="mkchip" data-t="'+esc(t)+'" style="--c:'+c+'" title="Ver solo las fotos con la marca «'+esc(t)+'». Podés combinar varias."><i></i>'+esc(t)+'<small>'+cnt[t]+'</small></button>'}).join('')+'<button type="button" class="mkp-chip" data-act="mkview" title="'+(ks.length>8?'Ver todas las marcas y elegir':'Ver las marcas y elegir')+'">🏷 '+(ks.length>8?'MÁS MARCAS':'MARCAS')+'</button></div>';
+}
 function pmEnsure(){
   var g=S.gallery,el=$('spMkPub');
   if(!g||!g.marksPublic||mkOK()){if(el)el.style.display='none';PM.gid='';return}
@@ -17709,7 +17720,7 @@ function renderTools(){
   if(models&&CAST.pro)t.push(tb('mycast','🎬 MIS ELEGIDAS ('+(CAST.view?CAST.view.models.filter(function(x){return x.mine}).length:0)+')','red'));
   if(models&&adm){t.push(tb('mysv','💼 SERVICIOS'));var _cg=(AL.cur&&AL.cur[g.id])||{},_nr=_cg.pendRev||0,_nt=AL.tst||0;t.push(tb('revadm','⭐ RESEÑAS'+(_nr?' <b>'+_nr+'</b>':''),_nr?'red':'','Reseñas de los profesionales'+(_nr?' · '+_nr+' por aprobar':'')));t.push(tb('testi','💬 TESTIMONIOS'+(_nt?' <b>'+_nt+'</b>':''),_nt?'red':'','Testimonios sobre Tomauno'+(_nt?' · '+_nt+' por aprobar':'')));t.push(tb('cmpuse','🧩 COMPOSITES'));t.push(tb('pros','🤝 PROFESIONALES','','Profesionales de la comunidad: fichas, recomendaciones y pendientes'));t.push(tb('catalog','📋 CATÁLOGO'));t.push(tb('notes','📝 NOTAS'));t.push(tb('mf','🔎 FILTRAR'+(S.mf?' ●':''),S.mf?'red':''));t.push(tb('qf','🎯 CUALIDADES'+(S.qf&&S.qf.length?' ●':''),S.qf&&S.qf.length?'red':'')) }
   if(!adm&&g.hasMarksKey&&!mkKeyV())t.push(tb('mkkey','🔑 MARCAS','','Entrar con la clave de marcas que te dieron'));
-  if(mkOK()){t.push(tb('mkmode',MK.mode?'🏷 MARCANDO «'+esc(MK.mode)+'» · LISTO':'🏷 MARCAS',MK.mode?'red':'','Marcas: ver las fotos de una marca, marcar fotos nuevas o editar las marcas'))}
+  if(mkOK()){t.push(tb('mkmode',MK.mode?'🏷 MARCANDO «'+esc(MK.mode)+'» · LISTO':'🏷 MARCAR',MK.mode?'red':'','Marcar fotos con una marca (crear marcas nuevas, editarlas). Para ver las marcas usá los botones de abajo.'))}
   if(S.admin&&!g.passwordRequired&&S.asPublic)t.push(tb('mode','🛠 VOLVER A VISTA ADM'));
   var _sortH='<select id="spSort" class="sp-sort" title="Orden de las fotos">'+Object.keys(SORTS).map(function(k){return '<option value="'+k+'"'+(S.sort===k?' selected':'')+'>'+SORTS[k]+'</option>'}).join('')+'</select>';m.push(_sortH);
   if(adm)m.push('<button type="button" class="sp-btn sm" data-act="greload" title="Actualizar las fotos" aria-label="Actualizar">🔄</button>');
@@ -17727,7 +17738,7 @@ function renderTools(){
     t=all.concat(gh);m=[];
   }else if(adm){t=t.concat(m);m=[]}else{var _keep=m.filter(function(x){return /data-act="(rmreq)"/.test(x)});t=t.concat(m.filter(function(x){return _keep.indexOf(x)<0}));m=_keep}
   toolsOut(t,m,false);
-  try{mkSelPaint();mkBarPaint();pmEnsure()}catch(e){}
+  try{mkSelPaint();mkBarPaint();pmEnsure();mkStripPaint()}catch(e){}
   if(models&&!adm&&getMe())setTimeout(msgMeCount,60);
 }
 function renderContest(){
@@ -17778,22 +17789,79 @@ function agRender(){
   $('spAgList').innerHTML=l.map(function(p){var wn=waNum(p.whatsapp),ig=String(p.instagram||'').split(',')[0].replace(/^@/,'').trim();
     return '<div class="sp-irow"><div class="who"><b>'+esc(p.name)+'</b>'+(p.roles.length?' · '+esc(p.roles.join(' / ')):'')+'<small>'+(wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(p.whatsapp)+'</a>':esc(p.whatsapp||'sin WhatsApp'))+(p.instagram?' · <a href="'+igLink(ig)+'" target="_blank" rel="noopener">📷 '+esc(p.instagram)+'</a>':'')+'</small><small title="'+esc(p.castings.map(function(c){return c.title}).join(' · '))+'">🎬 '+p.n+' casting'+(p.n===1?'':'s')+(p.castings.length?': '+esc(p.castings.slice(0,3).map(function(c){return c.title}).join(' · '))+(p.castings.length>3?'…':''):'')+'</small></div></div>'}).join('')||'<div class="sp-state">Nadie coincide.</div>';
 }
-/* V362 · visor de tickets guardados */
-var TK={list:[],f:'',q:''};
-function tkPaint(){var l=TK.list,q=norm(TK.q),pend=0,paid=0;l.forEach(function(t){if(t.state==='PAGADO')paid+=t.amount;else pend+=t.amount});
-  var v=l.filter(function(t){return (!TK.f||t.state===TK.f)&&(!q||norm([t.client,t.concept,t.desc,t.ticket].join(' ')).indexOf(q)>=0)});
-  var ch=[['','TODOS'],['PENDIENTE','POR COBRAR'],['PAGADO','COBRADOS']].map(function(c){return '<button type="button" class="sp-btn sm'+(TK.f===c[0]?' on':'')+'" data-tkf="'+c[0]+'">'+c[1]+'</button>'}).join(' ');
-  var h='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">'+ch+'<input id="tkQ" type="search" class="sp-in" placeholder="🔎 Cliente o concepto…" value="'+esc(TK.q)+'" style="flex:1;min-width:140px"></div>'
-   +'<div style="font-size:13px;margin-bottom:8px">💰 Cobrado: <b>'+money(paid)+'</b> · ⏳ Por cobrar: <b>'+money(pend)+'</b></div>'
-   +(v.length?v.map(function(t){var pd=t.state==='PAGADO';return '<div class="sp-irow" style="align-items:center"><div class="who"><b>'+esc(t.client||'Sin nombre')+'</b> · '+esc(t.concept)+'<small style="display:block">'+esc(t.date)+(t.day?' · '+esc(t.day):'')+' · '+esc(t.ticket)+(t.desc?' · '+esc(t.desc):'')+'</small></div><div style="text-align:right;white-space:nowrap"><b>'+money(t.amount)+'</b><br><button type="button" class="sp-btn sm" data-tks="'+esc(t.ticket)+'" data-to="'+(pd?'PENDIENTE':'PAGADO')+'" title="'+(pd?'Volver a dejarlo por cobrar':'Marcar como cobrado')+'">'+(pd?'✓ COBRADO':'⏳ MARCAR COBRADO')+'</button></div></div>'}).join(''):'<div class="sp-state">No hay tickets con ese filtro.</div>');
-  var el=$('tkBox');if(el){el.innerHTML=h;var i=$('tkQ');if(i&&document.activeElement!==i&&TK.q){}}}
-async function openTickets(){
-  TK.f='';TK.q='';TK.list=[];
-  var pr=dlg({title:'🧾 TICKETS GUARDADOS',html:'<div id="tkBox"><div class="sp-state">Cargando…</div></div>',wide:true,x:true,buttons:[{t:'CERRAR',v:'no'}]});
+/* V363 · tickets: cobros en cuotas, categorías, ticket gráfico y WhatsApp */
+var TK={list:[],f:'',c:'',q:'',busy:false};
+var TK_CATS=['Sesión de fotos','Casamiento','15 años','Cumpleaños infantil','Bautismo o comunión','Cobertura de evento'];
+function tkCats(){var a=TK_CATS.slice();TK.list.forEach(function(t){if(t.cat&&a.map(norm).indexOf(norm(t.cat))<0)a.push(t.cat)});return a}
+function tkDebt(client){var n=norm(client),d=0;TK.list.forEach(function(t){if(norm(t.client)===n)d+=t.balance});return d}
+function tkMsg(t){var n=String(t.client||'').trim().split(/\s+/)[0];
+  return '*¡Hola'+(n?' '+n:'')+'!* 👋 Te paso el detalle de tu ticket de *Tomauno Estudio*:\n\n📸 *'+t.concept+'*'+(t.cat?' ('+t.cat+')':'')+'\n💰 Total: *'+money(t.total)+'*\n✅ Pagado: *'+money(t.paid)+'*\n'+(t.balance>0?'⏳ Saldo a pagar: *'+money(t.balance)+'*\n\nCuando puedas, avisame y coordinamos el pago 🙏':'\n🎉 ¡Está todo pagado! Gracias.')+'\n\n_Ticket '+t.ticket+'_\n¡Está con Vos! ❤️'}
+function tkWa(t){var n=waNum(t.phone||'');return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(tkMsg(t))}
+function tkRows(){var q=norm(TK.q);return TK.list.filter(function(t){return (!TK.f||(TK.f==='DEBE'?t.balance>0:t.balance<=0))&&(!TK.c||norm(t.cat)===norm(TK.c))&&(!q||norm([t.client,t.concept,t.desc,t.cat,t.ticket].join(' ')).indexOf(q)>=0)})}
+function tkPaint(){var v=tkRows(),paid=0,debt=0;v.forEach(function(t){paid+=t.paid;debt+=t.balance});
+  var ch=[['','TODOS'],['DEBE','CON SALDO'],['OK','PAGADOS']].map(function(c){return '<button type="button" class="sp-btn sm'+(TK.f===c[0]?' on':'')+'" data-tkf="'+c[0]+'">'+c[1]+'</button>'}).join(' ');
+  var cats=tkCats().filter(function(c){return TK.list.some(function(t){return norm(t.cat)===norm(c)})});
+  var cc=cats.length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="sp-btn sm'+(TK.c?'':' on')+'" data-tkc="">TODAS LAS CATEGORÍAS</button>'+cats.map(function(c){return '<button type="button" class="sp-btn sm'+(norm(TK.c)===norm(c)?' on':'')+'" data-tkc="'+esc(c)+'">'+esc(c.toUpperCase())+'</button>'}).join('')+'</div>':'';
+  var cl=TK.q&&v.length&&v.every(function(t){return norm(t.client)===norm(v[0].client)})&&v[0].client?'<div style="background:#1a1a1d;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px">👤 <b>'+esc(v[0].client)+'</b> · '+v.length+' ticket'+(v.length===1?'':'s')+' · Debe en total: <b style="color:'+(debt>0?'#ff5a5a':'#6fdc8c')+'">'+money(debt)+'</b></div>':'';
+  var h='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" class="sp-btn sm red" data-tkn="1" title="Crear un ticket nuevo: total, lo que pagó y el saldo">＋ NUEVO TICKET</button>'+ch+'<input id="tkQ" type="search" class="sp-in" placeholder="🔎 Cliente o concepto…" value="'+esc(TK.q)+'" style="flex:1;min-width:140px"></div>'+cc
+   +'<div style="font-size:13px;margin-bottom:8px">💰 Cobrado: <b>'+money(paid)+'</b> · ⏳ Por cobrar: <b>'+money(debt)+'</b></div>'+cl
+   +(v.length?v.map(function(t){var ok=t.balance<=0;return '<div class="sp-irow" style="align-items:center;gap:8px"><div class="who"><b>'+esc(t.client||'Sin nombre')+'</b> · '+esc(t.concept)+(t.cat?' <small style="display:inline;opacity:.7">· '+esc(t.cat)+'</small>':'')+'<small style="display:block">'+esc(t.day||t.date)+' · '+esc(t.ticket)+(t.desc?' · '+esc(t.desc):'')+'</small><small style="display:block">Total '+money(t.total)+' · Pagó '+money(t.paid)+' · '+(ok?'<span style="color:#6fdc8c">PAGADO</span>':'<b style="color:#ff5a5a">Debe '+money(t.balance)+'</b>')+'</small></div><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="sp-btn sm" data-tkv="'+esc(t.ticket)+'" title="Ver el ticket y enviarlo">👁 VER</button>'+(ok?'':'<button type="button" class="sp-btn sm" data-tkp="'+esc(t.ticket)+'" title="Anotar un pago de este cliente">＋ PAGO</button>')+'</div></div>'}).join(''):'<div class="sp-state">No hay tickets con ese filtro.</div>');
+  var el=$('tkBox');if(el)el.innerHTML=h}
+function tkDraw(t){
+  var W=900,L=t.pays.length,H=740+L*34+(t.desc?90:0)+(L?50:0),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+  x.fillStyle='#0b0b0d';x.fillRect(0,0,W,H);x.fillStyle='#ff0000';x.fillRect(0,0,W,12);
+  x.textBaseline='alphabetic';x.font='italic 900 78px Montserrat,Arial,sans-serif';x.fillStyle='#fff';x.fillText('TOMA',60,130);var tw=x.measureText('TOMA').width;x.fillStyle='#ff0000';x.fillText('UNO',60+tw,130);
+  x.font='700 24px Montserrat,Arial,sans-serif';x.fillStyle='#bbb';x.fillText('ESTUDIO FOTOGRÁFICO · ¡Está con Vos!',62,172);
+  x.textAlign='right';x.font='700 22px Montserrat,Arial,sans-serif';x.fillStyle='#888';x.fillText('TICKET',W-60,92);x.font='600 20px Montserrat,Arial,sans-serif';x.fillText(t.ticket,W-60,122);x.fillText(t.day||t.date,W-60,150);x.textAlign='left';
+  x.strokeStyle='#2a2a2e';x.lineWidth=2;x.beginPath();x.moveTo(60,205);x.lineTo(W-60,205);x.stroke();
+  var y=262;x.font='600 22px Montserrat,Arial,sans-serif';x.fillStyle='#888';x.fillText('CLIENTE',60,y);y+=40;x.font='800 40px Montserrat,Arial,sans-serif';x.fillStyle='#fff';x.fillText(String(t.client||'—').slice(0,30),60,y);
+  y+=58;x.font='600 22px Montserrat,Arial,sans-serif';x.fillStyle='#888';x.fillText('CONCEPTO'+(t.cat?' · '+t.cat.toUpperCase():''),60,y);y+=40;x.font='700 34px Montserrat,Arial,sans-serif';x.fillStyle='#fff';x.fillText(String(t.concept).slice(0,36),60,y);
+  if(t.desc){y+=40;x.font='500 22px Montserrat,Arial,sans-serif';x.fillStyle='#bbb';var w=String(t.desc).split(/\s+/),ln='',n=0;w.forEach(function(p){if(x.measureText(ln+' '+p).width>W-120){if(n<2){x.fillText(ln,60,y);y+=28;n++}ln=p}else ln=(ln+' '+p).trim()});if(n<2)x.fillText(ln,60,y)}
+  y+=62;x.strokeStyle='#2a2a2e';x.beginPath();x.moveTo(60,y);x.lineTo(W-60,y);x.stroke();
+  var row=function(lbl,val,col,big){y+=big?74:54;x.textAlign='left';x.font=(big?'800 34px':'600 26px')+' Montserrat,Arial,sans-serif';x.fillStyle=col||'#ddd';x.fillText(lbl,60,y);x.textAlign='right';x.font=(big?'900 50px':'700 30px')+' Montserrat,Arial,sans-serif';x.fillText(val,W-60,y)};
+  row('Total',money(t.total),'#fff');row('Pagado',money(t.paid),'#6fdc8c');row(t.balance>0?'SALDO A PAGAR':'SALDO',money(t.balance),t.balance>0?'#ff3b3b':'#6fdc8c',true);
+  if(L){y+=46;x.textAlign='left';x.font='600 20px Montserrat,Arial,sans-serif';x.fillStyle='#888';x.fillText('PAGOS REGISTRADOS',60,y);t.pays.forEach(function(p){y+=34;x.textAlign='left';x.font='500 22px Montserrat,Arial,sans-serif';x.fillStyle='#bbb';x.fillText(p.d,60,y);x.textAlign='right';x.fillText(money(p.m),W-60,y)})}
+  if(t.balance<=0){x.save();x.translate(W-210,300);x.rotate(-.18);x.strokeStyle='#6fdc8c';x.lineWidth=6;x.strokeRect(-110,-34,220,68);x.fillStyle='#6fdc8c';x.font='900 40px Montserrat,Arial,sans-serif';x.textAlign='center';x.fillText('PAGADO',0,14);x.restore()}
+  x.textAlign='center';x.font='600 20px Montserrat,Arial,sans-serif';x.fillStyle='#777';x.fillText('@tomaunoestudio · +54 9 376 435-4522 · Posadas, Misiones',W/2,H-40);
+  return c}
+async function tkView(t){
+  var cv=tkDraw(t),url=cv.toDataURL('image/png'),wa=t.phone?tkWa(t):'';
+  var h='<div style="text-align:center"><img alt="Ticket" src="'+url+'" style="max-width:100%;max-height:62vh;border-radius:10px"></div>';
+  var r=await dlg({title:'🧾 TICKET',html:h,wide:true,x:true,buttons:[{t:'CERRAR',v:'no'},{t:'⬇ DESCARGAR',v:'dl',ttl:'Guardar el ticket como imagen'},{t:'📋 COPIAR MENSAJE',v:'cp',ttl:'Copia el texto con total, pagado y saldo para pegar en WhatsApp'},{t:'💬 WHATSAPP',v:'wa',cls:'red',ttl:t.phone?'Abre WhatsApp con el mensaje para este cliente':'Abre WhatsApp: elegís vos a quién enviarlo'}]});
+  if(!r||r.v==='no')return;
+  if(r.v==='dl'){var a=document.createElement('a');a.href=url;a.download='Ticket '+t.ticket+'.png';document.body.appendChild(a);a.click();a.remove();toast('⬇ Ticket guardado. Adjuntalo en WhatsApp.',4000)}
+  else if(r.v==='cp'){copyText(tkMsg(t));toast('📋 Mensaje copiado. Pegalo en WhatsApp.',3500)}
+  else if(r.v==='wa'){window.open(tkWa(t),'_blank')}}
+async function tkNew(prev){
+  prev=prev||{};var inp='background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:9px;width:100%;font:13px Montserrat,Arial;margin-top:4px;box-sizing:border-box';
+  var cats=tkCats(),h='<div style="display:grid;gap:8px"><label style="font-size:12px;color:#aaa">Cliente<input id="tnC" maxlength="80" list="tnCl" value="'+esc(prev.client||'')+'" placeholder="Nombre del cliente" style="'+inp+'"><datalist id="tnCl">'+Object.keys(TK.list.reduce(function(o,t){if(t.client)o[t.client]=1;return o},{})).map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></label>'
+   +'<label style="font-size:12px;color:#aaa">WhatsApp del cliente (opcional)<input id="tnW" inputmode="tel" maxlength="20" value="'+esc(prev.phone||'')+'" placeholder="Ej. 543764123456" style="'+inp+'"></label>'
+   +'<label style="font-size:12px;color:#aaa">Categoría<select id="tnK" style="'+inp+'">'+cats.map(function(c){return '<option'+(prev.cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'<option value="__o"'+(prev.cat&&cats.indexOf(prev.cat)<0?' selected':'')+'>Otra (escribirla)…</option></select><input id="tnKo" maxlength="40" placeholder="Escribí la categoría" value="'+esc(prev.cat&&cats.indexOf(prev.cat)<0?prev.cat:'')+'" style="'+inp+';display:'+(prev.cat&&cats.indexOf(prev.cat)<0?'':'none')+'"></label>'
+   +'<label style="font-size:12px;color:#aaa">Concepto<input id="tnT" maxlength="120" value="'+esc(prev.concept||'')+'" placeholder="Ej. Casamiento Ana y Luis" style="'+inp+'"></label>'
+   +'<label style="font-size:12px;color:#aaa">Detalle (opcional)<input id="tnD" maxlength="400" value="'+esc(prev.desc||'')+'" placeholder="Ej. Cobertura 6 horas + álbum" style="'+inp+'"></label>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label style="font-size:12px;color:#aaa">Total $<input id="tnM" inputmode="numeric" value="'+esc(prev.total||'')+'" placeholder="0" style="'+inp+'"></label><label style="font-size:12px;color:#aaa">Pagó ahora $<input id="tnP" inputmode="numeric" value="'+esc(prev.paid||'')+'" placeholder="0" style="'+inp+'"></label></div>'
+   +'<div id="tnS" style="font-size:14px;font-weight:700"></div></div>';
+  setTimeout(function(){var k=$('tnK'),o=$('tnKo'),m=$('tnM'),p=$('tnP'),sd=$('tnS');if(!k)return;var up=function(){var t=Number(String(m.value).replace(/\D/g,''))||0,pg=Number(String(p.value).replace(/\D/g,''))||0;sd.innerHTML='Saldo a pagar: <span style="color:'+(t-pg>0?'#ff5a5a':'#6fdc8c')+'">'+money(Math.max(0,t-pg))+'</span>'};k.addEventListener('change',function(){o.style.display=k.value==='__o'?'':'none';if(k.value==='__o')o.focus()});m.addEventListener('input',up);p.addEventListener('input',up);up();var c=$('tnC');if(c)c.focus()},80);
+  var r=await dlg({title:'🧾 NUEVO TICKET',html:h,wide:true,x:true,buttons:[{t:'CANCELAR',v:'no'},{t:'GUARDAR Y VER',v:'ok',cls:'red'}]});
+  if(!r||r.v!=='ok')return;
+  var v=function(i){return String(($(i)||{}).value||'').trim()},n=function(i){return Number(v(i).replace(/\D/g,''))||0};
+  var d={client:v('tnC'),phone:v('tnW'),cat:v('tnK')==='__o'?v('tnKo'):v('tnK'),concept:v('tnT'),desc:v('tnD'),total:n('tnM'),paid:n('tnP')};
+  if(!d.concept||!(d.total>0)||d.paid>d.total){toast(!d.concept?'Falta el concepto.':!(d.total>0)?'Poné el total.':'Lo pagado no puede ser mayor que el total.',4500);return tkNew(d)}
+  try{var rs=await post(Object.assign({action:'ticketSaveV363',pin:PIN},d));await tkLoad();var t=TK.list.filter(function(x){return x.ticket===rs.ticket})[0];tkPaint();if(t)await tkView(t)}catch(e){toast(e.message||e,5000)}}
+async function tkPay(t){
+  var r=await dlg({title:'＋ PAGO · '+(t.client||t.concept),html:'<p style="margin:0 0 8px;font-size:13px">Debe <b>'+money(t.balance)+'</b> de '+money(t.total)+'. ¿Cuánto pagó ahora?</p><input id="tpA" inputmode="numeric" class="sp-in" placeholder="Monto" style="width:100%" value="'+t.balance+'">',buttons:[{t:'CANCELAR',v:'no'},{t:'TODO EL SALDO',v:'all'},{t:'GUARDAR PAGO',v:'ok',cls:'red'}]});
+  if(!r||r.v==='no')return;var a=r.v==='all'?t.balance:Number(String(($('tpA')||{}).value||'').replace(/\D/g,''))||0;
+  if(!(a>0)){toast('Poné el monto.',3000);return}
+  try{var rs=await post({action:'ticketPayV363',pin:PIN,ticket:t.ticket,amount:a});await tkLoad();tkPaint();var nt=TK.list.filter(function(x){return x.ticket===t.ticket})[0];toast('✓ Pago anotado. '+(nt&&nt.balance>0?'Saldo: '+money(nt.balance):'¡Quedó pagado!'),4000);if(nt)await tkView(nt)}catch(e){toast(e.message||e,5000)}}
+async function tkLoad(){var r=await post({action:'ticketsListV362',pin:PIN});TK.list=r.tickets||[]}
+async function openTickets(keep){
+  if(!keep){TK.f='';TK.c='';TK.q=''}TK.list=[];
+  var pr=dlg({title:'🧾 TICKETS',html:'<div id="tkBox"><div class="sp-state">Cargando…</div></div>',wide:true,x:true,buttons:[{t:'CERRAR',v:'no'}]});
   setTimeout(async function(){var bx=$('tkBox');if(!bx)return;
-    bx.addEventListener('click',async function(e){var f=e.target.closest('[data-tkf]');if(f){TK.f=f.dataset.tkf;tkPaint();return}var b=e.target.closest('[data-tks]');if(b){b.disabled=true;try{await post({action:'ticketStateV362',pin:PIN,ticket:b.dataset.tks,state:b.dataset.to});TK.list.forEach(function(t){if(t.ticket===b.dataset.tks)t.state=b.dataset.to});tkPaint()}catch(x){toast(x.message||x,4000);b.disabled=false}}});
+    bx.addEventListener('click',function(e){var b;if(b=e.target.closest('[data-tkf]')){TK.f=b.dataset.tkf;tkPaint();return}if(b=e.target.closest('[data-tkc]')){TK.c=b.dataset.tkc;tkPaint();return}var back=function(p){p.then(function(){openTickets(true)})};if(e.target.closest('[data-tkn]')){back(tkNew());return}
+      var f=function(a){return TK.list.filter(function(t){return t.ticket===a})[0]};if(b=e.target.closest('[data-tkv]')){var t=f(b.dataset.tkv);if(t)back(tkView(t));return}if(b=e.target.closest('[data-tkp]')){var t2=f(b.dataset.tkp);if(t2)back(tkPay(t2))}});
     bx.addEventListener('input',function(e){if(e.target.id==='tkQ'){TK.q=e.target.value;var p=e.target.selectionStart;tkPaint();var i=$('tkQ');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(x){}}}});
-    try{var r=await post({action:'ticketsListV362',pin:PIN});TK.list=r.tickets||[];tkPaint()}catch(x){bx.innerHTML='<div class="sp-state">No se pudo cargar: '+esc(x.message||x)+'<br><small>Si dice “acción no válida”, falta pegar el .gs nuevo.</small></div>'}},60);
+    try{await tkLoad();tkPaint()}catch(x){bx.innerHTML='<div class="sp-state">No se pudo cargar: '+esc(x.message||x)+'<br><small>Si dice “acción no válida”, falta pegar el .gs nuevo.</small></div>'}},60);
   await pr}
 async function openAgenda(){
   AG.role='';AG.q='';$('spAgQ').value='';$('spAgList').innerHTML='<div class="sp-state">Cargando…</div>';openLayer('spAgenda');
@@ -22246,6 +22314,8 @@ function handleAct(a,el,e){
     case 'mkundo':mkUndo();break;
     case 'mkren':mkRename();break;
     case 'mknext':mkNext(Number(el.dataset.n||10));break;
+    case 'mkchip':{var _c=String(S.flt||'').indexOf('mk:')===0?S.flt.slice(3).split('||'):[],_t=el.dataset.t,_i=_c.indexOf(_t);if(_i>=0)_c.splice(_i,1);else _c.push(_t);S.flt=_c.length?'mk:'+_c.join('||'):'';renderFlt();renderGrid();mkStripPaint();break}
+    case 'mkview':mkMenu(false).then(function(){mkStripPaint()});break;
     case 'pmk':S.flt=el.dataset.t?('mkp:'+el.dataset.t):'';renderFlt();renderGrid();pmPaint();break;
     case 'more':S.moreOpen=!S.moreOpen;var _mo=$('spMore');if(_mo)_mo.style.display=S.moreOpen?'':'none';break;
     case 'filt':S.filtOpen=!S.filtOpen;if(!S.filtOpen&&fltActive()){S.flt='';S.filter='';S.q='';S.mf=null;S.pidSet=null;var _si2=$('spSearch');if(_si2)_si2.value='';try{renderFlt()}catch(x){}renderFilters();renderGrid()}fltVis();break;
