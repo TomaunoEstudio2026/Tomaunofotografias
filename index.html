@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V358</div>
+<div id="v110Version">TOMAUNO FOTOS · V360</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16491,6 +16491,14 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .alb-c .alb-lk{position:absolute;left:8px;top:8px;z-index:3;font-style:normal;background:rgba(0,0,0,.65);border-radius:999px;padding:2px 7px;font-size:12px}
 .alb-c .alb-key{position:absolute;right:8px;top:8px;z-index:3;background:rgba(0,0,0,.65);color:#fff;border:1px solid #555;border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer}
 .alb-c .alb-key.on{border-color:#ff3b3b;background:#7a0000}
+
+/* V359 · título de álbumes en una línea (el grande ya está en la portada) */
+#spAlbT{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+@media(max-width:600px){#spAlbT{font-size:14px}}
+
+/* V360 · varios rubros */
+.pr-mc{display:flex;gap:3px;justify-content:center;margin-top:4px}.pr-mc i{display:block;width:22px;height:4px;border-radius:3px}
+.pr-xr{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.pr-xb{background:#111;color:#ccc;border:1px solid #333;border-radius:999px;padding:4px 9px;font:11.5px Montserrat,Arial;cursor:pointer}.pr-xb.on{background:#2a2a2e;color:#fff;border-color:#fff}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16623,7 +16631,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 </div></div>
 
 <!-- Galería -->
-<div id="spAlb" class="sp-layer" aria-hidden="true"><div class="sp-hd"><button type="button" class="sp-btn sm" data-act="albclose" title="Volver al inicio">← VOLVER</button><div style="flex:1;min-width:0"><div class="sp-title" id="spAlbT"></div><div class="sp-muted" id="spAlbN"></div></div><button type="button" class="sp-btn sm" id="spAlbR" data-act="albscan" title="Buscar subcarpetas o fotos nuevas en Drive" style="display:none">🔄 BUSCAR NOVEDADES</button></div><div id="spAlbL" class="alb-wrap"></div></div>
+<div id="spAlb" class="sp-layer" aria-hidden="true"><div class="sp-hd"><button type="button" class="sp-btn sm" data-act="albclose" title="Volver al inicio">← VOLVER</button><div style="flex:1;min-width:0"><div class="sp-title" id="spAlbT"></div><div class="sp-muted" id="spAlbN"></div></div><button type="button" class="sp-btn sm" id="spAlbR" data-act="albscan" title="Actualizar: busca subcarpetas o fotos nuevas en Drive y actualiza los nombres" style="display:none">🔄 ACTUALIZAR</button></div><div id="spAlbL" class="alb-wrap"></div></div>
 <div id="spPrac" class="sp-layer" aria-hidden="true"><div class="sp-hd px-hd"><button type="button" class="sp-btn sm" data-px="close" title="Salir de la práctica">← VOLVER</button><div style="flex:1;min-width:0"><div class="sp-title px-brand">TOMA<b>UNO</b> <span>PRÁCTICA</span></div><div class="sp-muted" id="spPracS">Entrená frente a la cámara</div></div><button type="button" class="sp-btn sm" id="spPracAdm" data-px="adm" style="display:none" title="Crear y administrar los retos, ver las sesiones de las modelos">⚙ RETOS</button></div><div id="spPracB" class="px-b"></div></div>
 <div id="spFaq" class="sp-layer" aria-hidden="true"><div class="sp-hd"><button type="button" class="sp-btn sm" data-act="faqclose" title="Cerrar las preguntas frecuentes">← VOLVER</button><div style="flex:1;min-width:0"><div class="sp-title">❓ PREGUNTAS FRECUENTES</div><div class="sp-muted">Tomauno · ¡Está con Vos!</div></div><button type="button" class="sp-btn sm red" id="spFaqAdd" style="display:none" title="Agregar una pregunta nueva">＋ NUEVA PREGUNTA</button></div><div id="spFaqL" class="fq-wrap"></div></div>
 <div id="spGallery" class="sp-layer" aria-hidden="true">
@@ -16842,7 +16850,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V358';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V360';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16851,7 +16859,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=357,SRV={v:null,warned:false};
+var SRV_MIN=358,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17019,7 +17027,10 @@ function personHay(p){
 }
 function onlyOk(p){return !S.only||S.only.indexOf(String(p.id))>=0}
 function pidOk(p){return !S.pidSet||S.pidSet.indexOf(String(p.photographerId))>=0}
-function matchQ(p){if(!S.q)return true;var h=personHay(p);if(/^[\d\s+\-().]+$/.test(S.q)){var qd=S.q.replace(/\D/g,'');if(qd.length>=4)return h.indexOf(qd)>=0||(qd.length>10&&h.indexOf(qd.slice(-10))>=0)}return norm(S.q).split(' ').filter(Boolean).every(function(t){return h.indexOf(t)>=0})}
+function matchQ(p){if(!S.q)return true;var h=personHay(p);if(/^[\d\s+\-().]+$/.test(S.q)){var qd=S.q.replace(/\D/g,'');if(qd.length>=4)return h.indexOf(qd)>=0||(qd.length>10&&h.indexOf(qd.slice(-10))>=0)}return norm(S.q).split(' ').filter(Boolean).every(function(t){return h.indexOf(t)>=0})||(function(){var x=extraHay(p);return !!x&&norm(S.q).split(' ').filter(Boolean).every(function(t){return (h+' '+x).indexOf(t)>=0})})()}
+var QH={k:'',m:{}};
+/* V359 · el buscador (solo admin) también busca por cualidades y marcas de la modelo; se calcula una vez por modelo */
+function extraHay(p){try{var g=S.gallery;if(!g||!g.modelsMode||!admView()||!p.photographerId)return '';var key=MK.list.length+'|'+S.photos.length+'|'+(QCUST?QCUST.length:0);if(QH.k!==key){QH.k=key;QH.m={}}var pid=String(p.photographerId);if(QH.m[pid]!=null)return QH.m[pid];var a=[],st=qModelSet(p.model);Object.keys(st).forEach(function(k){if(k.indexOf('c:')!==0)a.push(qLabel(k))});modelMarks(p).forEach(function(t){a.push(t)});marksOf(p).forEach(function(m){a.push(m.tag)});return QH.m[pid]=norm(a.join(' '))}catch(e){return ''}}
 var MASKOK=(function(){try{return !!(window.CSS&&CSS.supports&&(CSS.supports('-webkit-text-security','disc')||CSS.supports('text-security','disc')))}catch(e){return false}})();
 /* Campo de clave "interno": se ve enmascarado pero el navegador no lo toma como contraseña (no ofrece guardarla). */
 function eyeify(i){
@@ -17080,7 +17091,7 @@ function dlg(cfg){
     function finish(v,val){dlgResolve=null;closeLayer('spDialog');resolve({v:v,value:val})}
     dlgResolve=function(x){closeLayer('spDialog');resolve(x)};
     cfg.buttons.forEach(function(b){
-      var el=document.createElement('button');el.type='button';el.className='sp-btn '+(b.cls||'');el.textContent=b.t;
+      var el=document.createElement('button');el.type='button';el.className='sp-btn '+(b.cls||'');el.textContent=b.t;if(b.ttl)el.title=b.ttl;
       el.onclick=async function(){
         if(b.submit&&cfg.validate){
           el.disabled=true;st.innerHTML='<span class="sp-hg" style="font-size:14px">⌛</span> Verificando…';
@@ -17257,7 +17268,7 @@ async function albScan(g,op){
     if(isOpen('spAlb')&&ALB.g&&ALB.g.id===g.id)openAlbums(ALB.g,true);refreshHome();return r
   }catch(e){toast(e.message||e,6000)}}
 function showShell(g){
-  S.sort=sortDefault();
+  S.sort=sortDefault();try{var _q0=$('spSearch');if(_q0){_q0.value='';_q0.style.display='none'}var _sy=$('spSys');if(_sy)_sy.innerHTML=''}catch(e){}
   $('spGTitle').textContent=g.name||'Galería especial';
   var d=$('spGDesc');d.textContent=g.description||'';d.style.display=g.description?'':'none';
   $('spGCount').textContent='';$('spTools').innerHTML='';$('spContest').style.display='none';$('spCredits').style.display='none';$('spFltChips').innerHTML='';try{var _ns=$('spNewStrip');if(_ns){_ns.innerHTML='';_ns.style.display='none'}S.newFacesG='';S.newFaces=null}catch(e){}try{var _cs=$('spCastStrip');if(_cs){_cs.innerHTML='';_cs.style.display='none'}}catch(e){}try{PM.gid='';var _mp=$('spMkPub');if(_mp){_mp.innerHTML='';_mp.style.display='none'}MK.gid='';MK.list=[];MK.order=[];MK.mode='';var _mb=$('spMeBar');if(_mb)_mb.style.display='none'}catch(e){}$('spSearch').value='';$('spSearch').style.display='none';S.q='';
@@ -17381,6 +17392,7 @@ async function loadPhotos(o){
 }
 
 function closeGallery(){
+  try{['spFltChips','spFilters','spTools','spSys','spNewStrip','spCastStrip','spMkPub','spContest','spCredits'].forEach(function(i){var e=$(i);if(e)e.innerHTML=''});var _q=$('spSearch');if(_q){_q.value='';_q.style.display='none'}$('spGTitle').textContent='';$('spGCount').textContent='';S.flt='';S.filter='';S.q=''}catch(e){}
   quickRestore();stopPlay();hideBackBar();closeLayer('spViewer');closeLayer('spPodium');closeLayer('spGallery');closeLayer('spCast');closeLayer('spCastPro');closeLayer('spCastAdm');if(CAST.key&&S.gallery)delete CACHE[ckey(S.gallery.id)];CAST.key='';CAST.pro=null;CAST.view=null;CAST.list=[];CAST.gid='';S.gallery=null;S.photos=[];S.view=[];S.seq++;
   ensureHome();refreshHome();
   if(S.fromAdmin){S.fromAdmin=false;openLayer('spAdmin')}
@@ -19344,9 +19356,11 @@ async function printOrder(){
   selEnsure();SEL.items={};selSave();try{renderAll()}catch(e){}
   dlg({title:'✅ PEDIDO #'+o.id+' ENVIADO',html:'<p style="line-height:1.5">Ya quedó registrado ('+o.count+' foto'+(o.count===1?'':'s')+' · '+money(o.total)+'). <b>Tocá el botón de abajo para avisarle a Tomauno por WhatsApp</b> y coordinar el pago y la entrega.</p>',buttons:[{t:'CERRAR',v:'no'},{t:'💬 ABRIR WHATSAPP',v:'wa',cls:'red'}]}).then(function(x){if(x.v==='wa')svWa(txt)})}
 var PRT={list:[],g:null,show:'open'};
-async function shareGal(g){var u=linkFor(g),r=await dlg({title:'🔗 COMPARTIR «'+String(g.name||'')+'»',html:'<p style="line-height:1.5;margin:0">Elegí cómo querés compartirla.</p>',x:true,buttons:[{t:'📋 COPIAR LINK',v:'copy'},{t:'💬 ENVIAR INVITACIÓN',v:'wa',cls:'red'}]});
+async function shareGal(g){var u=linkFor(g),r=await dlg({title:'🔗 COMPARTIR «'+String(g.name||'')+'»',html:'<p style="line-height:1.5;margin:0">Elegí cómo querés compartirla.</p>',x:true,buttons:[{t:'📋 SOLO EL LINK',v:'copy',ttl:'Copia únicamente el link, sin texto'},{t:'📨 COPIAR INVITACIÓN',v:'inv',cls:'red',ttl:'Copia un mensaje listo para pegar, con título, descripción y link'},{t:'💬 WHATSAPP',v:'wa',ttl:'Abre WhatsApp con el mensaje de invitación listo para enviar'}]});
+  if(!r)return;var msg=inviteMsg(g);
   if(r.v==='copy'){copyText(u);toast('🔗 Link copiado',2500)}
-  else if(r.v==='wa'){window.open('https://wa.me/?text='+encodeURIComponent('¡Hola! 👋 Te invito a ver las fotos de *'+String(g.name||'')+'* en Tomauno ✨\n\n📸 Entrá acá:\n'+u+'\n\n¡Está con Vos! ❤️'),'_blank')}}
+  else if(r.v==='inv'){copyText(msg);toast('📨 Invitación copiada. Pegala en WhatsApp.',3500)}
+  else if(r.v==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}}
 function prtMsg(o){var comp=o.type==='COMPOSITE',what=comp?'Composite A4 en papel fotográfico':o.n+' foto'+(o.n===1?'':'s')+' 15x21 cm',st={PEDIDO:'Recibimos tu pedido ✅ Para confirmarlo coordinamos el pago y la entrega por este medio.',PAGADO:'¡Recibimos tu pago! 🙌 Ya estamos preparando tu pedido.',PREPARADO:'¡Tu pedido está listo! 🎉 Avisanos cuándo pasás a retirarlo o coordinamos el envío.',ENTREGADO:'¡Gracias por elegirnos! 💛 Esperamos que disfrutes tus fotos.'}[o.state]||'';
   return '*🖨 TOMAUNO ESTUDIO · Pedido #'+o.id+'*\n\nHola *'+o.name+'*! 👋\n'+st+'\n\n📦 *Detalle*\n• '+what+'\n• Galería: '+o.gname+'\n• Valor: *'+money(o.total)+'*\n• Estado: *'+o.state+'*\n\n¡Está con Vos! ❤️\n_Tomauno Estudio_'}
 function prtLab(o){var kind=o.type==='COMPOSITE'?'A4 (papel fotográfico)':'15x21 cm';return 'Hola! Soy Javier de Tomauno Estudio 👋\n\nTe paso este Drive con '+(o.n===1?'la foto':'las '+o.n+' fotos')+' que quiero imprimir en tamaño *'+kind+'*:\n'+o.folder+'\n\nCantidad: *'+o.n+' foto'+(o.n===1?'':'s')+'*\n\nAguardo tu confirmación 🙏 ¡Gracias!'}
@@ -19968,14 +19982,21 @@ function prNudge(){
   if((own.recs||0)>seen){toast('💬 ¡Te recomendaron! Mirá tu ficha para leerlo.',6000);return}
   var cm=prComplete(own),day=new Date().toISOString().slice(0,10),last='';try{last=localStorage.getItem('TOMAUNO_PRO_NUDGE')||''}catch(e){}
   if(cm.miss.length&&last!==day){try{localStorage.setItem('TOMAUNO_PRO_NUDGE',day)}catch(e){}toast('📝 Tu ficha está al '+cm.pct+'%. Te falta: '+cm.miss.join(', ')+'.',7000)}}
-function prAv(p,sz){return '<span class="pr-av '+tsRoleCls(p.role)+'">'+(p.fid?'<img alt="" loading="lazy" src="'+esc(thumb({fileId:p.fid},sz||240))+'">':esc(String(p.name||'?').trim().charAt(0).toUpperCase()))+'</span>'}
+function prAv(p,sz){return '<span class="pr-av '+tsRoleCls(prPrim(p))+'">'+(p.fid?'<img alt="" loading="lazy" src="'+esc(thumb({fileId:p.fid},sz||240))+'">':esc(String(p.name||'?').trim().charAt(0).toUpperCase()))+'</span>'}
 var IGI='<svg class="ig-i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ff4fa3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#ff4fa3" stroke="none"/></svg>';
 function prAdm(){return isAdm()&&!S.asPublic}
+/* V360 · varios rubros: p.role guarda "Principal, Otro, Otro" (el 1.º manda el color) */
+var RC={'r-mk':'#ff4fa3','r-ph':'#3aa0ff','r-hr':'#a66bff','r-st':'#ff9f43','r-ds':'#1fc8b0','r-fm':'#4ccf6e','r-im':'#ff7ab8','r-pd':'#f5d90a','r-ps':'#c77dff','r-ag':'#ffffff','r-sk':'#7fe3c4','r-mg':'#5d8bff','r-nu':'#9be15d','r-ac':'#ff8c42','r-py':'#6ad1ff'};
+function prRoles(p){return String(p&&p.role||'').split(/\s*[,;]\s*/).filter(Boolean).slice(0,3)}
+function prPrim(p){return prRoles(p)[0]||''}
+function prRoleTxt(p){return prRoles(p).join(' · ')}
+function prHas(p,r){var n=norm(r);return prRoles(p).some(function(x){return norm(x)===n})}
+function prBar(p){var l=prRoles(p);if(l.length<2)return '';return '<span class="pr-mc" title="'+esc(l.join(' · '))+'">'+l.map(function(r){return '<i style="background:'+(RC[tsRoleCls(r)]||'#e50914')+'"></i>'}).join('')+'</span>'}
 function prVisible(){var adm=prAdm();return (PR.list||[]).filter(function(p){return adm||p.state==='APROBADO'||!p.state})}
 function prFilter(){var q=norm(PR.q||''),r=PR.role;var _l=prVisible();_l=_l.filter(function(p){return p.state!=='APROBADO'}).concat(_l.filter(function(p){return p.state==='APROBADO'}));return _l.filter(function(p){
-  if(r&&norm(p.role)!==norm(r))return false;
-  if(q&&norm([p.name,p.role,p.zone,p.what,p.instagram].join(' ')).indexOf(q)<0)return false;return true})}
-function prMini(p){return '<div class="pr-c '+tsRoleCls(p.role)+(p.featured?' ft':'')+'" data-pr="'+esc(p.id)+'" title="Ver la ficha de '+esc(p.name)+'">'+prAv(p,200)+'<b>'+esc(p.name)+'</b><small>'+esc(p.role)+(p.zone?' · '+esc(p.zone):'')+'</small>'+(p.featured?'<span class="pr-st">★ DESTACADO/A</span>':'')+(p.recs?'<span class="pr-rc">💬 '+p.recs+' recomendación'+(p.recs>1?'es':'')+'</span>':'')+(prAdm()&&p.state!=='APROBADO'?'<span class="pr-pd">⏳ '+esc(p.state)+'</span><button type="button" class="sp-btn sm red pr-ap" data-pap="'+esc(p.id)+'" title="Publicar esta ficha ahora">✓ APROBAR</button>':'')+'</div>'}
+  if(r&&!prHas(p,r))return false;
+  if(q&&norm([p.name,prRoleTxt(p),p.zone,p.what,p.instagram].join(' ')).indexOf(q)<0)return false;return true})}
+function prMini(p){return '<div class="pr-c '+tsRoleCls(prPrim(p))+(p.featured?' ft':'')+'" data-pr="'+esc(p.id)+'" title="Ver la ficha de '+esc(p.name)+'">'+prAv(p,200)+'<b>'+esc(p.name)+'</b><small>'+esc(prRoleTxt(p))+(p.zone?' · '+esc(p.zone):'')+'</small>'+prBar(p)+(p.featured?'<span class="pr-st">★ DESTACADO/A</span>':'')+(p.recs?'<span class="pr-rc">💬 '+p.recs+' recomendación'+(p.recs>1?'es':'')+'</span>':'')+(prAdm()&&p.state!=='APROBADO'?'<span class="pr-pd">⏳ '+esc(p.state)+'</span><button type="button" class="sp-btn sm red pr-ap" data-pap="'+esc(p.id)+'" title="Publicar esta ficha ahora">✓ APROBAR</button>':'')+'</div>'}
 function prSync(){
   var info=document.querySelector('#spGallery .sp-info');if(!info)return;var el=$('spPrStrip');
   if(!el){el=document.createElement('div');el.id='spPrStrip';el.className='ts-strip pr-strip';info.insertBefore(el,$('spTools'));
@@ -19998,8 +20019,7 @@ function prSync(){
 function prInvite(){var u=(window.TOMAUNO_SITE||(/^https?:/.test(location.origin)&&!/^(localhost|127\.)/.test(location.hostname)?location.origin:'https://tomaunofotografias.vercel.app'))+'/?profesionales=1';copyText('Hola! 👋 Te invito a sumarte a la comunidad de profesionales de Tomauno (fotografía, maquillaje, estilismo, pasarela y más). Armá tu ficha gratis, con tu foto y tus datos, acá:\n'+u+'\n\n¡Está con Vos! ❤️');toast('✓ Invitación copiada: pegala en WhatsApp',4000)}
 async function openPros(){
   await prLoad(true);var adm=prAdm();
-  function body(){var l=prFilter(),roles=PR_ROLES.filter(function(r){return prVisible().some(function(p){return norm(p.role)===norm(r)})});prVisible().forEach(function(p){if(p.role&&!roles.some(function(r){return norm(r)===norm(p.role)})&&!PR_ROLES.some(function(r){return norm(r)===norm(p.role)}))roles.push(p.role)});
-    prVisible().forEach(function(p){if(roles.map(norm).indexOf(norm(p.role))<0)roles.push(p.role)});
+  function body(){var l=prFilter(),roles=PR_ROLES.filter(function(r){return prVisible().some(function(p){return prHas(p,r)})});prVisible().forEach(function(p){prRoles(p).forEach(function(x){if(roles.map(norm).indexOf(norm(x))<0)roles.push(x)})});
     return '<div class="pr-top"><input id="prQ" type="search" value="'+esc(PR.q)+'" placeholder="🔎 Buscá: maquilladores, estilista, nombre, zona…" class="dq"></div>'
      +'<div class="pr-chips"><button type="button" class="sp-btn sm'+(PR.role?'':' red')+'" data-prr="" title="Mostrar todos los rubros">TODOS</button>'+roles.map(function(r){return '<button type="button" class="sp-btn sm'+(norm(PR.role)===norm(r)?' red':'')+'" data-prr="'+esc(r)+'" title="Ver solo '+esc(r)+'">'+esc(r.toUpperCase())+'</button>'}).join('')+'</div>'
      +'<div class="pr-grid" id="prGrid">'+(l.length?l.map(prMini).join(''):'<div class="sp-state">No encontramos profesionales con ese filtro.</div>')+'</div>'
@@ -20017,7 +20037,7 @@ async function prFicha(id,back){
   PR.cur=p.id;var adm=prAdm(),mine=prMine(),own=!!(mine&&mine.id===p.id),ig=igOf(p.instagram),wd=String(p.wa||'').replace(/\D/g,'');
   var cm=prComplete(p),mm=!!(mine&&mine.id!==p.id&&(PR.list||[]).some(function(x){return x.id===mine.id&&x.state==='APROBADO'}));
   if(own)try{localStorage.setItem('TOMAUNO_PRO_SEEN',String(p.recs||0))}catch(e){}
-  var h='<div class="pr-fh">'+prAv(p,400)+'<div><div class="pr-nm">'+esc(p.name)+'</div><div class="pr-rl">'+esc(p.role)+(p.zone?' · 📍 '+esc(p.zone):'')+'</div>'+(p.featured?'<span class="pr-st">★ DESTACADO/A</span> ':'')+(p.recs?'<span class="pr-rc">💬 '+p.recs+' recomendación'+(p.recs>1?'es':'')+'</span>':'<span class="sp-muted">Sin recomendaciones todavía</span>')+(p.state&&p.state!=='APROBADO'?' <span class="pr-pd">⏳ '+esc(p.state)+'</span>':'')+'</div></div>'
+  var h='<div class="pr-fh">'+prAv(p,400)+'<div><div class="pr-nm">'+esc(p.name)+'</div><div class="pr-rl">'+esc(prRoleTxt(p))+(p.zone?' · 📍 '+esc(p.zone):'')+'</div>'+(p.featured?'<span class="pr-st">★ DESTACADO/A</span> ':'')+(p.recs?'<span class="pr-rc">💬 '+p.recs+' recomendación'+(p.recs>1?'es':'')+'</span>':'<span class="sp-muted">Sin recomendaciones todavía</span>')+(p.state&&p.state!=='APROBADO'?' <span class="pr-pd">⏳ '+esc(p.state)+'</span>':'')+'</div></div>'
    +(own&&cm.miss.length?'<div class="pr-inc">📝 Tu ficha está al <b>'+cm.pct+'%</b>. Te falta: '+esc(cm.miss.join(', '))+'. Completala para que te encuentren más.</div>':'')+(p.what?'<div class="pr-wh"><b>Qué hace:</b> '+esc(p.what)+'</div>':'')+(p.bio?'<p class="pr-bio">'+esc(p.bio)+'</p>':'')
    +((p.rt&&p.rt.length)?'<div class="pr-rt"><b>Lo que dicen</b>'+p.rt.map(function(x){return '<q>'+esc(x.t)+'</q><small>— '+esc(x.n)+'</small>'}).join('')+'</div>':'')+'<div class="pr-ct">'+(wd?'<a class="sp-btn red" target="_blank" rel="noopener" href="'+esc(waHref(wd))+'" title="Escribirle por WhatsApp">💬 WHATSAPP</a>':'')+(ig?'<a class="sp-btn" target="_blank" rel="noopener" href="https://instagram.com/'+esc(ig)+'" title="Ver su Instagram">'+IGI+' @'+esc(ig)+'</a>':'')+(!wd&&!ig?'<span class="sp-muted">Prefiere no mostrar contacto público.</span>':'')+'</div>'
    +'<div class="pr-adm"><button type="button" class="sp-btn sm" data-pm="LINK" title="Copiar el link de esta ficha">🔗 COPIAR LINK</button><button type="button" class="sp-btn sm" data-pm="IMG" title="Imagen lista para compartir">🖼 IMAGEN PARA COMPARTIR</button><button type="button" class="sp-btn sm" data-pm="IMGC" title="Copiar la imagen para pegarla en WhatsApp u otra app">📋 COPIAR IMAGEN</button>'+(mm?'<button type="button" class="sp-btn sm red" data-pm="REC" title="Recomendar a este profesional">💬 RECOMENDAR</button>':'')+'</div>'
@@ -20040,12 +20060,14 @@ async function prDo(id,op){
     if(op==='BORRAR'&&!(await confirmDlg('BORRAR FICHA','¿Borrar esta ficha para siempre?','BORRAR')))return;
     await post({action:'proModerateV324',pin:PIN,id:id,op:op});await prLoad(true);try{tabsPaint()}catch(e){}toast('✓ Listo',2500);openPros();AL.busy=false;pollAlerts()
   }catch(x){toast(x.message||x,4000)}}
+function prJoin(){var m=($('prR').value==='Otro'&&$('prRo').value.trim())?$('prRo').value.trim().replace(/[,;]/g,' '):$('prR').value;if(!m)return '';var x=[].map.call(document.querySelectorAll('#prX .on'),function(b){return b.dataset.xr}).filter(function(r){return norm(r)!==norm(m)});return [m].concat(x).slice(0,3).join(', ')}
 function prForm(p){
   var edit=!!p,mine=prMine(),adm=prAdm(),inp='background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:9px;width:100%;font:13px Montserrat,Arial;margin-top:6px;box-sizing:border-box',img='';
   var h='<div style="display:grid;gap:4px"><div class="pr-pick"><span id="prPv" class="pr-av r-ot">'+(p&&p.fid?'<img alt="" src="'+esc(thumb({fileId:p.fid},200))+'">':'📷')+'</span><label class="sp-btn sm" title="Elegí una foto tuya, linda y clara">ELEGIR MI FOTO<input id="prF" type="file" accept="image/*" style="display:none"></label></div>'
    +'<input id="prN" maxlength="60" placeholder="Tu nombre (o el de tu marca)" value="'+esc(p?p.name:'')+'" style="'+inp+'">'
-   +'<select id="prR" style="'+inp+'"><option value="">¿A qué te dedicás?</option>'+PR_ROLES.map(function(r){return '<option'+(p&&(norm(p.role)===norm(r)||(r==='Otro'&&p.role&&!PR_ROLES.some(function(q){return norm(q)===norm(p.role)})))?' selected':'')+'>'+esc(r)+'</option>'}).join('')+'</select>'
-   +'<input id="prRo" maxlength="40" placeholder="¿Cuál es tu profesión o rubro? (escribila)" value="'+esc(p&&p.role&&!PR_ROLES.some(function(q){return norm(q)===norm(p.role)})?p.role:'')+'" style="'+inp+';display:'+(p&&p.role&&!PR_ROLES.some(function(q){return norm(q)===norm(p.role)})?'':'none')+'">'
+   +'<select id="prR" style="'+inp+'"><option value="">¿A qué te dedicás?</option>'+PR_ROLES.map(function(r){return '<option'+(p&&prPrim(p)&&(norm(prPrim(p))===norm(r)||(r==='Otro'&&!PR_ROLES.some(function(q){return norm(q)===norm(prPrim(p))})))?' selected':'')+'>'+esc(r)+'</option>'}).join('')+'</select>'
+   +'<input id="prRo" maxlength="40" placeholder="¿Cuál es tu profesión o rubro? (escribila)" value="'+esc(p&&prPrim(p)&&!PR_ROLES.some(function(q){return norm(q)===norm(prPrim(p))})?prPrim(p):'')+'" style="'+inp+';display:'+(p&&prPrim(p)&&!PR_ROLES.some(function(q){return norm(q)===norm(prPrim(p))})?'':'none')+'">'
+   +'<div style="font-size:12px;color:#aaa;margin-top:6px">¿Hacés algo más? Tildá hasta 2 rubros más (así aparecés en cada búsqueda):</div><div id="prX" class="pr-xr">'+PR_ROLES.filter(function(r){return r!=='Otro'}).map(function(r){return '<button type="button" class="pr-xb'+(p&&prRoles(p).slice(1).some(function(x){return norm(x)===norm(r)})?' on':'')+'" data-xr="'+esc(r)+'" title="Sumar «'+esc(r)+'» a tu ficha">'+esc(r)+'</button>'}).join('')+'</div>'
    +'<input id="prZ" maxlength="60" placeholder="Zona (ej. Posadas, Garupá…)" value="'+esc(p?p.zone:'')+'" style="'+inp+'">'
    +'<input id="prW" maxlength="200" placeholder="Qué hacés (ej. Maquillaje social y de pasarela)" value="'+esc(p?p.what:'')+'" style="'+inp+'">'
    +'<textarea id="prB" maxlength="600" placeholder="Contá sobre vos: experiencia, estilo, trabajos…" style="'+inp+';height:90px">'+esc(p?p.bio:'')+'</textarea>'
@@ -20053,9 +20075,9 @@ function prForm(p){
    +'<input id="prT" inputmode="tel" maxlength="20" placeholder="Tu WhatsApp con característica (ej. 543764123456)" value="'+esc(p?p.wa:'')+'" style="'+inp+'">'
    +'<label style="font-size:12.5px;color:#ccc;display:flex;gap:8px;align-items:center;margin-top:6px"><input id="prC" type="checkbox"'+(!p||p.contactOk?' checked':'')+'> Mostrar mi WhatsApp para que me contacten</label></div>'
    +'<small style="color:#999">'+(adm?'Como administrador queda publicada al instante.':'Antes de publicarse la revisa Tomauno.')+'</small>';
-  setTimeout(function(){var r=$('prR'),o=$('prRo');if(r&&o)r.addEventListener('change',function(){o.style.display=r.value==='Otro'?'':'none';if(r.value==='Otro')o.focus()})},400);
+  setTimeout(function(){var r=$('prR'),o=$('prRo');if(r&&o)r.addEventListener('change',function(){o.style.display=r.value==='Otro'?'':'none';if(r.value==='Otro')o.focus()});var xb=$('prX');if(xb)xb.addEventListener('click',function(e){var b=e.target.closest('[data-xr]');if(!b)return;if(!b.classList.contains('on')&&xb.querySelectorAll('.on').length>=2){toast('Máximo 2 rubros más.',2500);return}b.classList.toggle('on')})},400);
   dlg({title:edit?'✏ MI FICHA':'🤝 SUMATE COMO PROFESIONAL',html:h,wide:true,x:true,buttons:[{t:'CANCELAR',v:'no'},{t:edit?'GUARDAR':'ENVIAR',v:'ok',cls:'red',submit:true}],validate:async function(){
-    var body={action:'proSaveV324',id:p?p.id:'',key:(mine&&p&&mine.id===p.id)?mine.key:'',pin:adm?PIN:'',name:$('prN').value,role:($('prR').value==='Otro'&&$('prRo').value.trim())?$('prRo').value.trim():$('prR').value,zone:$('prZ').value,what:$('prW').value,bio:$('prB').value,ig:$('prI').value,wa:$('prT').value,contactOk:$('prC').checked,imageData:img};
+    var body={action:'proSaveV324',id:p?p.id:'',key:(mine&&p&&mine.id===p.id)?mine.key:'',pin:adm?PIN:'',name:$('prN').value,role:prJoin(),zone:$('prZ').value,what:$('prW').value,bio:$('prB').value,ig:$('prI').value,wa:$('prT').value,contactOk:$('prC').checked,imageData:img};
     var r=await post(body);if(r.key){try{localStorage.setItem('TOMAUNO_PRO_MINE',JSON.stringify({id:r.id,key:r.key}))}catch(e){}}return r}}).then(async function(r){
     if(r.v==='ok'){PR.list=null;toast(edit?'✓ Ficha guardada.':(adm?'✓ Publicada.':'✓ ¡Gracias! Tu ficha se publica apenas la revisemos.'),5000);await prLoad(true);try{tabsPaint()}catch(e){}}});
   var f=$('prF');if(f)f.addEventListener('change',function(){var fl=f.files&&f.files[0];if(!fl)return;shrinkImage(fl,600,function(u){if(!u){toast('No pudimos leer esa imagen.');return}img=u;$('prPv').innerHTML='<img alt="" src="'+u+'">'})})}
@@ -21800,7 +21822,7 @@ function cfgCopy(g){
   var prev=A.editing,snap;CFGQUIET=true;
   try{openConfig(g);snap=cfgSnapshot()}finally{CFGQUIET=false;A.editing=prev}
   try{localStorage.setItem(CFGKEY,JSON.stringify({t:Date.now(),from:String(g.name||''),snap:snap}))}catch(e){toast('No se pudo guardar la copia en este navegador.');return}
-  toast('📑 Se copió TODA la configuración de «'+(g.name||'galería')+'» ('+Object.keys(snap).length+' campos, con claves y tildes). En ＋ NUEVA GALERÍA tocá “📋 PEGAR CONFIGURACIÓN”.',7000);
+  toast('📑 Se copió TODA la configuración de «'+(g.name||'galería')+'» ('+Object.keys(snap).length+' campos, con claves y tildes). No incluye el link de Drive ni el casting vinculado. En ＋ NUEVA GALERÍA tocá “📋 PEGAR CONFIGURACIÓN”.',7000);
 }
 function cfgPasteBtn(){var b=$('spcPaste'),sv=cfgSaved();if(!b)return;b.style.display=sv?'':'none';if(sv)b.textContent='📋 PEGAR CONFIGURACIÓN de «'+sv.from+'»'}
 function cfgPaste(){
