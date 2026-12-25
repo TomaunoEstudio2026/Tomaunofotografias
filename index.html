@@ -14000,7 +14000,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V367</div>
+<div id="v110Version">TOMAUNO FOTOS · V368</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16508,6 +16508,14 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .shp{display:flex;flex-direction:column;gap:3px;padding:2px 0 4px}.shp .n{font-size:13px;color:#fff;line-height:1.25}.shp .n.no{color:#999;font-weight:600}.shp .pr{font-size:17px;font-weight:900;color:#fff}.shp .sd{align-self:flex-start;background:#444;color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:1px 7px}.shp small{color:#aaa;font-size:11px;line-height:1.3}.shp .bt{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .shopg .sp-star{display:none!important}
 .shp .sl{color:#bbb;font-size:11px;font-weight:700}
+
+.shp .qn{align-self:flex-start;font-size:11px;font-weight:800;color:#bbb}.shp .sl a{color:#9ad;text-decoration:underline}
+.sp-pth .spsh{display:grid;gap:3px;padding:3px}.sp-pth .spsh input{background:#111;color:#fff;border:1px solid #333;border-radius:6px;padding:4px 6px;font:11px Montserrat,Arial;width:100%;box-sizing:border-box}
+
+.sp-prep:has(.sh){grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.sp-pth.sh{aspect-ratio:auto;overflow:visible;display:flex;flex-direction:column;background:#0b0b0b}
+.sp-pth.sh img{height:auto;aspect-ratio:1;border-radius:10px 10px 0 0}
+.sp-pth.sh .pb{bottom:auto;top:0;background:none;justify-content:flex-end;padding:3px}.sp-pth.sh .pb button{min-width:28px;height:28px;background:rgba(0,0,0,.65)}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -16555,8 +16563,11 @@ body:has(#spViewer.open) #spPendTab{display:none}
     <label title="Botón ⬇ en las fotos. El administrador siempre puede descargar."><input id="spcDl" type="checkbox"> Permitir descargas</label>
     <label title="Galería para modelos: en vez de fotógrafos, las modelos cargan sus datos (edad, altura, medidas, localidad, agencia, experiencia) y sus fotos. Solo vos ves esos datos y podés filtrar."><input id="spcModels" type="checkbox"> Galería para modelos</label>
     <label title="Galería de venta de productos: cada foto es un producto con nombre, precio y botón para consultar por WhatsApp. Varias personas pueden vender en la misma galería: cada una sube sus fotos, pone sus precios y recibe las consultas en su propio WhatsApp."><input id="spcShop" type="checkbox"> 🛍 Galería de venta</label>
+<div id="spcShopBox" style="display:none">
     <label title="Tildado: un solo vendedor/a con un único WhatsApp para todas las consultas. Destildado: varios vendedores en la misma galería, cada uno con sus productos y su WhatsApp." style="margin-left:18px"><input id="spcShopSolo" type="checkbox"> Un solo vendedor/a (si lo destildás son varios)</label>
     <input id="spcShopWa" inputmode="tel" maxlength="20" placeholder="WhatsApp del vendedor/a (solo si es uno)" title="Solo si hay un único vendedor/a: a este número llegan todas las consultas. Si lo dejás vacío llegan al de Tomauno. Con varios vendedores cada uno usa su propio WhatsApp." style="width:100%;margin-top:4px">
+    <label title="Tildado: cuando una vendedora entra desde su celular ve solamente sus productos. Destildado: ve todos los de la galería." style="margin-left:18px"><input id="spcShopOwn" type="checkbox"> Cada vendedor/a ve solo sus productos</label>
+    </div>
     <label title="Las personas solo suben sus fotos y ven únicamente las suyas. Vos ves todo y los profesionales ven las postuladas con la clave del casting. Requiere contraseña."><input id="spcPrivM" type="checkbox"> 🔒 Privada: solo suben (no ven a los demás)</label>
   </div>
   <label class="sp-field" id="spcPassWrap" style="display:none">Contraseña de la galería privada<input id="spcPass" type="text" autocomplete="off" placeholder="Contraseña"></label>
@@ -16863,7 +16874,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V367';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V368';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -16872,7 +16883,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=363,SRV={v:null,warned:false};
+var SRV_MIN=364,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17039,7 +17050,7 @@ function personHay(p){
   return p.__hay=norm(a.join(' '));
 }
 function onlyOk(p){return !S.only||S.only.indexOf(String(p.id))>=0}
-function pidOk(p){return !S.pidSet||S.pidSet.indexOf(String(p.photographerId))>=0}
+function pidOk(p){if(S.gallery&&S.gallery.shopMode&&S.gallery.shopOwn&&!isAdm()){var me=getMe();if(me&&me.token&&String(me.pid)!==String(p.photographerId))return false}return !S.pidSet||S.pidSet.indexOf(String(p.photographerId))>=0}
 function matchQ(p){if(!S.q)return true;var h=personHay(p);if(/^[\d\s+\-().]+$/.test(S.q)){var qd=S.q.replace(/\D/g,'');if(qd.length>=4)return h.indexOf(qd)>=0||(qd.length>10&&h.indexOf(qd.slice(-10))>=0)}return norm(S.q).split(' ').filter(Boolean).every(function(t){return h.indexOf(t)>=0})||(function(){var x=extraHay(p);return !!x&&norm(S.q).split(' ').filter(Boolean).every(function(t){return (h+' '+x).indexOf(t)>=0})})()}
 var QH={k:'',m:{}};
 /* V359 · el buscador (solo admin) también busca por cualidades y marcas de la modelo; se calcula una vez por modelo */
@@ -17718,6 +17729,7 @@ function renderTools(){
         toolsOut(t,m,true);if(getMe())setTimeout(msgMeCount,60);return;
   }
   if(g.uploadEnabled!==false)t.push(tb('upload','＋ SUBIR FOTOGRAFÍAS','red'));
+  if(g.shopMode&&adm)t.push(tb('shoprep','🛍 VENTAS','','Ver por vendedor/a: cuántas consultas tuvo cada uno y cuánto vendió'));
   if(g.shopSolo&&!shopCan())t.push(tb('shopkey','🔑 SOY EL VENDEDOR/A','','Si sos quien vende, entrá con tu clave de subida para poner nombre y precio a tus productos'));
   else if(adm)t.push(tb('upload','＋ SUBIR (SOLO ADM)',''));
   t.push(tb('play','▶ PLAY'));
@@ -18423,11 +18435,17 @@ function shopLoad(){var g=S.gallery;if(!g||!g.shopMode)return Promise.resolve();
   return get(q,1).then(function(r){if(!S.gallery||S.gallery.id!==gid)return;SHOP.gid=gid;SHOP.map={};(r.products||[]).forEach(function(x){SHOP.map[x.pid]=x});SHOP.sellers=r.sellers||{};try{renderGrid()}catch(e){}}).catch(function(){})}
 function shopHTML(p){
   var x=shopOf(p)||{},sold=x.state==='VENDIDO',can=shopCan(p),nm=x.name||'',sl=(SHOP.sellers||{})[String(p.photographerId)]||{},solo=!!S.gallery.shopSolo;
-  return '<div class="shp">'+((!solo&&(sl.name||p.author))?'<small class="sl">👤 '+esc(sl.name||p.author)+'</small>':'')+(nm?'<b class="n">'+esc(nm)+'</b>':(can?'<b class="n no">Sin nombre ni precio</b>':''))+(x.price>0?'<span class="pr">'+money(x.price)+'</span>':'')+(sold?'<span class="sd">VENDIDO</span>':'')+(x.desc?'<small>'+esc(x.desc)+'</small>':'')
+  return '<div class="shp">'+((!solo&&(sl.name||p.author))?'<small class="sl">👤 '+esc(sl.name||p.author)+(sl.ig?' · <a href="'+igLink(igOf(sl.ig))+'" target="_blank" rel="noopener" data-stop="1">'+esc('@'+igOf(sl.ig))+'</a>':'')+'</small>':'')+(nm?'<b class="n">'+esc(nm)+'</b>':(can?'<b class="n no">Sin nombre ni precio</b>':''))+((isAdm()&&x.q)?'<span class="qn" title="Veces que tocaron CONSULTAR en este producto">💬 '+x.q+'</span>':'')+(x.price>0?'<span class="pr">'+money(x.price)+'</span>':'')+(sold?'<span class="sd">VENDIDO</span>':'')+(x.desc?'<small>'+esc(x.desc)+'</small>':'')
    +'<div class="bt">'+(sold?'':'<button type="button" class="sp-btn sm" data-act="shopq" title="Escribirle al vendedor por WhatsApp sobre este producto">💬 CONSULTAR</button>')+(can?'<button type="button" class="sp-btn sm'+(nm?'':' red')+'" data-act="shope" title="Poner o cambiar nombre, precio y detalle">✏ '+(nm?'EDITAR':'NOMBRE Y PRECIO')+'</button>':'')+'</div></div>'}
-function shopAsk(p){var g=S.gallery,x=shopOf(p)||{},sl=g.shopSolo?{}:((SHOP.sellers||{})[String(p.photographerId)]||{}),n=g.shopSolo?(waNum(g.shopWa||'')||String(BRAND.wa).replace(/\D/g,'')):(waNum(sl.wa||p.whatsapp||'')||String(BRAND.wa).replace(/\D/g,''));
+function shopAsk(p){var g=S.gallery,x=shopOf(p)||{},sl=g.shopSolo?{}:((SHOP.sellers||{})[String(p.photographerId)]||{}),n=g.shopSolo?(waNum(g.shopWa||'')||String(BRAND.wa).replace(/\D/g,'')):waNum(sl.wa||p.whatsapp||'');
+  if(!n){toast('Esta persona todavía no cargó su WhatsApp de ventas. Probá más tarde.',5000);return}
+  try{post({action:'shopClickV368',id:g.id,photoId:String(p.id),silent:true}).catch(function(){})}catch(e){}
   var t='¡Hola'+(sl.name?' '+String(sl.name).split(/\s+/)[0]:'')+'! 👋 Vi este producto en *'+(g.name||'tu galería')+'*'+(x.name?': *'+x.name+'*':'')+(x.price>0?' ('+money(x.price)+')':'')+'.\n¿Está disponible?\n'+linkFor(g,p);
   window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank')}
+async function shopReport(){
+  var r=await post({action:'shopReportV368',pin:PIN,id:S.gallery.id}).catch(function(e){return {err:e}});if(r.err){toast(String(r.err.message||r.err),5000);return}
+  var L=(r.sellers||[]),h=L.length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="color:#aaa;text-align:left"><th>Vendedor/a</th><th>Fotos</th><th>💬 Consultas</th><th>Vendidos</th><th>Total vendido</th></tr>'+L.map(function(x){return '<tr style="border-top:1px solid #2a2a2e"><td style="padding:6px 4px"><b>'+esc(x.name)+'</b>'+(x.ig?'<br><a href="'+igLink(igOf(x.ig))+'" target="_blank" rel="noopener" style="font-size:11px">@'+esc(igOf(x.ig))+'</a>':'')+(x.wa?'<br><small style="color:#999">'+esc(x.wa)+'</small>':'')+'</td><td>'+x.photos+(x.named<x.photos?'<br><small style="color:#999">'+(x.photos-x.named)+' sin precio</small>':'')+'</td><td><b>'+x.q+'</b></td><td>'+x.sold+'</td><td><b>'+money(x.amount)+'</b></td></tr>'}).join('')+'</table></div>':'<div class="sp-state">Todavía no hay vendedores en esta galería.</div>';
+  await dlg({title:'🛍 VENTAS POR VENDEDOR/A',html:h,wide:true,x:true,buttons:[{t:'CERRAR',v:'no'}]})}
 async function shopEdit(p){
   var x=shopOf(p)||{},inp='background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:9px;width:100%;font:13px Montserrat,Arial;margin-top:4px;box-sizing:border-box';
   var h='<div style="display:grid;gap:8px"><label style="font-size:12px;color:#aaa">Nombre del producto<input id="shN" maxlength="80" value="'+esc(x.name||'')+'" placeholder="Ej. Remera oversize negra" style="'+inp+'"></label><label style="font-size:12px;color:#aaa">Precio $<input id="shP" inputmode="numeric" value="'+esc(x.price||'')+'" placeholder="0" style="'+inp+'"></label><label style="font-size:12px;color:#aaa">Detalle (opcional)<input id="shD" maxlength="300" value="'+esc(x.desc||'')+'" placeholder="Talle, color, medidas…" style="'+inp+'"></label></div>';
@@ -21921,6 +21939,8 @@ async function resultsAction(a,pid){
 /* ---------- crear / configurar ---------- */
 function credCnt(){var t=$('spcCredits'),c=$('spcCredCnt');if(c)c.textContent=t.value.length+' / 4000'}
 function cfgRules(){
+  try{var _sh=$('spcShop').checked;$('spcShopBox').style.display=_sh?'':'none';$('spcShopWa').style.display=(_sh&&$('spcShopSolo').checked)?'':'none';
+    ['spcQuick','spcAlb','spcComp'].forEach(function(i){var e=$(i);if(e){if(_sh)e.checked=false;e.disabled=_sh}});['spcPrint','spcPrintA4','spcDrive'].forEach(function(i){var e=$(i);if(e){if(_sh)e.value='';e.disabled=_sh}})}catch(e){}
   var pm=$('spcPrivM');
   if(pm){
     if(!$('spcModels').checked){pm.checked=false}
@@ -21985,7 +22005,7 @@ function openConfig(g){
   var isNew=!A.editing;
   c('spcPub',isNew?true:g.isPublic);c('spcReact',isNew?true:g.reactions);c('spcContest',g.contest);c('spcHide',g.hideAuthor);c('spcShow',g.showVotes);
   c('spcDl',g.allowDownload);c('spcUp',isNew?true:g.uploadEnabled!==false);c('spcComp',isNew?true:g.compressOnUpload!==false);
-  c('spcNoSelf',g.noSelfVote);c('spcMarksPub',g.marksPublic);v('spcMarksKey',g.marksKey);v('spcPrint',g.printPrice||'');v('spcPrintA4',g.printA4||'');c('spcTags',g.tagsEnabled);c('spcTagApr',isNew?true:g.tagApproval!==false);c('spcTagShow',g.tagsOverlay);c('spcLeads',g.leadsEnabled);c('spcPhotoApr',isNew?true:g.photoApproval);c('spcQuick',g.quickUpload);c('spcModels',g.modelsMode);c('spcShop',g.shopMode);c('spcShopSolo',g.shopSolo);v('spcShopWa',g.shopWa||'');c('spcPrivM',g.privateModels);
+  c('spcNoSelf',g.noSelfVote);c('spcMarksPub',g.marksPublic);v('spcMarksKey',g.marksKey);v('spcPrint',g.printPrice||'');v('spcPrintA4',g.printA4||'');c('spcTags',g.tagsEnabled);c('spcTagApr',isNew?true:g.tagApproval!==false);c('spcTagShow',g.tagsOverlay);c('spcLeads',g.leadsEnabled);c('spcPhotoApr',isNew?true:g.photoApproval);c('spcQuick',g.quickUpload);c('spcModels',g.modelsMode);c('spcShop',g.shopMode);c('spcShopSolo',g.shopSolo);c('spcShopOwn',g.shopOwn);v('spcShopWa',g.shopWa||'');c('spcPrivM',g.privateModels);
   loadCastingOpts(g.castingId||'');
   $('spcStatus').textContent='';cfgRules();cfgPasteBtn();if(!CFGQUIET)openLayer('spConfig');
 }
@@ -22006,7 +22026,7 @@ async function saveConfig(){
   var btn=$('spcSave');btn.disabled=true;st.innerHTML='<span class="sp-hg" style="font-size:14px">⌛</span> '+(edit?'Guardando cambios…':'Creando carpeta y configuración…');
   try{
     var r=await post(Object.assign({action:edit?'updateSpecialGallery':'createSpecialGallery'},edit?{id:edit.id}:{},p));
-    var _sid=(r.gallery&&r.gallery.id)||(edit&&edit.id);try{await post({action:'shopCfgV366',pin:PIN,id:_sid,on:$('spcShop').checked,solo:$('spcShopSolo').checked,wa:$('spcShopWa').value});r.gallery=Object.assign({},r.gallery||{},{shopMode:$('spcShop').checked,shopSolo:$('spcShop').checked&&$('spcShopSolo').checked,shopWa:$('spcShopWa').value})}catch(e){toast('Galería guardada, pero no pude activar la venta: '+(e.message||e),5000)}
+    var _sid=(r.gallery&&r.gallery.id)||(edit&&edit.id);try{await post({action:'shopCfgV366',pin:PIN,id:_sid,on:$('spcShop').checked,solo:$('spcShopSolo').checked,own:$('spcShopOwn').checked,wa:$('spcShopWa').value});r.gallery=Object.assign({},r.gallery||{},{shopMode:$('spcShop').checked,shopSolo:$('spcShop').checked&&$('spcShopSolo').checked,shopOwn:$('spcShop').checked&&$('spcShopOwn').checked,shopWa:$('spcShopWa').value})}catch(e){toast('Galería guardada, pero no pude activar la venta: '+(e.message||e),5000)}
     var lk=null;try{lk=await saveLinkedCredits((r.gallery&&r.gallery.id)||(edit&&edit.id))}catch(e){toast('Galería guardada, pero no pude vincular el casting: '+(e.message||e),5000)}
     if(lk){r.gallery=Object.assign({},r.gallery||{},lk)}
     var ng=Object.assign({},edit||{},p,r.gallery||{},{id:(r.gallery&&r.gallery.id)||(edit&&edit.id)});delete ng.password;
@@ -22042,10 +22062,10 @@ function openUpload(g,opts){
   var needKey=isAdm()?!!g.uploadKey:!!g.uploadKeyRequired,kl=$('spuLblKey');
   if(kl)kl.style.display=needKey?'':'none';
   if(isAdm()&&g.uploadKey)$('spuKey').value=g.uploadKey;
-  $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models)?'none':'';
+  $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models||g.shopMode)?'none':'';try{var _fl=$('spuLblFiles').querySelector('label');if(_fl)_fl.textContent=g.shopMode?'📷 ELEGIR PRODUCTOS':'📷 ELEGIR FOTOGRAFÍAS'}catch(e){}
   if(models)agLoad();try{var _wl=$('spuLblWa');if(_wl&&_wl.firstChild)_wl.firstChild.nodeValue=(models&&!isAdm())?'WhatsApp ':((S.gallery&&S.gallery.shopMode&&!S.gallery.shopSolo&&!isAdm())?'WhatsApp de ventas (lo ven quienes quieran comprarte) ':'WhatsApp (opcional)');var _il=$('spuLblIg');if(_il&&_il.firstChild)_il.firstChild.nodeValue='Instagram'}catch(e){}
   $('spuModel').style.display=models?'':'none';$('spuQuick').style.display=quick?'':'none';$('spuLblFiles').style.display=(quick||U.dataOnly)?'none':'';$('spuGo').style.display=quick?'none':'';
-  $('spuTitle').textContent=U.dataOnly?'MIS DATOS':models?'COMPLETÁ TUS DATOS':(quick?'SUBIR FOTOS':'SUBIR FOTOGRAFÍAS');
+  $('spuTitle').textContent=U.dataOnly?'MIS DATOS':models?'COMPLETÁ TUS DATOS':(quick?'SUBIR FOTOS':(g.shopMode?'SUBIR PRODUCTOS':'SUBIR FOTOGRAFÍAS'));
   $('spuLblWa').firstChild.textContent=models?'WhatsApp (para que Tomauno pueda contactarte) ':'WhatsApp (opcional) ';
   $('spuGallery').textContent=(g.name||'')+(models?' — completá tus datos y subí tus mejores fotos':(quick?' — escribí tu nombre y tocá “Subir fotos”':''));$('spuList').innerHTML='';$('spuProg').style.width='0';$('spuStatus').textContent='';$('spuGo').disabled=!U.dataOnly;$('spuGo').textContent=U.dataOnly?'GUARDAR MIS DATOS':'SUBIR FOTOGRAFÍAS';
   $('spuNote').textContent=quick?'':((g.compressOnUpload!==false?'Compresión automática activada.':'Compresión desactivada; se conserva el archivo hasta '+Number(g.maxFileMB||25)+' MB.')+((g.uploadEnabled===false&&isAdm())?' Las subidas están cerradas al público: como administrador podés subir igual.':''));
@@ -22116,9 +22136,9 @@ function renderPrep(){
   if(!n){l.innerHTML='';return}
   l.innerHTML='<div class="sp-prephead">'+(n-skip)+' foto'+((n-skip)===1?'':'s')+' para subir'+(skip?' · <span class="warn">'+skip+' repetida'+(skip===1?'':'s')+' se omite'+(skip===1?'':'n')+'</span>':'')+'</div><div class="sp-prep">'+U.prepared.map(function(x,i){
     var off=x.dup&&!x.keep,r=x.rot||0;
-    return '<div class="sp-pth'+(off?' off':'')+'" data-i="'+i+'"><img alt="" src="'+x.data+'" style="transform:rotate('+r+'deg)'+((r/90)%2?' scale(.72)':'')+'">'
+    return '<div class="sp-pth'+(off?' off':'')+(S.gallery&&S.gallery.shopMode?' sh':'')+'" data-i="'+i+'"><img alt="" src="'+x.data+'" style="transform:rotate('+r+'deg)'+((r/90)%2?' scale(.72)':'')+'">'
       +(x.dup?'<span class="dupt">'+(off&&/antes/.test(x.dupNote||'')?'YA ESTABA SUBIDA':'REPETIDA')+'</span>':'')
-      +'<div class="pb"><button type="button" data-up="rot" title="Girar la foto" aria-label="Girar">↻</button>'+(x.dup?'<button type="button" data-up="keep" title="'+(off?'Subirla igual':'Omitirla')+'">'+(off?'＋':'−')+'</button>':'')+'<button type="button" data-up="rm" title="Quitar de la lista" aria-label="Quitar">✕</button></div></div>';
+      +(S.gallery&&S.gallery.shopMode?'<div class="spsh"><input type="text" maxlength="80" placeholder="Nombre del producto" data-sn="'+i+'" value="'+esc(x.shopName||'')+'"><input type="text" inputmode="numeric" maxlength="9" placeholder="Precio $" data-spr="'+i+'" value="'+esc(x.shopPrice||'')+'"></div>':'')+'<div class="pb"><button type="button" data-up="rot" title="Girar la foto" aria-label="Girar">↻</button>'+(x.dup?'<button type="button" data-up="keep" title="'+(off?'Subirla igual':'Omitirla')+'">'+(off?'＋':'−')+'</button>':'')+'<button type="button" data-up="rm" title="Quitar de la lista" aria-label="Quitar">✕</button></div></div>';
   }).join('')+'</div>'+(U.prepared.some(function(x){return x.dup})?'<div class="sp-muted" style="margin-top:6px">Las repetidas no se vuelven a subir (salvo que toques ＋).</div>':'');
 }
 function prepAct(e){
@@ -22160,7 +22180,8 @@ async function startUpload(){
       var x=queue[i];st.textContent='Subiendo '+(i+1)+' de '+queue.length+'…';
       try{
         var data=x.data,mime=x.mime;if((x.rot||0)%360){data=await rotateData(x,maxB);mime='image/jpeg'}
-        await post({action:'uploadSpecialPhoto',galleryId:g.id,uploadKey:$('spuKey').value.trim(),photographerId:reg.photographer.id,fileName:x.file.name,mimeType:mime,imageData:data,fp:x.fp||'',pin:isAdm()?PIN:''});done++}
+        var up=await post({action:'uploadSpecialPhoto',galleryId:g.id,uploadKey:$('spuKey').value.trim(),photographerId:reg.photographer.id,fileName:x.file.name,mimeType:mime,imageData:data,fp:x.fp||'',pin:isAdm()?PIN:''});done++;
+        if(g.shopMode&&up&&up.id&&(x.shopName||x.shopPrice)){try{var sd={action:'shopSaveV366',id:g.id,photoId:String(up.id),name:x.shopName||'',price:Number(String(x.shopPrice||'').replace(/\D/g,''))||0};if(isAdm())sd.pin=PIN;else if(g.shopSolo)sd.uploadKey=$('spuKey').value.trim();else sd.token=reg.photographer.token;await post(sd)}catch(e){}}}
       catch(e){fail.push(x.file.name+': '+(e.message||e));if(/clave|límite|permite/i.test(String(e.message)))break}
       $('spuProg').style.width=Math.round((i+1)/queue.length*100)+'%';
     }
@@ -22326,7 +22347,7 @@ function bind(){
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement&&S.play)stopPlay()})});
   $('spcCredits').addEventListener('input',credCnt);
   $('spConfig').addEventListener('change',cfgRules);
-  $('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);
+  $('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);$('spuList').addEventListener('input',function(e){var t=e.target,U=A.upl;if(t.dataset.sn!==undefined&&U.prepared[t.dataset.sn])U.prepared[t.dataset.sn].shopName=t.value;else if(t.dataset.spr!==undefined&&U.prepared[t.dataset.spr])U.prepared[t.dataset.spr].shopPrice=t.value.replace(/\D/g,'')});
   document.addEventListener('keydown',function(e){
     var top=layers[layers.length-1];if(!top)return;
     if(e.key==='Enter'&&top==='spDialog'&&dlgPrimary&&e.target&&e.target.id==='spDlgI'){e.preventDefault();dlgPrimary.click();return}
@@ -22420,6 +22441,7 @@ function handleAct(a,el,e){
     case 'tmf':{var on0=S.mf&&S.mf.agency==='__TOMA__';if(on0){S.mf=null;toast('Filtro quitado.',2500)}else{S.mf={loc:'',agency:'__TOMA__',exp:'',sex:'',ageMin:null,ageMax:null,hMin:null,hMax:null,bMin:null,bMax:null,wMin:null,wMax:null,pMin:null,pMax:null};S.flt='';S.filter='';S.q='';S.pidSet=null;var i0=$('spSearch');if(i0)i0.value=''}renderGrid();renderTools();renderFilters();if(S.mf)toast(mfCount(),5000);break}
     case 'pplclose':closeLayer('spPeople');break;
     case 'shopkey':shopUnlock();break;
+    case 'shoprep':shopReport();break;
     case 'agenda':openAgenda();break;
     case 'tickets':openTickets();break;
     case 'dir':openDir();break;
