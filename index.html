@@ -14021,7 +14021,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V379</div>
+<div id="v110Version">TOMAUNO FOTOS · V381</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16779,6 +16779,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .tkb.go{background:#e00;color:#fff;border-color:#e00}.tkb.go:hover{background:#c00}
 #spDialog.light .tkt .tkb{margin:1px 2px 1px 0}
 #spDialog.light .acts{background:#fff!important;background-image:none!important;border-top:1px solid #eee;padding-top:10px}#spDialog.light .acts::before,#spDialog.light .b::after{display:none!important}
+#shhMine .mi.hi{background:#eef7ef;color:#234;border:1px solid #cfe5d2}#shhMine .mi.hi a{color:#888;font-weight:600;margin-left:6px;text-decoration:underline}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17138,7 +17139,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V379';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V381';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17147,7 +17148,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=369,SRV={v:null,warned:false};
+var SRV_MIN=370,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17574,11 +17575,13 @@ function shopHero(g){var _q=$('spSearch');if(_q){if(!_q.dataset.ph)_q.dataset.ph
   var cv=cover(g,1600),wm='Hola vengo de la galería "'+(g.name||'')+'" quería ';
   h.style.display='';h.innerHTML='<div class="shh-bg"'+(cv?' style="background-image:url('+"'"+esc(cv)+"'"+')"':'')+'></div><div class="shh-in"><small>🛍 GALERÍA DE VENTA</small><h1>'+esc(g.name||'')+'</h1><i class="orn"></i>'+(g.description?'<p>'+shopLink(g.description).replace(/\n/g,'<br>')+'</p>':'')+'<div class="shh-st" id="shhSt"></div><div class="shh-mine" id="shhMine"></div><a class="shh-cr" href="https://wa.me/5493764354522?text='+encodeURIComponent(wm)+'" target="_blank" rel="noopener" title="Escribirle a Tomauno por WhatsApp">Gentileza <b>TOMA</b><b class="u">UNO</b></a></div>';
   try{shopStats()}catch(e){}}
-async function shopMine(){var e=$('shhMine'),g=S.gallery;if(!e)return;e.innerHTML='';if(!g||!g.shopMode||isAdm()||g.shopSolo)return;var me=getMe();if(!me||!me.token)return;
+async function shopMine(){var e=$('shhMine'),g=S.gallery;if(!e)return;e.innerHTML='';if(!g||!g.shopMode||g.shopSolo)return;var me=getMe();if(!me||!me.token)return;
+  if(isAdm()){var _s=(SHOP.sellers||{})[String(me.pid)];if(!_s)return;e.innerHTML='<span class="mi w">⚠ Estás como administrador, pero este navegador también quedó identificado como vendedor/a <b>'+esc(_s.name||me.name||'')+'</b>: si escribís un mensaje desde acá, sale a nombre de ella. <a href="#" id="shhNo">Salir de ese perfil</a></span>';var _nb=$('shhNo');if(_nb)_nb.onclick=function(ev){ev.preventDefault();try{localStorage.removeItem('TOMAUNO_SP_ME_'+g.id)}catch(x){}e.innerHTML='';toast('Listo: ya no estás identificado/a como vendedor/a.',3500)};return}
   var sl=(SHOP.sellers||{})[String(me.pid)]||{},st=sl.st||'',un=0;try{var c=await get({action:'modelMsgCount',galleryId:g.id,pid:me.pid,token:me.token},1);un=c.unread||0}catch(x){}
   if(!S.gallery||S.gallery.id!==g.id)return;SHOP.unread=un;
-  e.innerHTML=(st==='PENDIENTE'?'<span class="mi w">⏳ Tu perfil se está verificando. Cuando se apruebe, tus productos se publican.</span>':st==='PAUSADO'?'<span class="mi p">⏸ Tu perfil está en pausa por ahora: tus productos no se muestran.</span>':'')+'<button type="button" class="sp-btn sm" id="shhMsg" title="Ver los mensajes de Tomauno y responder">💬 MENSAJES'+(un?' <b>'+un+'</b>':'')+'</button>';
-  var b=$('shhMsg');if(b)b.onclick=function(){openMsgThread(g.id,me.pid,'me','Tomauno',false)}}
+  if(!SHOP.sellers||!SHOP.sellers[String(me.pid)])return;
+  e.innerHTML='<span class="mi hi">👋 ¡Hola, <b>'+esc(sl.name||me.name||'')+'</b>! Entraste como vendedor/a'+(st==='APROBADO'||!st?' · <b style="color:#058b3e">✅ perfil activo</b>':'')+' <a href="#" id="shhNo" title="Si no sos esta persona, salí de este perfil">¿No sos vos?</a></span>'+(st==='PENDIENTE'?'<span class="mi w">⏳ Tu perfil se está verificando. Cuando se apruebe, tus productos se publican.</span>':st==='PAUSADO'?'<span class="mi p">⏸ Tu perfil está en pausa por ahora: tus productos no se muestran.</span>':'')+'<button type="button" class="sp-btn sm" id="shhMsg" title="Ver los mensajes de Tomauno y responder">💬 MENSAJES'+(un?' <b>'+un+'</b>':'')+'</button>';
+  var b=$('shhMsg');if(b)b.onclick=function(){openMsgThread(g.id,me.pid,'me','Tomauno',false)};var nb=$('shhNo');if(nb)nb.onclick=function(ev){ev.preventDefault();try{localStorage.removeItem('TOMAUNO_SP_ME_'+g.id)}catch(x){}e.innerHTML='';toast('Saliste del perfil de vendedor/a.',3000)}}
 async function shopMsgFirst(g){if(!g||!g.shopMode||isAdm()||g.shopSolo)return false;var me=getMe();if(!me||!me.token)return false;
   try{var c=await get({action:'modelMsgCount',galleryId:g.id,pid:me.pid,token:me.token},1);if((c.unread||0)>0){toast('💬 Tomauno te dejó un mensaje. Leelo y respondé; después podés cargar productos.',6000);openMsgThread(g.id,me.pid,'me','Tomauno',false);return true}}catch(e){}return false}
 function shopStats(){var e=$('shhSt');if(!e||!S.gallery||!S.gallery.shopMode)return;var _sq=$('spSearch');if(_sq)_sq.style.display='';var n=S.photos.filter(function(p){return !p.hidden&&!p.pending&&!shopSoon(p)&&!shopHid(p)}).length,v=0;S.photos.forEach(function(p){if((shopOf(p)||{}).state==='VENDIDO'&&!shopSoon(p)&&!shopHid(p))v++});e.innerHTML=n?'<span>🛍 <b>'+n+'</b> producto'+(n===1?'':'s')+'</span><span>✅ <b>'+v+'</b> vendido'+(v===1?'':'s')+'</span>':''}
@@ -21897,10 +21900,11 @@ async function noteSave(){
   try{var r=await post({action:'modelNoteSave',pin:PIN,galleryId:NOTE.gid,pid:ap.pid,text:t});ap.note=r.note||'';closeLayer('spNote');if(isOpen('spNotes'))renderNotes();toast(ap.note?'✓ Nota guardada.':'✓ Nota borrada.');try{renderCastAdm()}catch(e){}}
   catch(e){toast(e.message||e,5000)}
 }
+function msgShop(){var g=(S.gallery&&S.gallery.id===MSG.gid)?S.gallery:(MSG.g||null);if(!g){try{g=((AL.cur||{})[MSG.gid])||null}catch(e){}}return !!(g&&g.shopMode)}
 function msgView(){
-  var adm=MSG.mode==='adm';$('spMsgForm').style.display=MSG.inbox?'none':'';$('spMsgWa').style.display=(adm&&MSG.wa&&!MSG.inbox)?'':'none';
+  var adm=MSG.mode==='adm',_sh=msgShop();try{var _mb=document.querySelector('#spMsgForm [data-act=msgmen]');if(_mb)_mb.style.display=_sh?'none':''}catch(e){}$('spMsgForm').style.display=MSG.inbox?'none':'';$('spMsgWa').style.display=(adm&&MSG.wa&&!MSG.inbox)?'':'none';
   $('spMsgT').innerHTML=MSG.inbox?'💬 MENSAJES · '+esc((MSG.g&&MSG.g.name)||''):(adm?'💬 <button type="button" class="sp-hl" data-gom="1" title="Ver las fotos de '+esc(MSG.name)+'">'+esc(MSG.name)+'</button>':'💬 MENSAJES DE TOMAUNO');
-  $('spMsgS').innerHTML=MSG.inbox?'Tocá una conversación para abrirla':(adm?'Conversación con la modelo · tocá su nombre para ver sus fotos':'Escribile a Tomauno. Cuando responda lo vas a ver acá.');
+  $('spMsgS').innerHTML=MSG.inbox?'Tocá una conversación para abrirla':(adm?'Conversación con '+(_sh?'el vendedor/a':'la modelo')+' · tocá su nombre para ver sus fotos':'Escribile a Tomauno. Cuando responda lo vas a ver acá.');
   $('spMsgBar').innerHTML=MSG.inbox?'':(adm?'<button type="button" class="sp-btn sm red" data-act="msgback" title="Volver a la lista de mensajes">← VOLVER A MENSAJES</button>':'')+'<button type="button" class="sp-btn sm" data-act="msgcopy">📋 COPIAR CHAT</button>'+(adm?'<button type="button" class="sp-btn sm" data-act="msgnote">📝 NOTA'+(MSG.ap&&MSG.ap.note?' ●':'')+'</button><button type="button" class="sp-btn sm danger" data-act="msgdel" title="Borrar esta conversación">🗑 BORRAR</button>':'');
 }
 async function openMsgThread(gid,pid,mode,name,fromInbox){MSG.gid=gid;MSG.pid=pid;MSG.mode=mode;MSG.name=name||'';MSG.inbox=false;MSG.fromInbox=!!fromInbox;MSG.wa='';MSG.open=true;$('spMsgBody').innerHTML='<div class="sp-state"><span class="sp-hg">⌛</span><br>Cargando…</div>';msgView();openLayer('spMsg');await loadMsg()}
@@ -21971,7 +21975,7 @@ function proHead(g){var w=g.proWho||[],n=g.pendPro||0;if(!w.length)return '🤝 
   var a=w[0],nm=esc(a.n)+(a.r?' · '+esc(a.r):'');if(n<=1)return '🤝 <b>'+nm+'</b> '+(a.u?'actualizó su ficha':'se registró');
   return '🤝 <b>'+esc(a.n)+(a.r?' ('+esc(a.r)+')':'')+'</b> y '+(n-1)+' más: fichas por revisar'}
 function notifyCardHTML(pick){
-  var g=pick.g,head=pick.kind==='prt'?'🖨 <b>'+g.pendPrint+' pedido'+(g.pendPrint===1?'':'s')+' de impresión</b>':pick.kind==='rev'?'⭐ <b>'+g.pendRev+' reseña'+(g.pendRev===1?'':'s')+' por aprobar</b>':pick.kind==='pro'?proHead(g):pick.kind==='tst'?'💬 <b>'+g.pendTesti+' testimonio'+(g.pendTesti===1?'':'s')+' por aprobar</b>':pick.kind==='msg'?'<span class="nt-chat">💬</span> <b>Mensaje nuevo de una modelo</b>':pick.kind==='rm'?'🗑 <b>Una modelo pidió ocultar o eliminar fotos</b>':pick.kind==='cmp'?(g.compoWho?'🎨 <b>'+esc(String(g.compoWho).replace(/ \(con fotos propias\)$/,''))+' armó una composición</b>':'🎨 <b>Armaron una composición</b>'):pick.kind==='upl'?'📸 <b>Fotos nuevas subidas</b>':pick.kind==='cast'?'🎬 <b>Novedad en un casting</b>':pick.kind==='leads'?'🙋 <b>¡Nueva persona dijo “Soy yo”!</b>':(pick.kind==='pend'?'⏳ <b>'+g.pendingPhotos+' foto'+(g.pendingPhotos===1?'':'s')+' por aprobar</b>':'🏷 <b>Etiquetas nuevas por revisar</b>');
+  var g=pick.g,head=pick.kind==='prt'?'🖨 <b>'+g.pendPrint+' pedido'+(g.pendPrint===1?'':'s')+' de impresión</b>':pick.kind==='rev'?'⭐ <b>'+g.pendRev+' reseña'+(g.pendRev===1?'':'s')+' por aprobar</b>':pick.kind==='pro'?proHead(g):pick.kind==='tst'?'💬 <b>'+g.pendTesti+' testimonio'+(g.pendTesti===1?'':'s')+' por aprobar</b>':pick.kind==='msg'?'<span class="nt-chat">💬</span> <b>'+(g.shopMode?'Mensaje nuevo de un vendedor/a':'Mensaje nuevo de una modelo')+'</b>':pick.kind==='rm'?'🗑 <b>Una modelo pidió ocultar o eliminar fotos</b>':pick.kind==='cmp'?(g.compoWho?'🎨 <b>'+esc(String(g.compoWho).replace(/ \(con fotos propias\)$/,''))+' armó una composición</b>':'🎨 <b>Armaron una composición</b>'):pick.kind==='upl'?'📸 <b>Fotos nuevas subidas</b>':pick.kind==='cast'?'🎬 <b>Novedad en un casting</b>':pick.kind==='leads'?'🙋 <b>¡Nueva persona dijo “Soy yo”!</b>':(pick.kind==='pend'?'⏳ <b>'+g.pendingPhotos+' foto'+(g.pendingPhotos===1?'':'s')+' por aprobar</b>':'🏷 <b>Etiquetas nuevas por revisar</b>');
   var ctx=esc(g.castText||'');if(pick.kind==='cast'&&g.castWho&&g.castPid){var w=esc(g.castWho),ix=ctx.lastIndexOf(w);if(ix>=0)ctx=ctx.slice(0,ix)+'<a class="nt-who" data-who="'+w+'" title="Ver la galería de esta modelo">'+w+'</a>'+ctx.slice(ix+w.length)}
   var sub=(pick.kind==='pro'?'Ficha de profesional':'Galería «'+esc(g.name)+'»')+(pick.kind==='leads'&&g.lastLead&&g.lastLead.name?' · '+esc(g.lastLead.name):'')+(pick.kind==='cast'&&g.castText?' · '+ctx:'')+(pick.kind==='rm'&&g.removalText?' · '+esc(g.removalText):'')+(pick.kind==='cmp'?(/con fotos propias/.test(String(g.compoWho||''))?' · con fotos propias':'')+(g.compoN>1?' · '+g.compoN+' en total':'')+' · tocá para ver el composite':'')+(pick.kind==='upl'?(g.uplWho&&g.uplWho.length?' · <b>'+whoLinks(g.uplWho)+'</b>':'')+' · '+g.newUploads+' foto'+(g.newUploads===1?'':'s'):'')+(pick.kind==='msg'&&g.msgWho?' · '+esc(g.msgWho)+(g.modelMsgs>1?' ('+g.modelMsgs+' mensajes)':''):'')+(pick.kind==='msg'&&g.msgLast?'<span class="nt-q">“'+esc(g.msgLast.length>110?g.msgLast.slice(0,110)+'…':g.msgLast)+'”</span>':'');
   return '<div class="nt k-'+pick.kind+'" data-k="'+pick.kind+'" data-gid="'+esc(g.id)+'" data-name="'+esc(g.name)+'" data-cid="'+esc(g.castCid||'')+'" data-ctab="'+esc(g.castTab||'')+'"><button class="nh" type="button" data-nh="1" title="Esconder los avisos hacia la derecha (después los volvés a abrir)" aria-label="Esconder">›</button><button class="x" type="button" data-nx="1" aria-label="Cerrar">✕</button>'+head+'<small>'+sub+ntWhen(pick)+' · tocá para verlo</small></div>';
