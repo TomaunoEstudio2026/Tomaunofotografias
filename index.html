@@ -14021,7 +14021,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V374</div>
+<div id="v110Version">TOMAUNO FOTOS · V375</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16755,6 +16755,11 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .shopg .sp-card .ph img{object-fit:cover!important;object-position:50% 25%!important}
 .shopg .sp-card .ph.ls img{object-fit:contain!important;object-position:center!important}
 .sp-pth .spsh textarea{background:#111;color:#fff;border:1px solid #333;border-radius:6px;padding:5px 6px;font:11px/1.35 Montserrat,Arial;width:100%;box-sizing:border-box;resize:vertical;min-height:64px}
+
+/* V375 */
+.shopg .sp-card .ph{aspect-ratio:5/7!important}
+.sp-dlg a[href*="instagram.com"],#spDialog a[href*="instagram.com"],.shv .sl a,.shp .sl a{color:#ff7ab8!important}
+.shopg .shp .sl a{color:#d6336c!important}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17113,7 +17118,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V374';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V375';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -22351,8 +22356,8 @@ function openUpload(g,opts){
   var needKey=isAdm()?!!g.uploadKey:!!g.uploadKeyRequired,kl=$('spuLblKey');
   if(kl)kl.style.display=needKey?'':'none';
   if(isAdm()&&g.uploadKey)$('spuKey').value=g.uploadKey;
-  U.keyOk=false;try{var _km=$('spuKeyMsg');if(!_km){_km=document.createElement('small');_km.id='spuKeyMsg';_km.style.cssText='display:block;margin-top:3px;font-weight:700';kl.appendChild(_km)}_km.textContent='';var _nl=$('spuName').parentNode.firstChild;if(_nl)_nl.nodeValue=g.shopMode?'Nombre del vendedor/a ':'Tu nombre ';
-    if(!isAdm())post({action:'uploadKeyCheckV374',id:g.id,uploadKey:''}).then(function(r){if(U.g!==g)return;g.uploadKeyRequired=!!r.required;if(kl)kl.style.display=r.required?'':'none';if(!r.required)U.keyOk=true}).catch(function(){})}catch(e){}
+  U.keyOk=false;keyGate();try{var _km=$('spuKeyMsg');if(!_km){_km=document.createElement('small');_km.id='spuKeyMsg';_km.style.cssText='display:block;margin-top:3px;font-weight:700';kl.appendChild(_km)}_km.textContent='';var _nl=$('spuName').parentNode.firstChild;if(_nl)_nl.nodeValue=g.shopMode?'Nombre del vendedor/a ':'Tu nombre ';
+    if(!isAdm())post({action:'uploadKeyCheckV374',id:g.id,uploadKey:''}).then(function(r){if(U.g!==g)return;g.uploadKeyRequired=!!r.required;if(kl)kl.style.display=r.required?'':'none';if(!r.required)U.keyOk=true;keyGate()}).catch(function(){})}catch(e){}
   $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models||g.shopMode)?'none':'';try{var _fl=$('spuLblFiles').querySelector('label');if(_fl)_fl.textContent=g.shopMode?'📷 CARGAR FOTOS':'📷 ELEGIR FOTOGRAFÍAS'}catch(e){}
   if(models)agLoad();try{var _wl=$('spuLblWa');if(_wl&&_wl.firstChild)_wl.firstChild.nodeValue=(models&&!isAdm())?'WhatsApp ':((S.gallery&&S.gallery.shopMode&&!S.gallery.shopSolo&&!isAdm())?'WhatsApp de ventas (lo ven quienes quieran comprarte) ':'WhatsApp (opcional)');var _il=$('spuLblIg');if(_il&&_il.firstChild)_il.firstChild.nodeValue='Instagram'}catch(e){}
   $('spuModel').style.display=models?'':'none';$('spuQuick').style.display=quick?'':'none';$('spuLblFiles').style.display=(quick||U.dataOnly)?'none':'';$('spuGo').style.display=quick?'none':'';
@@ -22443,8 +22448,9 @@ function rotateData(x,maxBytes){
     im.onload=function(){try{var d=(x.rot||0)%360,sw=d===90||d===270,w=sw?im.naturalHeight:im.naturalWidth,h=sw?im.naturalWidth:im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;var k=c.getContext('2d',{alpha:false});k.fillStyle='#fff';k.fillRect(0,0,w,h);k.translate(w/2,h/2);k.rotate(d*Math.PI/180);k.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2);
       var q=.86,u=c.toDataURL('image/jpeg',q);while(bytesOf(u)>maxBytes&&q>.35){q-=.05;u=c.toDataURL('image/jpeg',q)}res(u)}catch(e){rej(e)}};im.src=x.data});
 }
+function keyGate(){var U=A.upl,g=U.g,lock=!!(g&&!isAdm()&&g.uploadKeyRequired&&!U.keyOk),l=$('spuLblFiles'),b=$('spuGo');if(l){l.style.opacity=lock?'.4':'';l.style.pointerEvents=lock?'none':''}if(b&&lock)b.disabled=true;else if(b&&!U.busy)b.disabled=!U.prepared.length&&!U.dataOnly}
 async function keyCheck(g){var U=A.upl,k=$('spuKey').value.trim(),m=$('spuKeyMsg');if(!k){if(m){m.style.color='#ff6875';m.textContent='Escribí la clave de carga.'}return false}
-  try{var r=await post({action:'uploadKeyCheckV374',id:g.id,uploadKey:k});U.keyOk=!!r.ok}catch(e){U.keyOk=false}
+  try{var r=await post({action:'uploadKeyCheckV374',id:g.id,uploadKey:k});U.keyOk=!!r.ok}catch(e){U.keyOk=false}keyGate();
   if(m){m.style.color=U.keyOk?'#6fdc8c':'#ff6875';m.textContent=U.keyOk?'✓ Clave correcta':'✗ Clave incorrecta'}return U.keyOk}
 async function startUpload(){
   var U=A.upl,g=U.g,st=$('spuStatus');if(U.busy||!g||(!U.prepared.length&&!U.dataOnly))return;
@@ -22483,7 +22489,7 @@ async function startUpload(){
     if(U.applyTo&&done>0){var me3=getMe();if(me3){try{await post({action:'applyToCasting',castingId:U.applyTo,pid:me3.pid,token:me3.token});toast('✓ Fotos cargadas y quedaste postulada al casting.',5000);loadCastings()}catch(e3){toast(e3.message||e3)}}U.applyTo=''}
     if(fail.length)toast('⚠ '+fail[0].slice(0,140),7000);st.textContent=fail.length?'✓ '+done+' cargadas. No se pudieron cargar: '+fail.join(' · '):'✓ Se subieron '+done+' fotografía'+(done===1?'':'s')+(omit?' ('+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s')+')':'')+(U.quick?'. ¡Gracias! Podés subir más.':'. No hace falta volver a subirlas.');if(done&&!fail.length)toast('✓ Se subieron '+done+' foto'+(done===1?'':'s')+(omit?' · '+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s'):''),5000);if(!done&&omit&&!fail.length)st.textContent='Todas las fotos elegidas ya estaban subidas: no se subió ninguna de nuevo.';
     if(done){
-      if(S.gallery&&S.gallery.id===g.id&&isOpen('spGallery'))loadPhotos().catch(function(){});
+      if(S.gallery&&S.gallery.id===g.id&&isOpen('spGallery')){loadPhotos().catch(function(){});if(g.shopMode)shopLoad()}
       loadAdminList(true);refreshHome();delete CACHE[ckey(g.id)];
       if(!fail.length&&!U.quick)setTimeout(function(){closeLayer('spUpload')},2600);
       if(U.quick){$('spuFiles').value='';$('spuCam').value='';U.prepared=[];$('spuList').innerHTML=''}
@@ -22644,7 +22650,7 @@ if(a==='qual'){var m0=p.model||{};qEditModel(p.photographerId,String(p.author||'
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement&&S.play)stopPlay()})});
   $('spcCredits').addEventListener('input',credCnt);
   $('spConfig').addEventListener('change',cfgRules);
-  $('spuFiles').addEventListener('click',function(e){var U=A.upl,g=U.g;if(g&&!isAdm()&&g.uploadKeyRequired&&!U.keyOk){e.preventDefault();toast('🔑 Primero escribí la clave de carga.',4000);var k=$('spuKey');if(k)k.focus()}});$('spuKey').addEventListener('input',function(){A.upl.keyOk=false;var m=$('spuKeyMsg');if(m)m.textContent=''});$('spuKey').addEventListener('change',function(){if(A.upl.g)keyCheck(A.upl.g)});$('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);$('spuList').addEventListener('input',function(e){var t=e.target,U=A.upl;if(t.dataset.sn!==undefined&&U.prepared[t.dataset.sn])U.prepared[t.dataset.sn].shopName=t.value;else if(t.dataset.spr!==undefined&&U.prepared[t.dataset.spr])U.prepared[t.dataset.spr].shopPrice=t.value.replace(/\D/g,'');else if(t.dataset.sd!==undefined&&U.prepared[t.dataset.sd])U.prepared[t.dataset.sd].shopDesc=t.value});
+  $('spuFiles').addEventListener('click',function(e){var U=A.upl,g=U.g;if(g&&!isAdm()&&g.uploadKeyRequired&&!U.keyOk){e.preventDefault();toast('🔑 Primero escribí la clave de carga.',4000);var k=$('spuKey');if(k)k.focus()}});document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='shP'){var v=t.value.replace(/\D/g,'');if(t.value!==v)t.value=v}});var _kt=0;$('spuKey').addEventListener('input',function(){var U=A.upl;U.keyOk=false;keyGate();clearTimeout(_kt);var m=$('spuKeyMsg');if(!this.value.trim()){if(m)m.textContent='';return}if(m){m.style.color='#ddd';m.textContent='⏳ Verificando clave…'}_kt=setTimeout(function(){if(U.g)keyCheck(U.g)},650)});$('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);$('spuList').addEventListener('input',function(e){var t=e.target,U=A.upl;if(t.dataset.sn!==undefined&&U.prepared[t.dataset.sn])U.prepared[t.dataset.sn].shopName=t.value;else if(t.dataset.spr!==undefined&&U.prepared[t.dataset.spr]){var _pv=t.value.replace(/\D/g,'');if(t.value!==_pv)t.value=_pv;U.prepared[t.dataset.spr].shopPrice=_pv}else if(t.dataset.sd!==undefined&&U.prepared[t.dataset.sd])U.prepared[t.dataset.sd].shopDesc=t.value});
   document.addEventListener('keydown',function(e){
     var top=layers[layers.length-1];if(!top)return;
     if(e.key==='Enter'&&top==='spDialog'&&dlgPrimary&&e.target&&e.target.id==='spDlgI'){e.preventDefault();dlgPrimary.click();return}
