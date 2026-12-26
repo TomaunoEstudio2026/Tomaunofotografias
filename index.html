@@ -3484,17 +3484,17 @@ function attr(s) {
       </div>
       <div class="free-field">
         <label>ABONÓ HASTA HOY</label>
-        <div class="money-entry"><span>$</span><input id="freeTicketPaidAmt" type="text" tabindex="6" inputmode="numeric" autocomplete="off" placeholder="0" title="Lo que ya pagó. Si falta pagar, el ticket muestra el saldo."></div>
+        <div class="money-entry"><span>$</span><input id="freeTicketPaidAmt" type="text" tabindex="5" inputmode="numeric" autocomplete="off" placeholder="0" title="Lo que ya pagó. Si falta pagar, el ticket muestra el saldo."></div>
       </div>
       <div class="free-field">
         <label>CATEGORÍA</label>
-        <select id="freeTicketCat" tabindex="7"></select>
+        <select id="freeTicketCat" tabindex="6"></select>
       </div>
       <div class="free-field full">
         <label>WHATSAPP DEL CLIENTE (opcional, para enviarle el ticket)</label>
-        <input id="freeTicketPhone" type="text" tabindex="8" inputmode="tel" autocomplete="off" placeholder="Ej: 543764123456">
+        <input id="freeTicketPhone" type="text" tabindex="7" inputmode="tel" autocomplete="off" placeholder="Ej: 543764123456">
       </div>
-      <label class="free-paid"><input id="freeTicketPaid" type="checkbox" tabindex="5"> <span>PAGADO</span></label>
+      <label class="free-paid"><input id="freeTicketPaid" type="checkbox" tabindex="8"> <span>PAGADO</span></label>
     </div>
 
     <div class="ticket-preview-wrap">
@@ -3512,11 +3512,11 @@ function attr(s) {
         <span id="tkDelRow" style="display:none;gap:6px;align-items:center;color:#b00008;font-weight:900;font-size:13px">¿Eliminar este ticket?<button type="button" class="btn-order" id="tkDelOk" style="background:#b00008">SÍ, ELIMINAR</button><button type="button" class="btn-order" id="tkDelNo" style="background:#222">NO</button></span>
       </div>
       <div id="tkSay" style="width:100%;text-align:center;font-size:13px;font-weight:800;color:#058b3e;min-height:0"></div>
+      <button type="button" class="btn-order" id="tkBList" onclick="window.tkOpenList&&window.tkOpenList()" title="Abrir la lista de tickets guardados">📋 VER LISTA</button>
       <button id="v100SaveTicketBtn" class="btn-order" style="background:#111;border:1px solid #e0000b;color:#fff" onclick="saveFreeTicketManually()">💾 GUARDAR TICKET</button>
       <button class="btn-order" onclick="copyTicketPng()">COPIAR PNG</button>
       <button class="btn-order" onclick="downloadTicketPng()">DESCARGAR</button>
       <button class="btn-order" onclick="printCurrentTicket()">IMPRIMIR</button>
-      <button class="btn-order" style="background:#222" onclick="closeUnifiedTicket()">CERRAR</button>
     </div>
   </div>
 </div>
@@ -14021,7 +14021,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V369</div>
+<div id="v110Version">TOMAUNO FOTOS · V372</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -15029,14 +15029,27 @@ document.addEventListener('click',function(){setTimeout(kick,100)},true);
 <style>
   #ticketModal,#modalAdminPin{z-index:2147483647!important}
   #freeTicketEditor select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111;font-size:14px}
-  #freeTicketEditor{gap:9px!important;padding:12px!important}
+  #freeTicketEditor{gap:6px 10px!important;padding:8px 12px!important}
   #freeTicketEditor input[type=text],#freeTicketEditor input[type=date],#freeTicketEditor textarea{padding:9px!important}
   #freeTicketEditor textarea{min-height:52px!important}
   #tkSay:empty{display:none}
+  #freeTicketEditor input[type=text],#freeTicketEditor input[type=date],#freeTicketEditor select,#freeTicketEditor .money-entry{height:35px!important;min-height:0!important;box-sizing:border-box!important}
+  #freeTicketEditor input[type=text],#freeTicketEditor input[type=date],#freeTicketEditor select{padding:0 10px!important}
+  #freeTicketEditor .money-entry input{height:33px!important;padding:0 6px!important;font-size:14px}
+  #freeTicketEditor textarea{min-height:38px!important;height:38px}
+  #freeTicketEditor label{margin-bottom:2px!important;font-size:10px!important}
+  #freeTicketEditor .free-paid{margin-top:-4px!important;padding:4px 8px;border-radius:8px;width:fit-content}
+  #freeTicketEditor .free-paid:focus-within{background:#ffe3e3;outline:2px solid #e0000b}
+  #freeTicketEditor .free-paid input:focus{outline:3px solid #e0000b;outline-offset:2px}
+  #ticketModal .ticket-actions{gap:6px!important;margin-top:8px!important}
+  #ticketModal .ticket-actions .btn-order{font-size:10px!important;padding:7px 13px!important;min-height:0!important;background:#2b2b2b!important;border:1px solid #2b2b2b!important;color:#fff!important}
+  #ticketModal .ticket-actions #v100SaveTicketBtn,#ticketModal .ticket-actions #tkBWa,#ticketModal .ticket-actions #tkPayOk{background:#e0000b!important;border-color:#e0000b!important}
+  #ticketModal .ticket-actions #tkBDel{background:#fff!important;color:#b00008!important;border:1px solid #b00008!important}
+  #ticketModal .ticket-actions #tkDelOk{background:#b00008!important;border-color:#b00008!important}
   @media(min-width:900px){
     #ticketModal.is-free-ticket .ticket-box{max-height:97vh!important}
-    #ticketModal.is-free-ticket #freeTicketEditor{max-height:calc(97vh - 170px)!important;overflow-y:auto!important;overflow-x:hidden!important}
-    #ticketModal.is-free-ticket .ticket-preview-wrap{height:calc(97vh - 170px)!important}
+    #ticketModal.is-free-ticket #freeTicketEditor{max-height:calc(97vh - 150px)!important;overflow-y:auto!important;overflow-x:hidden!important}
+    #ticketModal.is-free-ticket .ticket-preview-wrap{height:calc(97vh - 150px)!important}
     #ticketModal.is-free-ticket.tk-view .ticket-box{grid-template-columns:minmax(0,1fr)!important}
     #ticketModal.is-free-ticket.tk-view .ticket-preview-wrap{grid-column:1!important;height:calc(97vh - 250px)!important}
     #ticketModal.is-free-ticket.tk-view #freeTicketEditor{display:none!important}
@@ -15093,6 +15106,9 @@ document.addEventListener('click',function(){setTimeout(kick,100)},true);
   if(pd)pd.addEventListener('change',function(){var a=$('freeTicketPaidAmt');if(!a)return;a.value=this.checked&&num(val('freeTicketAmount'))?num(val('freeTicketAmount')).toLocaleString('es-AR'):'';redraw()});
   var am=$('freeTicketAmount');
   if(am)am.addEventListener('input',function(){var p=$('freeTicketPaid'),a=$('freeTicketPaidAmt');if(p&&p.checked&&a){a.value=num(this.value)?num(this.value).toLocaleString('es-AR'):''}});
+  /* Tab: importe → abonó → categoría → WhatsApp → PAGADO */
+  var _ti={freeTicketAmount:4,freeTicketPaidAmt:5,freeTicketCat:6,freeTicketPhone:7,freeTicketPaid:8};Object.keys(_ti).forEach(function(k){var e=$(k);if(e)e.tabIndex=_ti[k]});
+  document.addEventListener('keydown',function(e){if(e.key==='Tab'&&!e.shiftKey&&e.target&&e.target.id==='freeTicketAmount'){e.preventDefault();e.stopImmediatePropagation();var a=$('freeTicketPaidAmt');if(a)a.focus()}},true);
   /* abrir ticket nuevo */
   var oOpen=window.openFreeTicket;
   window.openFreeTicket=function(){
@@ -16687,6 +16703,51 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .tkb:hover{background:#eee}.tkb.del{color:#b00008;border-color:#e3a1a4}
 @media(max-width:700px){.tkt .hm{display:none}.tkt{font-size:12px}.tkt th,.tkt td{padding:7px 4px}}
 .shopv #spVWho{display:none!important}
+
+/* V370 · galerías de venta: estilo claro */
+#spGallery.shopg{background:#faf8f5;color:#222}
+.shopg .sp-top{background:rgba(250,248,245,.96);border-bottom:1px solid #e8e2d9}
+.shopg .sp-top .tt b{color:#222;font-family:Georgia,'Times New Roman',serif}.shopg .sp-top .tt span,.shopg .sp-muted{color:#888}
+.shopg .sp-info>p{display:none}
+.shopg .sp-state{color:#777}
+#spShopHero{position:relative;overflow:hidden;text-align:center;padding:44px 18px 30px;background:#f3eee7}
+.shh-bg{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:.28;filter:saturate(.8);animation:shhZoom 22s ease-in-out infinite alternate}
+.shh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(250,248,245,.35),#faf8f5)}
+.shh-in{position:relative;max-width:720px;margin:0 auto}
+.shh-in small{display:block;letter-spacing:.28em;font:700 10px Montserrat,Arial,sans-serif;color:#9a7b4f;margin-bottom:10px}
+.shh-in h1{margin:0;font:700 clamp(32px,6.5vw,64px)/1.05 Georgia,'Times New Roman',serif;color:#1c1c1c;letter-spacing:.01em;animation:shpIn .8s both}
+.shh-in .orn{display:block;width:70px;height:2px;background:#c9a96a;margin:16px auto}
+.shh-in p{margin:0 auto 16px;max-width:560px;color:#5a5650;font:400 15px/1.6 Georgia,serif;animation:shpIn 1s .15s both}
+.shh-in .sp-btn{background:#fff;color:#222;border-color:#d8cfc2}
+@keyframes shhZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes shpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shopg #spGrid{gap:18px;padding-top:22px}
+.shopg .sp-card{background:#fff;border:1px solid #eee7dd;border-radius:16px;box-shadow:0 10px 26px rgba(70,50,20,.10);animation:shpIn .6s both;transition:transform .25s ease,box-shadow .25s ease}
+.shopg .sp-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(70,50,20,.18)}
+.shopg .sp-card .ph{background:#f3eee7}.shopg .sp-card:hover .ph img{transform:scale(1.08)}
+.shopg .sp-card .info{padding:10px 12px 12px}
+.shopg .shp .n{color:#222;font:700 14px/1.25 Georgia,serif}.shopg .shp .n.no{color:#aaa}
+.shopg .shp .pr{color:#7a5a24;font-size:18px}.shopg .shp small{color:#7a766f}.shopg .shp .sl,.shopg .shp .qn{color:#8a847a}.shopg .shp .sl a{color:#8a6a2f}
+.shopg .shp .sp-btn{background:#222;color:#fff;border-color:#222}.shopg .shp .sp-btn.red{background:#e0000b;border-color:#e0000b}
+.shopg .shp .sp-btn:hover{filter:brightness(1.25)}
+.shopg .sp-search,.shopg .sp-in{background:#fff;color:#222;border-color:#d8cfc2}
+.shopg .sp-flt{color:#555}
+@media(prefers-reduced-motion:reduce){.shh-bg,.shopg .sp-card,.shh-in h1,.shh-in p{animation:none!important}}
+.shopg .sp-filters,.shopg .sp-filters.on{background:#f3eee7;border-color:#e8e2d9;color:#555}.shopg .sp-filters button{background:#fff;color:#222;border-color:#d8cfc2}.shopg .sp-filters button.on{background:#222;color:#fff;border-color:#222}
+
+/* V372 */
+.shopg #spSearch{width:min(640px,94vw)!important;max-width:none!important;height:46px!important;font-size:15px!important;padding:10px 16px!important;border-radius:23px;background:#fff;color:#222;border:1px solid #d8cfc2;box-shadow:0 4px 14px rgba(70,50,20,.08)}
+.shopg #spFlt,.shopg .sp-flt{justify-content:center;width:100%;padding:6px 14px;box-sizing:border-box}
+.shopg .sp-card .ph{aspect-ratio:1/1!important;background:#f6f2ec!important}
+.shopg .sp-card .ph img{object-fit:contain!important;object-position:center!important}
+.shopg [data-act="hide"],.shopg [data-act="show"],.shopg .sp-react,.shopg .sp-mini[data-react],.shopv [data-vact="hide"],.shopv [data-vact="show"],.shopv .sp-react{display:none!important}
+.shh-in p{font-size:17px!important}.shh-in p a,.shh-cr{color:#8a6a2f}
+.shh-st{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px;font:700 12px Montserrat,Arial,sans-serif;color:#6b665e}
+.shh-st b{color:#222}
+.shh-cr{display:inline-block;font:600 10px Montserrat,Arial,sans-serif;letter-spacing:.06em;color:#8a847a;text-decoration:none}
+.shh-cr b{color:#222;font-weight:900}.shh-cr b.u{color:#e0000b}
+.shopg .sp-filters .lb{color:#6b665e;font-weight:800;font-size:11px}
+.shopg #spSearch{margin:0 auto!important}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17045,7 +17106,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V369';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V372';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17054,7 +17115,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=365,SRV={v:null,warned:false};
+var SRV_MIN=366,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17225,7 +17286,7 @@ function pidOk(p){if(S.gallery&&S.gallery.shopMode&&S.gallery.shopOwn&&!isAdm())
 function matchQ(p){if(!S.q)return true;var h=personHay(p);if(/^[\d\s+\-().]+$/.test(S.q)){var qd=S.q.replace(/\D/g,'');if(qd.length>=4)return h.indexOf(qd)>=0||(qd.length>10&&h.indexOf(qd.slice(-10))>=0)}return norm(S.q).split(' ').filter(Boolean).every(function(t){return h.indexOf(t)>=0})||(function(){var x=extraHay(p);return !!x&&norm(S.q).split(' ').filter(Boolean).every(function(t){return (h+' '+x).indexOf(t)>=0})})()}
 var QH={k:'',m:{}};
 /* V359 · el buscador (solo admin) también busca por cualidades y marcas de la modelo; se calcula una vez por modelo */
-function extraHay(p){try{var g=S.gallery;if(!g||!g.modelsMode||!admView()||!p.photographerId)return '';var key=MK.list.length+'|'+S.photos.length+'|'+(QCUST?QCUST.length:0);if(QH.k!==key){QH.k=key;QH.m={}}var pid=String(p.photographerId);if(QH.m[pid]!=null)return QH.m[pid];var a=[],st=qModelSet(p.model);Object.keys(st).forEach(function(k){if(k.indexOf('c:')!==0)a.push(qLabel(k))});modelMarks(p).forEach(function(t){a.push(t)});marksOf(p).forEach(function(m){a.push(m.tag)});return QH.m[pid]=norm(a.join(' '))}catch(e){return ''}}
+function extraHay(p){try{var g=S.gallery;if(g&&g.shopMode){var _x=shopOf(p)||{};return norm([_x.name,_x.desc,_x.price>0?_x.price:''].join(' '))}if(!g||!g.modelsMode||!admView()||!p.photographerId)return '';var key=MK.list.length+'|'+S.photos.length+'|'+(QCUST?QCUST.length:0);if(QH.k!==key){QH.k=key;QH.m={}}var pid=String(p.photographerId);if(QH.m[pid]!=null)return QH.m[pid];var a=[],st=qModelSet(p.model);Object.keys(st).forEach(function(k){if(k.indexOf('c:')!==0)a.push(qLabel(k))});modelMarks(p).forEach(function(t){a.push(t)});marksOf(p).forEach(function(m){a.push(m.tag)});return QH.m[pid]=norm(a.join(' '))}catch(e){return ''}}
 var MASKOK=(function(){try{return !!(window.CSS&&CSS.supports&&(CSS.supports('-webkit-text-security','disc')||CSS.supports('text-security','disc')))}catch(e){return false}})();
 /* Campo de clave "interno": se ve enmascarado pero el navegador no lo toma como contraseña (no ofrece guardarla). */
 function eyeify(i){
@@ -17362,7 +17423,7 @@ function renderHome(){
   cards.innerHTML=gs.map(function(g){
     var cv=cover(g,600),v=Number(g.views||0);
     return '<article class="sp-gcard'+(g.activeCastings>0?' cast':'')+'" data-gid="'+esc(g.id)+'"><div class="im">'+(cv?'<img loading="lazy" alt=""'+covSt(g.coverRot)+' src="'+esc(cv)+'">':'<div class="cov">📸</div>')
-      +(g.contest?'<span class="tag">🗳️ CONCURSO</span>':(g.passwordRequired?'<span class="tag">🔒 PRIVADA</span>':''))+(g.activeCastings>0?'<span class="castrib">🎬 CASTING ABIERTO</span>':'')+(isAdm()?'<button type="button" class="gc-sh" data-gsh="'+esc(g.id)+'" title="Copiar el link de esta galería para compartir">🔗</button>':'')+'</div>'
+      +(g.shopMode?'<span class="tag">🛍 VENTA</span>':g.contest?'<span class="tag">🗳️ CONCURSO</span>':(g.passwordRequired?'<span class="tag">🔒 PRIVADA</span>':''))+(g.activeCastings>0?'<span class="castrib">🎬 CASTING ABIERTO</span>':'')+(isAdm()?'<button type="button" class="gc-sh" data-gsh="'+esc(g.id)+'" title="Copiar el link de esta galería para compartir">🔗</button>':'')+'</div>'
       +'<div class="cp"><b>'+esc(g.name||'Galería especial')+'</b>'+(g.activeCastings>0&&g.castingTitle?'<small class="ct">🎬 '+esc(g.castingTitle)+(g.castingDate?' · '+esc(g.castingDate):'')+'</small>':'<small>'+esc(g.description||'Galería especial')+'</small>')+'<i>'+(g.albumsMode&&g.albumCount?g.albumCount+' álbum'+(g.albumCount===1?'':'es')+' · ':'')+Number(g.photoCount||0)+' fotografías'+(v?' <em>· 👁 '+v+' visita'+(v===1?'':'s')+'</em>':'')+'</i></div></article>';
   }).join('');
 }
@@ -17471,13 +17532,22 @@ function showShell(g){
   var f=$('spFilters');f.classList.remove('on');f.innerHTML='';
   $('spGrid').innerHTML='<div class="sp-state"><span class="sp-hg">⌛</span><br>Cargando fotografías…<br><small class="sp-wait2">Por favor espere</small></div>';
   $('spTop').classList.toggle('adm',isAdm());
+  try{shopHero(g)}catch(e){}
   openLayer('spGallery');$('spGallery').scrollTop=0;
 }
+function shopLink(t){return esc(t).replace(/(https?:\/\/[^\s<]+)|((?:^|[\s(])@[\w.]{2,})|(\+?\d[\d\s().-]{6,}\d)/g,function(m,u,at,ph){if(u)return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';if(at){var lead=at.match(/^[\s(]?/)[0],h=at.slice(lead.length);return lead+'<a href="'+igLink(h.slice(1))+'" target="_blank" rel="noopener">'+h+'</a>'}var d=ph.replace(/\D/g,'');if(d.length<8||d.length>15)return m;return '<a href="https://wa.me/'+waNum(ph)+'" target="_blank" rel="noopener">'+ph+'</a>'})}
+function shopHero(g){var _q=$('spSearch');if(_q){if(!_q.dataset.ph)_q.dataset.ph=_q.placeholder;_q.placeholder=g.shopMode?'🔎 Buscar un producto o un vendedor/a…':_q.dataset.ph}
+  var h=$('spShopHero');if(!h){h=document.createElement('div');h.id='spShopHero';var inf=document.querySelector('#spGallery .sp-info');inf.parentNode.insertBefore(h,inf)}
+  if(!g.shopMode){h.style.display='none';h.innerHTML='';return}
+  var cv=cover(g,1600),wm='Hola vengo de la galería "'+(g.name||'')+'" quería ';
+  h.style.display='';h.innerHTML='<div class="shh-bg"'+(cv?' style="background-image:url('+"'"+esc(cv)+"'"+')"':'')+'></div><div class="shh-in"><small>🛍 GALERÍA DE VENTA</small><h1>'+esc(g.name||'')+'</h1><i class="orn"></i>'+(g.description?'<p>'+shopLink(g.description).replace(/\n/g,'<br>')+'</p>':'')+'<div class="shh-st" id="shhSt"></div><a class="shh-cr" href="https://wa.me/5493764354522?text='+encodeURIComponent(wm)+'" target="_blank" rel="noopener" title="Escribirle a Tomauno por WhatsApp">Gentileza <b>TOMA</b><b class="u">UNO</b></a></div>';
+  try{shopStats()}catch(e){}}
+function shopStats(){var e=$('shhSt');if(!e||!S.gallery||!S.gallery.shopMode)return;var _sq=$('spSearch');if(_sq)_sq.style.display='';var n=S.photos.filter(function(p){return !p.hidden&&!p.pending}).length,v=0;S.photos.forEach(function(p){if((shopOf(p)||{}).state==='VENDIDO')v++});e.innerHTML=n?'<span>🛍 <b>'+n+'</b> producto'+(n===1?'':'s')+'</span><span>✅ <b>'+v+'</b> vendido'+(v===1?'':'s')+'</span>':''}
 function refreshCastViews(){try{if(isOpen('spCastAdm')&&CAST.panel&&CAST.panel.data)renderCastAdm();if(isOpen('spCastPro')&&CAST.view)renderPro()}catch(e){}}
 function mcntText(){var g=S.gallery;if(!g||!g.modelsMode||!admView())return '';
   if(S.mcntG!==g.id){S.mcntG=g.id;S.mcnt=null;get({action:'specialPhotographers',id:g.id,pin:PIN},0,20000).then(function(r){if(!S.gallery||S.gallery.id!==g.id)return;var l=(r.photographers||[]),f=0,h=0;l.forEach(function(x){var sx=String((x.model||{}).sex||'').toUpperCase();if(sx==='MUJER')f++;else if(sx==='HOMBRE')h++});S.mcnt=l.length+' modelos · '+f+' mujeres · '+h+' hombres';paintCount()}).catch(function(){})}
   return S.mcnt?' · '+S.mcnt:''}
-function paintCount(){
+function paintCount(){try{shopStats()}catch(e){}
   var el=$('spGCount');if(!el)return;var nT=S.photos.length,tot=Math.max(nT,Number(S.loadTotal||0));
   var ex='';if(admView()){var nh=0,nb=0;S.photos.forEach(function(p){if(p.broken)nb++;else if(p.hidden)nh++});if(nh||nb)ex=' ('+(nT-nh-nb)+' visibles'+(nh?' · '+nh+' oculta'+(nh===1?'':'s'):'')+(nb?' · '+nb+' rota'+(nb===1?'':'s'):'')+')'}
   el.textContent=(S.view.length!==nT?S.view.length+' de ':'')+(tot>nT?nT+' de '+tot:nT)+' '+(tot===1?'foto':'fotos')+ex+(S.loading?' · ⏳ cargando…':'')+mcntText();el.classList.toggle('amb',!!S.loading);
@@ -17895,12 +17965,12 @@ function renderTools(){
   var na=CAST.list.filter(function(c){return c.status==='ACTIVO'}).length;
   var castBtn=(na||adm||CAST.pro||CAST.key)?tb('cast','🎬 CASTINGS'+(na?' ('+na+')':''),(CAST.pro||na)?'red':''):'';
   if(g.modelsOnly&&!adm&&!CAST.key){
-    if(g.uploadEnabled!==false)t.push(tb('upload','＋ SUBIR FOTOGRAFÍAS','red'));
+    if(g.uploadEnabled!==false)t.push(tb('upload',g.shopMode?'＋ SUBIR PRODUCTOS':'＋ SUBIR FOTOGRAFÍAS','red'));
     if(castBtn)t.push(castBtn);if(models&&getMe())t.push(tb('help6','🤔 AYUDAME A ELEGIR','','Marcá con ⭐ entre 2 y 6 fotos tuyas y mandáselas a Tomauno para que te ayude a elegir'));t.push(tb('share','↗ COMPARTIR',''));
         toolsOut(t,m,true);if(getMe())setTimeout(msgMeCount,60);return;
   }
-  if(g.uploadEnabled!==false)t.push(tb('upload','＋ SUBIR FOTOGRAFÍAS','red'));
-  if(g.shopMode&&adm)t.push(tb('shoprep','🛍 VENTAS','','Ver por vendedor/a: cuántas consultas tuvo cada uno y cuánto vendió'));
+  if(g.uploadEnabled!==false)t.push(tb('upload',g.shopMode?'＋ SUBIR PRODUCTOS':'＋ SUBIR FOTOGRAFÍAS','red'));
+  if(g.shopMode&&adm)t.push(tb('shoprep','🛍 VENTAS'+((SHOP.bajas||[]).length?' <b>⏳'+SHOP.bajas.length+'</b>':''),(SHOP.bajas||[]).length?'red':'','Ver por vendedor/a: consultas, vendidos y pedidos de baja'));
   if(g.shopSolo&&!shopCan())t.push(tb('shopkey','🔑 SOY EL VENDEDOR/A','','Si sos quien vende, entrá con tu clave de subida para poner nombre y precio a tus productos'));
   else if(adm)t.push(tb('upload','＋ SUBIR (SOLO ADM)',''));
   t.push(tb('play','▶ PLAY'));
@@ -17963,9 +18033,9 @@ function renderFilters(){
   if(keys.length<2){S.filter='';var _tc=tmChip();bar.innerHTML=_tc?'<span class="lb">FILTRO:</span>'+_tc:'';bar.classList.toggle('on',!!_tc);return}
   if(S.filter&&!names[S.filter])S.filter='';
   if(keys.length<=6){
-    bar.innerHTML='<span class="lb">FOTÓGRAFOS:</span>'+chip('','TODOS',S.photos.length)+keys.map(function(k){return chip(k,k,names[k].n)}).join('')+tmChip();
+    bar.innerHTML='<span class="lb">'+(S.gallery&&S.gallery.shopMode?'👥 VENDEDORES/AS:':'FOTÓGRAFOS:')+'</span>'+chip('','TODOS',S.photos.length)+keys.map(function(k){return chip(k,k,names[k].n)}).join('')+tmChip();
   }else{
-    bar.innerHTML='<span class="lb">PERSONAS:</span>'+chip('','TODOS',S.photos.length)+(S.filter?chip(S.filter,S.filter,names[S.filter].n):'')+'<button type="button" class="sp-chip" data-act="people" title="Ver la lista completa con buscador">👥 LISTA DE PERSONAS <small>'+keys.length+'</small></button>'+tmChip();
+    bar.innerHTML='<span class="lb">'+(S.gallery&&S.gallery.shopMode?'👥 VENDEDORES/AS:':'PERSONAS:')+'</span>'+chip('','TODOS',S.photos.length)+(S.filter?chip(S.filter,S.filter,names[S.filter].n):'')+'<button type="button" class="sp-chip" data-act="people" title="Ver la lista completa con buscador">👥 LISTA DE PERSONAS <small>'+keys.length+'</small></button>'+tmChip();
   }
   bar.classList.add('on');
 }
@@ -17987,24 +18057,57 @@ function agRender(){
     return '<div class="sp-irow"><div class="who"><b>'+esc(p.name)+'</b>'+(p.roles.length?' · '+esc(p.roles.join(' / ')):'')+'<small>'+(wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(p.whatsapp)+'</a>':esc(p.whatsapp||'sin WhatsApp'))+(p.instagram?' · <a href="'+igLink(ig)+'" target="_blank" rel="noopener">📷 '+esc(p.instagram)+'</a>':'')+'</small><small title="'+esc(p.castings.map(function(c){return c.title}).join(' · '))+'">🎬 '+p.n+' casting'+(p.n===1?'':'s')+(p.castings.length?': '+esc(p.castings.slice(0,3).map(function(c){return c.title}).join(' · '))+(p.castings.length>3?'…':''):'')+'</small></div></div>'}).join('')||'<div class="sp-state">Nadie coincide.</div>';
 }
 /* V363 · tickets: cobros en cuotas, categorías, ticket gráfico y WhatsApp */
-var TK={list:[],f:'',c:'',q:'',busy:false};
+var TK={list:[],f:'',c:'',q:'',m:'',k:'',busy:false};
 var TK_CATS=['Sesión de fotos','Casamiento','15 años','Cumpleaños infantil','Bautismo o comunión','Cobertura de evento'];
 function tkCats(){var a=TK_CATS.slice();TK.list.forEach(function(t){if(t.cat&&a.map(norm).indexOf(norm(t.cat))<0)a.push(t.cat)});return a}
 function tkDebt(client){var n=norm(client),d=0;TK.list.forEach(function(t){if(norm(t.client)===n)d+=t.balance});return d}
 function tkMsg(t){var n=String(t.client||'').trim().split(/\s+/)[0];
-  return '*¡Hola'+(n?' '+n:'')+'!* 👋 Te paso el detalle de tu ticket de *Tomauno Estudio*:\n\n📸 *'+t.concept+'*'+(t.cat?' ('+t.cat+')':'')+'\n💰 Total: *'+money(t.total)+'*\n✅ Pagado: *'+money(t.paid)+'*\n'+(t.balance>0?'⏳ Saldo a pagar: *'+money(t.balance)+'*\n\nCuando puedas, avisame y coordinamos el pago 🙏':'\n🎉 ¡Está todo pagado! Gracias.')+'\n\n_Ticket '+t.ticket+'_\n¡Está con Vos! ❤️'}
+  return '*¡Hola'+(n?' '+n:'')+'!* 👋 Te paso el detalle de tu ticket de *Tomauno Estudio*:\n\n📸 *'+t.concept+'*'+(t.cat?' ('+t.cat+')':'')+(t.desc?'\n📝 '+t.desc:'')+'\n💰 Total: *'+money(t.total)+'*\n✅ Pagado: *'+money(t.paid)+'*\n'+(t.balance>0?'⏳ Saldo a pagar: *'+money(t.balance)+'*\n\nCuando puedas, avisame y coordinamos el pago 🙏':'\n🎉 ¡Está todo pagado! Gracias.')+'\n\n_Ticket '+t.ticket+'_\n¡Está con Vos! ❤️'}
 function tkWa(t){var n=waNum(t.phone||'');return 'https://wa.me/'+(n||'')+'?text='+encodeURIComponent(tkMsg(t))}
-function tkRows(){var q=norm(TK.q);return TK.list.filter(function(t){return (!TK.f||(TK.f==='DEBE'?t.balance>0:t.balance<=0))&&(!TK.c||norm(t.cat)===norm(TK.c))&&(!q||norm([t.client,t.concept,t.desc,t.cat,t.ticket].join(' ')).indexOf(q)>=0)})}
+function tkMon(t){var d=String(t.day||'').split('/');return d.length===3?d[1]+'/'+d[2]:String(t.date||'').slice(3,10)}
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function tkMonLbl(k){var p=k.split('/');return (MESES[Number(p[0])-1]||k)+' '+p[1]}
+function tkOpts(){var ms={},ks={};TK.list.forEach(function(t){var m=tkMon(t);if(m)ms[m]=1;if(t.concept)ks[norm(t.concept)]=t.concept});
+  var mk=Object.keys(ms).sort(function(a,b){var x=a.split('/'),y=b.split('/');return (y[1]+y[0]).localeCompare(x[1]+x[0])});
+  var kk=Object.keys(ks).map(function(k){return ks[k]}).sort(function(a,b){return a.localeCompare(b)});
+  var st='background:#151517;color:#fff;border:1px solid #3a3a3d;border-radius:9px;padding:6px 8px;font:700 11px Montserrat,Arial;max-width:46vw';
+  return '<select id="tkM" style="'+st+'" title="Ver solo un mes"><option value="">Todos los meses</option>'+mk.map(function(m){return '<option value="'+m+'"'+(TK.m===m?' selected':'')+'>'+esc(tkMonLbl(m))+'</option>'}).join('')+'</select> <select id="tkK" style="'+st+'" title="Ver solo un concepto"><option value="">Todos los conceptos</option>'+kk.map(function(k){return '<option value="'+esc(k)+'"'+(norm(TK.k)===norm(k)?' selected':'')+'>'+esc(k.slice(0,40))+'</option>'}).join('')+'</select>'}
+function tkRows(){var q=norm(TK.q);return TK.list.filter(function(t){return (!TK.f||(TK.f==='DEBE'?t.balance>0:t.balance<=0))&&(!TK.c||norm(t.cat)===norm(TK.c))&&(!TK.m||tkMon(t)===TK.m)&&(!TK.k||norm(t.concept)===norm(TK.k))&&(!q||norm([t.client,t.concept,t.desc,t.cat,t.ticket].join(' ')).indexOf(q)>=0)})}
 function tkPaint(){var v=tkRows(),paid=0,debt=0;v.forEach(function(t){paid+=t.paid;debt+=t.balance});
   var ch=[['','TODOS'],['DEBE','CON SALDO'],['OK','PAGADOS']].map(function(c){return '<button type="button" class="sp-btn sm'+(TK.f===c[0]?' on':'')+'" data-tkf="'+c[0]+'">'+c[1]+'</button>'}).join(' ');
   var cats=tkCats().filter(function(c){return TK.list.some(function(t){return norm(t.cat)===norm(c)})});
   var cc=cats.length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="sp-btn sm'+(TK.c?'':' on')+'" data-tkc="">TODAS LAS CATEGORÍAS</button>'+cats.map(function(c){return '<button type="button" class="sp-btn sm'+(norm(TK.c)===norm(c)?' on':'')+'" data-tkc="'+esc(c)+'">'+esc(c.toUpperCase())+'</button>'}).join('')+'</div>':'';
   var cl=TK.q&&v.length&&v.every(function(t){return norm(t.client)===norm(v[0].client)})&&v[0].client?'<div style="background:#1a1a1d;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px">👤 <b>'+esc(v[0].client)+'</b> · '+v.length+' ticket'+(v.length===1?'':'s')+' · Debe en total: <b style="color:'+(debt>0?'#ff5a5a':'#6fdc8c')+'">'+money(debt)+'</b></div>':'';
-  var h='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" class="sp-btn sm red" data-tkn="1" title="Crear un ticket nuevo (es el mismo formulario de F2)">＋ NUEVO TICKET</button>'+ch+'<input id="tkQ" type="search" class="sp-in" placeholder="🔎 Cliente o concepto…" value="'+esc(TK.q)+'" style="flex:1;min-width:140px"></div>'+cc
+  var h='<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><button type="button" class="sp-btn sm red" data-tkn="1" title="Crear un ticket nuevo (es el mismo formulario de F2)">＋ NUEVO TICKET</button>'+ch+'<input id="tkQ" type="search" class="sp-in" placeholder="🔎 Cliente o concepto…" value="'+esc(TK.q)+'" style="flex:1;min-width:140px"></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">'+tkOpts()+'<span style="flex:1"></span><button type="button" class="sp-btn sm" data-tkr="pdf" title="Descargar un PDF con lo que estás viendo (según los filtros)">📄 INFORME PDF</button><button type="button" class="sp-btn sm" data-tkr="print" title="Imprimir lo que estás viendo (según los filtros)">🖨 IMPRIMIR</button></div>'+cc
    +'<div style="font-size:13px;margin-bottom:8px">💰 Cobrado: <b>'+money(paid)+'</b> · ⏳ Por cobrar: <b>'+money(debt)+'</b></div>'+cl
    +(v.length?'<div class="tkp"><table class="tkt"><thead><tr><th class="hm" style="width:78px">Fecha</th><th style="width:22%">Cliente</th><th>Concepto</th><th class="n">Total</th><th class="n hm">Pagó</th><th class="n">Saldo</th><th style="width:122px"></th></tr></thead><tbody>'
    +v.map(function(t){var ok=t.balance<=0;return '<tr><td class="hm">'+esc(t.day||String(t.date).slice(0,10))+'</td><td class="c"><b>'+esc(t.client||'Sin nombre')+'</b></td><td class="c" title="'+esc(t.concept+(t.desc?' · '+t.desc:''))+'">'+esc(t.concept)+(t.cat?' <small>· '+esc(t.cat)+'</small>':'')+'</td><td class="n">'+money(t.total)+'</td><td class="n hm">'+money(t.paid)+'</td><td class="n '+(ok?'ok':'dbt')+'">'+(ok?'✓ Pagado':money(t.balance))+'</td><td class="ac"><button type="button" class="tkb" data-tkv="'+esc(t.ticket)+'" title="Ver el ticket, copiarlo o enviarlo">👁</button>'+(ok?'':'<button type="button" class="tkb" data-tkp="'+esc(t.ticket)+'" title="Anotar un pago de este cliente">＋$</button>')+'<button type="button" class="tkb del" data-tkd="'+esc(t.ticket)+'" title="Eliminar este ticket">🗑</button></td></tr>'}).join('')+'</tbody></table></div>':'<div class="sp-state">No hay tickets con ese filtro.</div>');
   var el=$('tkBox');if(el)el.innerHTML=h}
+function tkFilTxt(){var a=[];if(TK.m)a.push(tkMonLbl(TK.m));if(TK.k)a.push(TK.k);if(TK.c)a.push(TK.c);if(TK.f)a.push(TK.f==='DEBE'?'Con saldo':'Pagados');if(TK.q)a.push('"'+TK.q+'"');return a.join(' · ')||'Todos los tickets'}
+function tkReport(kind){var v=tkRows();if(!v.length){toast('No hay tickets para el informe con estos filtros.',3500);return}
+  var tot=0,pd=0,db=0;v.forEach(function(t){tot+=t.total;pd+=t.paid;db+=t.balance});
+  var now=new Date(),hoy=('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+'/'+now.getFullYear();
+  if(kind==='print'){
+    var rows=v.map(function(t){return '<tr><td>'+esc(t.day||String(t.date).slice(0,10))+'</td><td>'+esc(t.client||'')+'</td><td>'+esc(t.concept)+(t.cat?' <small>('+esc(t.cat)+')</small>':'')+'</td><td class=n>'+money(t.total)+'</td><td class=n>'+money(t.paid)+'</td><td class=n><b>'+money(t.balance)+'</b></td></tr>'}).join('');
+    var w=window.open('','_blank','width=900,height=800');if(!w){toast('El navegador bloqueó la ventana. Permití ventanas emergentes.',5000);return}
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Informe de tickets</title><style>@page{size:A4;margin:12mm}body{font:12px Arial,sans-serif;color:#111;margin:0}h1{font-size:20px;margin:0}.s{color:#555;margin:3px 0 12px}table{width:100%;border-collapse:collapse}th{background:#eee;text-align:left;padding:6px;font-size:11px}td{padding:6px;border-bottom:1px solid #ddd;vertical-align:top}.n{text-align:right;white-space:nowrap}small{color:#777}.t{margin-top:12px;font-size:13px;text-align:right}.bar{position:sticky;top:0;background:#111;padding:8px}.bar button{font:700 12px Arial;padding:7px 14px;margin-right:6px}@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="window.print()">🖨 IMPRIMIR</button><button onclick="window.close()">CERRAR VENTANA</button></div><div style="padding:14px"><h1>TOMAUNO · Informe de tickets</h1><div class="s">'+esc(tkFilTxt())+' · '+hoy+' · '+v.length+' ticket'+(v.length===1?'':'s')+'</div><table><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th class=n>Total</th><th class=n>Pagó</th><th class=n>Saldo</th></tr>'+rows+'</table><div class="t">Total: <b>'+money(tot)+'</b> · Cobrado: <b>'+money(pd)+'</b> · Por cobrar: <b>'+money(db)+'</b></div></div></body></html>');w.document.close();setTimeout(function(){try{w.focus();w.print()}catch(e){}},400);return}
+  /* PDF real, sin librerías */
+  var L=function(x){return String(x==null?'':x).replace(/[^\x20-\xff]/g,'?').replace(/[\\()]/g,function(c){return '\\'+c})},pages=[],cur=[],y=800,PW=595,PH=842;
+  var put=function(x,yy,txt,sz,b){cur.push('BT /F'+(b?2:1)+' '+sz+' Tf '+x+' '+yy+' Td ('+L(txt)+') Tj ET')};
+  var rt=function(xr,yy,txt,sz,b){put(Math.max(20,xr-String(txt).length*sz*0.52),yy,txt,sz,b)};
+  var newp=function(){if(cur.length)pages.push(cur.join('\n'));cur=[];y=800;put(40,y,'TOMAUNO · Informe de tickets',16,1);y-=18;put(40,y,tkFilTxt().slice(0,90)+' · '+hoy+' · '+v.length+' ticket'+(v.length===1?'':'s'),9,0);y-=22;hdr()};
+  var hdr=function(){cur.push('0.93 g 36 '+(y-4)+' 523 16 re f 0 g');put(40,y,'Fecha',8,1);put(100,y,'Cliente',8,1);put(210,y,'Concepto',8,1);rt(430,y,'Total',8,1);rt(490,y,'Pago',8,1);rt(555,y,'Saldo',8,1);y-=17};
+  newp();
+  v.forEach(function(t){if(y<60)newp();put(40,y,t.day||String(t.date).slice(0,10),8,0);put(100,y,String(t.client||'').slice(0,22),8,0);put(210,y,String(t.concept+(t.cat?' ('+t.cat+')':'')).slice(0,40),8,0);rt(430,y,money(t.total),8,0);rt(490,y,money(t.paid),8,0);rt(555,y,money(t.balance),8,t.balance>0);y-=14});
+  if(y<80)newp();y-=10;put(40,y,'Total: '+money(tot)+'   Cobrado: '+money(pd)+'   Por cobrar: '+money(db),10,1);pages.push(cur.join('\n'));
+  var out=[],off=[],add=function(x){out.push(x)},pos=function(){return out.join('').length},obj=function(n,body){off[n]=pos();add(n+' 0 obj\n'+body+'\nendobj\n')};
+  add('%PDF-1.4\n');var np=pages.length,kids=[];for(var i=0;i<np;i++)kids.push((5+i*2)+' 0 R');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+np+' >>');
+  obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  for(i=0;i<np;i++){obj(5+i*2,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>');obj(6+i*2,'<< /Length '+pages[i].length+' >>\nstream\n'+pages[i]+'\nendstream')}
+  var xr=pos(),n=4+np*2;add('xref\n0 '+(n+1)+'\n0000000000 65535 f \n');for(i=1;i<=n;i++)add(('0000000000'+off[i]).slice(-10)+' 00000 n \n');add('trailer\n<< /Size '+(n+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+  var str=out.join(''),u=new Uint8Array(str.length);for(i=0;i<str.length;i++)u[i]=str.charCodeAt(i)&255;
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download='Informe tickets Tomauno '+hoy.replace(/\//g,'-')+'.pdf';document.body.appendChild(a);a.click();a.remove();toast('📄 Informe descargado.',3000)}
 function tkFind(id){return TK.list.filter(function(t){return t.ticket===id})[0]}
 async function tkLoad(){var r=await post({action:'ticketsListV362',pin:PIN});TK.list=r.tickets||[]}
 document.addEventListener('tk-saved',function(){if($('tkBox'))tkLoad().then(tkPaint).catch(function(){})});
@@ -18016,14 +18119,16 @@ document.addEventListener('tk-act',async function(e){var d=e.detail||{},t=tkFind
     else if(d.a==='del'){await post({action:'ticketDeleteV369',pin:PIN,ticket:t.ticket});TK.list=TK.list.filter(function(x){return x.ticket!==t.ticket});tkPaint();window.closeUnifiedTicket();toast('🗑 Ticket eliminado.',2500)}
   }catch(err){window.tkSay(String(err.message||err))}});
 async function openTickets(keep){
-  if(!keep){TK.f='';TK.c='';TK.q=''}TK.list=[];
+  if(!keep){TK.f='';TK.c='';TK.q='';TK.m='';TK.k=''}TK.list=[];
   var pr=dlg({title:'🧾 TICKETS',html:'<div id="tkBox"><div class="sp-state">Cargando…</div></div>',wide:true,x:true,buttons:[{t:'CERRAR',v:'no'}]});
   setTimeout(async function(){var bx=$('tkBox');if(!bx)return;
     bx.addEventListener('click',function(e){var b;if(b=e.target.closest('[data-tkf]')){TK.f=b.dataset.tkf;tkPaint();return}if(b=e.target.closest('[data-tkc]')){TK.c=b.dataset.tkc;tkPaint();return}
       if(e.target.closest('[data-tkn]')){window.openFreeTicket();return}
+      if(b=e.target.closest('[data-tkr]')){tkReport(b.dataset.tkr);return}
       if(b=e.target.closest('[data-tkv]')){var t=tkFind(b.dataset.tkv);if(t)window.tkOpenFree(t);return}
       if(b=e.target.closest('[data-tkp]')){var t2=tkFind(b.dataset.tkp);if(t2)window.tkOpenFree(t2,{act:'pay'});return}
       if(b=e.target.closest('[data-tkd]')){var t3=tkFind(b.dataset.tkd);if(t3)window.tkOpenFree(t3,{act:'del'})}});
+    bx.addEventListener('change',function(e){if(e.target.id==='tkM'){TK.m=e.target.value;tkPaint()}else if(e.target.id==='tkK'){TK.k=e.target.value;tkPaint()}});
     bx.addEventListener('input',function(e){if(e.target.id==='tkQ'){TK.q=e.target.value;var p=e.target.selectionStart;tkPaint();var i=$('tkQ');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(x){}}}});
     try{await tkLoad();tkPaint()}catch(x){bx.innerHTML='<div class="sp-state">No se pudo cargar: '+esc(x.message||x)+'<br><small>Si dice “acción no válida”, falta pegar el .gs nuevo.</small></div>'}},60);
   await pr}
@@ -18570,32 +18675,63 @@ function shopOn(){return !!(S.gallery&&S.gallery.shopMode)}
 function shopCan(p){if(isAdm())return true;var g=S.gallery;if(g&&g.shopSolo)return !!(SHOP.key&&SHOP.gid===g.id);var me=getMe();return !!(p&&me&&me.token&&String(me.pid)===String(p.photographerId))}
 function shopOf(p){return (SHOP.map&&SHOP.map[String(p.id)])||null}
 function shopLoad(){var g=S.gallery;if(!g||!g.shopMode)return Promise.resolve();var gid=g.id,q={action:'shopListV366',id:gid};if(isAdm())q.pin=PIN;else if(g.__password)q.password=g.__password;
-  return get(q,1).then(function(r){if(!S.gallery||S.gallery.id!==gid)return;SHOP.gid=gid;SHOP.map={};(r.products||[]).forEach(function(x){SHOP.map[x.pid]=x});SHOP.sellers=r.sellers||{};try{renderGrid()}catch(e){}}).catch(function(){})}
+  return get(q,1).then(function(r){if(!S.gallery||S.gallery.id!==gid)return;SHOP.gid=gid;SHOP.map={};(r.products||[]).forEach(function(x){SHOP.map[x.pid]=x});SHOP.sellers=r.sellers||{};SHOP.bajas=r.bajas||[];try{renderGrid()}catch(e){}try{shopStats()}catch(e){}try{if(isAdm())renderTools()}catch(e){}}).catch(function(){})}
 function shopHTML(p){
   var x=shopOf(p)||{},sold=x.state==='VENDIDO',can=shopCan(p),nm=x.name||'',sl=(SHOP.sellers||{})[String(p.photographerId)]||{},solo=!!S.gallery.shopSolo;
   return '<div class="shp">'+((!solo&&(sl.name||p.author))?'<small class="sl">👤 '+esc(sl.name||p.author)+(sl.ig?' · <a href="'+igLink(igOf(sl.ig))+'" target="_blank" rel="noopener" data-stop="1">'+esc('@'+igOf(sl.ig))+'</a>':'')+'</small>':'')+(nm?'<b class="n">'+esc(nm)+'</b>':(can?'<b class="n no">Sin nombre ni precio</b>':''))+((isAdm()&&x.q)?'<span class="qn" title="Veces que tocaron CONSULTAR en este producto">💬 '+x.q+'</span>':'')+(x.price>0?'<span class="pr">'+money(x.price)+'</span>':'')+(sold?'<span class="sd">VENDIDO</span>':'')+(x.desc?'<small>'+esc(x.desc)+'</small>':'')
-   +'<div class="bt">'+(sold?'':'<button type="button" class="sp-btn sm" data-act="shopq" title="Escribirle al vendedor por WhatsApp sobre este producto">💬 CONSULTAR</button>')+(can?'<button type="button" class="sp-btn sm'+(nm?'':' red')+'" data-act="shope" title="Poner o cambiar nombre, precio y detalle">✏ '+(nm?'EDITAR':'NOMBRE Y PRECIO')+'</button>':'')+'</div></div>'}
+   +'<div class="bt">'+(sold?'<button type="button" class="sp-btn sm" data-act="shopq" title="Preguntar si pueden hacerte uno igual y a qué precio">🔁 QUIERO UNO ASÍ</button>':'<button type="button" class="sp-btn sm" data-act="shopq" title="Escribirle al vendedor por WhatsApp para comprar este producto">🛒 COMPRAR</button>')+(can?'<button type="button" class="sp-btn sm'+(nm?'':' red')+'" data-act="shope" title="Poner o cambiar nombre, precio y detalle">✏ '+(nm?'EDITAR':'NOMBRE Y PRECIO')+'</button>':'')+'</div></div>'}
 function shopVHTML(p){var x=shopOf(p)||{},sold=x.state==='VENDIDO',solo=!!S.gallery.shopSolo,sl=(SHOP.sellers||{})[String(p.photographerId)]||{};
   return '<div class="shv">'+(sold?'<div class="shv-sd">VENDIDO</div>':'')+(x.name?'<b class="n">'+esc(x.name)+'</b>':'')+(x.price>0?'<span class="pr">'+money(x.price)+'</span>':'')+(x.desc?'<small class="d">'+esc(x.desc)+'</small>':'')
    +((!solo&&(sl.name||p.author))?'<small class="sl">👤 '+esc(sl.name||p.author)+(sl.ig?' · <a href="'+igLink(igOf(sl.ig))+'" target="_blank" rel="noopener">'+esc('@'+igOf(sl.ig))+'</a>':'')+'</small>':'')
-   +'<div class="bt">'+(sold?'':'<button type="button" class="sp-btn red sm" data-vact="shopq" title="Escribirle al vendedor por WhatsApp sobre este producto">💬 CONSULTAR</button>')+(shopCan(p)?'<button type="button" class="sp-btn sm" data-vact="shope" title="Cambiar nombre, precio, detalle o marcar vendido">✏ EDITAR</button>':'')+'</div></div>'}
+   +'<div class="bt">'+(sold?'<button type="button" class="sp-btn red sm" data-vact="shopq" title="Preguntar si pueden hacerte uno igual y a qué precio">🔁 QUIERO UNO ASÍ</button>':'<button type="button" class="sp-btn red sm" data-vact="shopq" title="Escribirle al vendedor por WhatsApp para comprar este producto">🛒 COMPRAR</button>')+(shopCan(p)?'<button type="button" class="sp-btn sm" data-vact="shope" title="Cambiar nombre, precio, detalle o marcar vendido">✏ EDITAR</button>':'')+'</div></div>'}
 function shopAsk(p){var g=S.gallery,x=shopOf(p)||{},sl=g.shopSolo?{}:((SHOP.sellers||{})[String(p.photographerId)]||{}),n=g.shopSolo?(waNum(g.shopWa||'')||String(BRAND.wa).replace(/\D/g,'')):waNum(sl.wa||p.whatsapp||'');
   if(!n){toast('Esta persona todavía no cargó su WhatsApp de ventas. Probá más tarde.',5000);return}
   try{post({action:'shopClickV368',id:g.id,photoId:String(p.id),silent:true}).catch(function(){})}catch(e){}
-  var t='¡Hola'+(sl.name?' '+String(sl.name).split(/\s+/)[0]:'')+'! 👋 Vi este producto en *'+(g.name||'tu galería')+'*'+(x.name?': *'+x.name+'*':'')+(x.price>0?' ('+money(x.price)+')':'')+'.\n¿Está disponible?\n'+linkFor(g,p);
+  var _sd=x.state==='VENDIDO';var t=_sd?('¡Hola'+(sl.name?' '+String(sl.name).split(/\s+/)[0]:'')+'! 👋 Vi en la galería *'+(g.name||'tu galería')+'* este producto'+(x.name?': *'+x.name+'*':'')+' (ya vendido).\n¿Podés hacerme uno igual? ¿Cuál sería el monto actualizado?\n'+linkFor(g,p)):'¡Hola'+(sl.name?' '+String(sl.name).split(/\s+/)[0]:'')+'! 👋 Vi este producto en *'+(g.name||'tu galería')+'*'+(x.name?': *'+x.name+'*':'')+(x.price>0?' ('+money(x.price)+')':'')+'.\nQuiero comprarlo, ¿está disponible?\n'+linkFor(g,p);
   window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank')}
 async function shopReport(){
   var r=await post({action:'shopReportV368',pin:PIN,id:S.gallery.id}).catch(function(e){return {err:e}});if(r.err){toast(String(r.err.message||r.err),5000);return}
-  var L=(r.sellers||[]),h=L.length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="color:#aaa;text-align:left"><th>Vendedor/a</th><th>Fotos</th><th>💬 Consultas</th><th>Vendidos</th><th>Total vendido</th></tr>'+L.map(function(x){return '<tr style="border-top:1px solid #2a2a2e"><td style="padding:6px 4px"><b>'+esc(x.name)+'</b>'+(x.ig?'<br><a href="'+igLink(igOf(x.ig))+'" target="_blank" rel="noopener" style="font-size:11px">@'+esc(igOf(x.ig))+'</a>':'')+(x.wa?'<br><small style="color:#999">'+esc(x.wa)+'</small>':'')+'</td><td>'+x.photos+(x.named<x.photos?'<br><small style="color:#999">'+(x.photos-x.named)+' sin precio</small>':'')+'</td><td><b>'+x.q+'</b></td><td>'+x.sold+'</td><td><b>'+money(x.amount)+'</b></td></tr>'}).join('')+'</table></div>':'<div class="sp-state">Todavía no hay vendedores en esta galería.</div>';
-  await dlg({title:'🛍 VENTAS POR VENDEDOR/A',html:h,wide:true,x:true,buttons:[{t:'CERRAR',v:'no'}]})}
+  var L=(r.sellers||[]),h=L.length?'<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="color:#aaa;text-align:left"><th>Vendedor/a</th><th>Fotos</th><th>💬 Consultas</th><th>Vendidos</th><th>Total vendido</th><th></th></tr>'+L.map(function(x){return '<tr style="border-top:1px solid #2a2a2e"><td style="padding:6px 4px"><b>'+esc(x.name)+'</b>'+(x.ig?'<br><a href="'+igLink(igOf(x.ig))+'" target="_blank" rel="noopener" style="font-size:11px">@'+esc(igOf(x.ig))+'</a>':'')+(x.wa?'<br><small style="color:#999">'+esc(x.wa)+'</small>':'')+'</td><td>'+x.photos+(x.named<x.photos?'<br><small style="color:#999">'+(x.photos-x.named)+' sin precio</small>':'')+'</td><td><b>'+x.q+'</b></td><td>'+x.sold+'</td><td><b>'+money(x.amount)+'</b></td><td style="white-space:nowrap">'+(x.baja?'<span style="color:#e8b84a;font-size:11px">⏳ Pidió la baja</span><br><button type="button" class="sp-btn sm" data-sb="ok" data-pid="'+esc(x.pid)+'" data-n="'+esc(x.name)+'" title="Aprobar: se borra todo lo de este vendedor/a">APROBAR</button> <button type="button" class="sp-btn sm" data-sb="no" data-pid="'+esc(x.pid)+'" data-n="'+esc(x.name)+'" title="Rechazar el pedido">NO</button>':'<button type="button" class="sp-btn sm danger" data-sb="del" data-pid="'+esc(x.pid)+'" data-n="'+esc(x.name)+'" title="Dar de baja a este vendedor/a y borrar todos sus productos">🗑</button>')+'</td></tr>'}).join('')+'</table></div>':'<div class="sp-state">Todavía no hay vendedores en esta galería.</div>';
+  var act=null;setTimeout(function(){var b=$('spDlgB');if(b)b.addEventListener('click',function(e){var t=e.target.closest('[data-sb]');if(!t)return;act={k:t.dataset.sb,pid:t.dataset.pid,n:t.dataset.n};if(dlgResolve)dlgResolve({v:'act'})})},50);
+  var rr=await dlg({title:'🛍 VENTAS POR VENDEDOR/A',html:h,wide:true,x:true,buttons:[{t:'CERRAR',v:'no'}]});
+  if(!act)return;var nm=act.n||'este vendedor/a',gid=S.gallery.id;
+  try{
+    if(act.k==='no'){await post({action:'shopBajaDoV372',pin:PIN,id:gid,pid:act.pid,ok:false});toast('Pedido rechazado.',2500)}
+    else{
+      if(!await confirmDlg(act.k==='ok'?'APROBAR BAJA':'ELIMINAR VENDEDOR/A','Se borran <b>todos los productos y fotos de '+esc(nm)+'</b> y su cuenta de vendedor/a. No se puede deshacer.','CONTINUAR'))return shopReport();
+      if(!await confirmDlg('ÚLTIMA CONFIRMACIÓN','¿Borrar definitivamente a <b>'+esc(nm)+'</b> con todas sus fotos?','SÍ, BORRAR TODO'))return shopReport();
+      var rs2=await post({action:'shopBajaDoV372',pin:PIN,id:gid,pid:act.pid,ok:true});toast('🗑 Listo: '+rs2.deleted+' foto'+(rs2.deleted===1?'':'s')+' eliminada'+(rs2.deleted===1?'':'s')+'.',4000);
+      S.photos=S.photos.filter(function(q){return String(q.photographerId)!==String(act.pid)});Object.keys(CACHE).forEach(function(k){if(k.indexOf(gid+'|')===0)delete CACHE[k]});renderAll();shopStats()}
+    SHOP.bajas=(SHOP.bajas||[]).filter(function(x){return x!==act.pid});try{renderTools()}catch(e){}
+  }catch(e){toast(e.message||e,5000)}
+  return shopReport()}
 async function shopEdit(p){
-  var x=shopOf(p)||{},inp='background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:9px;width:100%;font:13px Montserrat,Arial;margin-top:4px;box-sizing:border-box';
-  var h='<div style="display:grid;gap:8px"><label style="font-size:12px;color:#aaa">Nombre del producto<input id="shN" maxlength="80" value="'+esc(x.name||'')+'" placeholder="Ej. Remera oversize negra" style="'+inp+'"></label><label style="font-size:12px;color:#aaa">Precio $<input id="shP" inputmode="numeric" value="'+esc(x.price||'')+'" placeholder="0" style="'+inp+'"></label><label style="font-size:12px;color:#aaa">Detalle (opcional)<input id="shD" maxlength="300" value="'+esc(x.desc||'')+'" placeholder="Talle, color, medidas…" style="'+inp+'"></label></div>';
-  var r=await dlg({title:'🛍 PRODUCTO',html:h,x:true,buttons:[{t:'CANCELAR',v:'no'},{t:x.state==='VENDIDO'?'VOLVER A DISPONIBLE':'MARCAR VENDIDO',v:'sold',ttl:'Cambia el estado: lo vendido se ve tachado y sin botón de consulta'},{t:'GUARDAR',v:'ok',cls:'red'}]});
+  var g=S.gallery,x=shopOf(p)||{},adm=isAdm(),me=getMe()||{},seller=!adm&&!g.shopSolo&&!!me.token&&String(me.pid)===String(p.photographerId),sl=(SHOP.sellers||{})[String(p.photographerId)]||{},
+   inp='background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:9px;width:100%;font:13px Montserrat,Arial;margin-top:4px;box-sizing:border-box',lb='font-size:12px;color:#aaa';
+  var pendB=seller&&(SHOP.bajas||[]).indexOf(String(p.photographerId))>=0;
+  var h='<div style="display:grid;gap:8px"><label style="'+lb+'">Nombre del producto<input id="shN" maxlength="80" value="'+esc(x.name||'')+'" placeholder="Ej. Remera oversize negra" style="'+inp+'"></label><label style="'+lb+'">Precio $<input id="shP" inputmode="numeric" value="'+esc(x.price||'')+'" placeholder="0" style="'+inp+'"></label><label style="'+lb+'">Detalle (opcional)<input id="shD" maxlength="300" value="'+esc(x.desc||'')+'" placeholder="Talle, color, medidas…" style="'+inp+'"></label>'
+   +(seller?'<div style="border-top:1px solid #2a2a2e;margin-top:4px;padding-top:8px;font-size:11px;color:#999">TUS DATOS DE CONTACTO · si los cambiás, se actualizan en todos tus productos</div><label style="'+lb+'">WhatsApp de ventas<input id="shW" inputmode="tel" maxlength="20" value="'+esc(sl.wa||p.whatsapp||'')+'" placeholder="Ej. 543764123456" style="'+inp+'"></label><label style="'+lb+'">Instagram<input id="shI" maxlength="40" value="'+esc(sl.ig||p.instagram||'')+'" placeholder="@tuusuario" style="'+inp+'"></label>':'')
+   +(pendB?'<div style="font-size:12px;color:#e8b84a">⏳ Pediste la baja: Tomauno la tiene que aprobar.</div>':'')+'</div>';
+  var bt=[{t:'CANCELAR',v:'no'},{t:'🗑 ELIMINAR PRODUCTO',v:'del',ttl:'Borra este producto y su foto de la galería'}];
+  if(seller&&!pendB)bt.push({t:'DARME DE BAJA',v:'baja',ttl:'Pedir que borren todos tus productos y tu cuenta de vendedor/a (lo aprueba Tomauno)'});
+  bt.push({t:x.state==='VENDIDO'?'VOLVER A DISPONIBLE':'MARCAR VENDIDO',v:'sold',ttl:'Cambia el estado: lo vendido se ve con el cartel VENDIDO'});bt.push({t:'GUARDAR',v:'ok',cls:'red'});
+  var r=await dlg({title:'🛍 PRODUCTO',html:h,x:true,buttons:bt});
   if(!r||r.v==='no')return;var v=function(i){return String(($(i)||{}).value||'').trim()};
-  var d={action:'shopSaveV366',id:S.gallery.id,photoId:String(p.id),name:v('shN'),price:Number(v('shP').replace(/\D/g,''))||0,desc:v('shD'),state:r.v==='sold'?(x.state==='VENDIDO'?'DISPONIBLE':'VENDIDO'):(x.state||'DISPONIBLE')};
-  if(isAdm())d.pin=PIN;else if(S.gallery.shopSolo)d.uploadKey=SHOP.key;else{var me=getMe()||{};d.token=me.token}
-  try{var rs=await post(d);SHOP.map[String(p.id)]=rs.product;refreshCard(p);toast('✓ Guardado',2000)}catch(e){toast(e.message||e,5000)}}
+  var auth={};if(adm)auth.pin=PIN;else if(g.shopSolo)auth.uploadKey=SHOP.key;else auth.token=me.token;
+  try{
+  if(r.v==='del'){
+    if(!await confirmDlg('🗑 ELIMINAR PRODUCTO','Se borra <b>'+esc(x.name||'este producto')+'</b> y su foto de la galería. No se puede deshacer.','SÍ, ELIMINAR'))return;
+    await post(Object.assign({action:'shopDelV372',id:g.id,photoId:String(p.id)},auth));
+    S.photos=S.photos.filter(function(q){return q!==p});delete SHOP.map[String(p.id)];Object.keys(CACHE).forEach(function(k){if(k.indexOf(g.id+'|')===0)delete CACHE[k]});
+    if(isOpen('spViewer'))closeViewer();renderAll();shopStats();toast('🗑 Producto eliminado.',3000);return}
+  if(r.v==='baja'){
+    if(!await confirmDlg('DARME DE BAJA','Vas a pedir que se <b>borren todos tus productos y fotos</b> de esta galería y tu cuenta de vendedor/a.<br><small style="color:#aaa">Tomauno lo revisa y da el OK final.</small>','CONTINUAR'))return;
+    if(!await confirmDlg('ÚLTIMA CONFIRMACIÓN','¿Seguro que querés darte de baja? Cuando Tomauno lo apruebe, <b>todo desaparece</b> y no se puede recuperar.','SÍ, PEDIR MI BAJA'))return;
+    await post({action:'shopBajaAskV372',id:g.id,pid:String(me.pid),token:me.token});(SHOP.bajas=SHOP.bajas||[]).push(String(me.pid));toast('⏳ Pedido enviado. Tomauno lo revisa y te confirma.',5000);return}
+  if(seller){var w=v('shW'),ig=v('shI');if(w.replace(/\D/g,'').length<8){toast('Poné un WhatsApp válido (con característica).',4500);return}
+    if(w.replace(/\D/g,'')!==String(sl.wa||'').replace(/\D/g,'')||igOf(ig)!==igOf(sl.ig||'')){var cr=await post({action:'shopContactV372',id:g.id,pid:String(me.pid),token:me.token,wa:w,ig:ig});SHOP.sellers[String(me.pid)]=Object.assign({},sl,{wa:cr.wa,ig:cr.ig});S.photos.forEach(function(q){if(String(q.photographerId)===String(me.pid)){q.whatsapp=cr.wa;q.instagram=cr.ig}})}}
+  var d=Object.assign({action:'shopSaveV366',id:g.id,photoId:String(p.id),name:v('shN'),price:Number(v('shP').replace(/\D/g,''))||0,desc:v('shD'),state:r.v==='sold'?(x.state==='VENDIDO'?'DISPONIBLE':'VENDIDO'):(x.state||'DISPONIBLE')},auth);
+  var rs=await post(d);SHOP.map[String(p.id)]=rs.product;renderAll();shopStats();toast('✓ Guardado',2000)}catch(e){toast(e.message||e,5000)}}
 async function shopUnlock(){
   var r=await dlg({title:'🔑 SOY EL VENDEDOR/A',html:'<p style="margin:0 0 8px;font-size:13px;line-height:1.45">Escribí la clave de subida de esta galería para poner nombre, precio y estado a tus productos.</p><input id="shK" class="sp-in" maxlength="40" autocomplete="off" placeholder="Clave de subida" style="width:100%">',buttons:[{t:'CANCELAR',v:'no'},{t:'ENTRAR',v:'ok',cls:'red'}]});
   if(!r||r.v!=='ok')return;var k=String(($('shK')||{}).value||'').trim();if(!k)return;
@@ -21909,7 +22045,7 @@ function renderAdminList(){
     var v=Number(g.views||0);var _nv=['upl','cast','rm','msg','cmp'].reduce(function(n,k){return n+pendCount((AL.cur&&AL.cur[g.id])||g,k)},0);if(_nv)keys='<span class="sp-key" title="Novedades que todavía no viste">🔔 <b>'+_nv+' novedad'+(_nv===1?'':'es')+'</b></span>'+keys;
     return '<div class="sp-aitem'+(A.sel===g.id?' sel':'')+(g.visible?'':' off')+'" data-gid="'+esc(g.id)+'"><span class="sp-grab" title="Agarrá y arrastrá para cambiar el orden de las galerías">⠿</span><button type="button" class="sp-gtop" data-a="top" title="Mandar esta galería al principio de la lista (y de la portada)">⤒</button>'+(cv?'<img alt=""'+(g.coverRot?' style="transform:rotate('+g.coverRot+'deg)"':'')+' src="'+esc(cv)+'">':'<div class="nocov">📸</div>')
       +'<div class="inf"><b>'+esc(g.name||'')+'</b>'+(g.visible?'':'<span class="sp-offtag">OCULTA</span>')+'<div class="meta">'+Number(g.photoCount||0)+' fotos · '+esc(g.storageText||'')+' · 👁 '+v+' visita'+(v===1?'':'s')+'</div>'
-      +'<div class="meta">'+(g.isPublic?'PÚBLICA':'PRIVADA')+' · '+(g.visible?'VISIBLE':'OCULTA')+(g.contest?' · CONCURSO'+(g.resultsRevealed?' (REVELADO)':''):'')+' · '+(g.uploadEnabled===false?'Subidas cerradas':'Subidas habilitadas'+(g.photoApproval?' (con aprobación)':''))+'</div>'
+      +'<div class="meta">'+(g.isPublic?'PÚBLICA':'PRIVADA')+' · '+(g.visible?'VISIBLE':'OCULTA')+(g.shopMode?' · VENTA':'')+(g.contest?' · CONCURSO'+(g.resultsRevealed?' (REVELADO)':''):'')+' · '+(g.uploadEnabled===false?'Subidas cerradas':'Subidas habilitadas'+(g.photoApproval?' (con aprobación)':''))+'</div>'
       +'<div class="keys">'+keys+'</div></div>'
       +'<div class="acts"><button type="button" class="sp-btn sm" data-a="view">👁 VER</button><button type="button" class="sp-btn sm" data-a="upload">⬆ SUBIR</button><button type="button" class="sp-btn sm" data-a="drive">📁 DRIVE</button><button type="button" class="sp-btn sm" data-a="copy">🔗 INVITAR / QR</button>'+(g.modelsMode?'<button type="button" class="sp-btn sm red" data-a="casts" title="Crear y administrar los castings de esta galería">🎬 CASTINGS'+(g.activeCastings?' ('+g.activeCastings+')':'')+'</button>':'')+''
       +'<button type="button" class="sp-btn sm" data-a="vis">'+(g.visible?'🙈 OCULTAR':'👁 MOSTRAR')+'</button><button type="button" class="sp-btn sm" data-a="cfg">⚙ CONFIG.</button><button type="button" class="sp-btn sm" data-a="cpcfg" title="Copiar toda la configuración de esta galería para pegarla en otra nueva">📑 COPIAR CONFIG.</button><button type="button" class="sp-btn sm danger" data-a="dups" title="Buscar fotos repetidas en esta galería">🔍 DUPLICADAS</button><button type="button" class="sp-btn sm danger" data-a="del" title="Eliminar galería">🗑</button></div></div>';
@@ -22207,7 +22343,7 @@ function openUpload(g,opts){
   var needKey=isAdm()?!!g.uploadKey:!!g.uploadKeyRequired,kl=$('spuLblKey');
   if(kl)kl.style.display=needKey?'':'none';
   if(isAdm()&&g.uploadKey)$('spuKey').value=g.uploadKey;
-  $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models||g.shopMode)?'none':'';try{var _fl=$('spuLblFiles').querySelector('label');if(_fl)_fl.textContent=g.shopMode?'📷 ELEGIR PRODUCTOS':'📷 ELEGIR FOTOGRAFÍAS'}catch(e){}
+  $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models||g.shopMode)?'none':'';try{var _fl=$('spuLblFiles').querySelector('label');if(_fl)_fl.textContent=g.shopMode?'📷 CARGAR FOTOS':'📷 ELEGIR FOTOGRAFÍAS'}catch(e){}
   if(models)agLoad();try{var _wl=$('spuLblWa');if(_wl&&_wl.firstChild)_wl.firstChild.nodeValue=(models&&!isAdm())?'WhatsApp ':((S.gallery&&S.gallery.shopMode&&!S.gallery.shopSolo&&!isAdm())?'WhatsApp de ventas (lo ven quienes quieran comprarte) ':'WhatsApp (opcional)');var _il=$('spuLblIg');if(_il&&_il.firstChild)_il.firstChild.nodeValue='Instagram'}catch(e){}
   $('spuModel').style.display=models?'':'none';$('spuQuick').style.display=quick?'':'none';$('spuLblFiles').style.display=(quick||U.dataOnly)?'none':'';$('spuGo').style.display=quick?'none':'';
   $('spuTitle').textContent=U.dataOnly?'MIS DATOS':models?'COMPLETÁ TUS DATOS':(quick?'SUBIR FOTOS':(g.shopMode?'SUBIR PRODUCTOS':'SUBIR FOTOGRAFÍAS'));
@@ -22283,7 +22419,7 @@ function renderPrep(){
     var off=x.dup&&!x.keep,r=x.rot||0;
     return '<div class="sp-pth'+(off?' off':'')+(S.gallery&&S.gallery.shopMode?' sh':'')+'" data-i="'+i+'"><img alt="" src="'+x.data+'" style="transform:rotate('+r+'deg)'+((r/90)%2?' scale(.72)':'')+'">'
       +(x.dup?'<span class="dupt">'+(off&&/antes/.test(x.dupNote||'')?'YA ESTABA SUBIDA':'REPETIDA')+'</span>':'')
-      +(S.gallery&&S.gallery.shopMode?'<div class="spsh"><input type="text" maxlength="80" placeholder="Nombre del producto" data-sn="'+i+'" value="'+esc(x.shopName||'')+'"><input type="text" inputmode="numeric" maxlength="9" placeholder="Precio $" data-spr="'+i+'" value="'+esc(x.shopPrice||'')+'"></div>':'')+'<div class="pb"><button type="button" data-up="rot" title="Girar la foto" aria-label="Girar">↻</button>'+(x.dup?'<button type="button" data-up="keep" title="'+(off?'Subirla igual':'Omitirla')+'">'+(off?'＋':'−')+'</button>':'')+'<button type="button" data-up="rm" title="Quitar de la lista" aria-label="Quitar">✕</button></div></div>';
+      +(S.gallery&&S.gallery.shopMode?'<div class="spsh"><input type="text" maxlength="80" placeholder="Nombre del producto" data-sn="'+i+'" value="'+esc(x.shopName||'')+'"><input type="text" inputmode="numeric" maxlength="9" placeholder="Precio $" data-spr="'+i+'" value="'+esc(x.shopPrice||'')+'"><input type="text" maxlength="300" placeholder="Descripción: talle, color, medidas…" data-sd="'+i+'" value="'+esc(x.shopDesc||'')+'" class="wd"></div>':'')+'<div class="pb"><button type="button" data-up="rot" title="Girar la foto" aria-label="Girar">↻</button>'+(x.dup?'<button type="button" data-up="keep" title="'+(off?'Subirla igual':'Omitirla')+'">'+(off?'＋':'−')+'</button>':'')+'<button type="button" data-up="rm" title="Quitar de la lista" aria-label="Quitar">✕</button></div></div>';
   }).join('')+'</div>'+(U.prepared.some(function(x){return x.dup})?'<div class="sp-muted" style="margin-top:6px">Las repetidas no se vuelven a subir (salvo que toques ＋).</div>':'');
 }
 function prepAct(e){
@@ -22326,7 +22462,7 @@ async function startUpload(){
       try{
         var data=x.data,mime=x.mime;if((x.rot||0)%360){data=await rotateData(x,maxB);mime='image/jpeg'}
         var up=await post({action:'uploadSpecialPhoto',galleryId:g.id,uploadKey:$('spuKey').value.trim(),photographerId:reg.photographer.id,fileName:x.file.name,mimeType:mime,imageData:data,fp:x.fp||'',pin:isAdm()?PIN:''});done++;
-        if(g.shopMode&&up&&up.id&&(x.shopName||x.shopPrice)){try{var sd={action:'shopSaveV366',id:g.id,photoId:String(up.id),name:x.shopName||'',price:Number(String(x.shopPrice||'').replace(/\D/g,''))||0};if(isAdm())sd.pin=PIN;else if(g.shopSolo)sd.uploadKey=$('spuKey').value.trim();else sd.token=reg.photographer.token;await post(sd)}catch(e){}}}
+        if(g.shopMode&&up&&up.id&&(x.shopName||x.shopPrice||x.shopDesc)){try{var sd={action:'shopSaveV366',id:g.id,photoId:String(up.id),name:x.shopName||'',desc:x.shopDesc||'',price:Number(String(x.shopPrice||'').replace(/\D/g,''))||0};if(isAdm())sd.pin=PIN;else if(g.shopSolo)sd.uploadKey=$('spuKey').value.trim();else sd.token=reg.photographer.token;try{await post(sd)}catch(e1){await new Promise(function(r){setTimeout(r,1200)});await post(sd)}}catch(e){fail.push((x.file.name||'foto')+': subió, pero no se pudo guardar nombre y precio ('+(e.message||e)+'). Editalo con ✏ EDITAR.')}}}
       catch(e){fail.push(x.file.name+': '+(e.message||e));if(/clave|límite|permite/i.test(String(e.message)))break}
       $('spuProg').style.width=Math.round((i+1)/queue.length*100)+'%';
     }
@@ -22494,7 +22630,7 @@ if(a==='qual'){var m0=p.model||{};qEditModel(p.photographerId,String(p.author||'
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement&&S.play)stopPlay()})});
   $('spcCredits').addEventListener('input',credCnt);
   $('spConfig').addEventListener('change',cfgRules);
-  $('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);$('spuList').addEventListener('input',function(e){var t=e.target,U=A.upl;if(t.dataset.sn!==undefined&&U.prepared[t.dataset.sn])U.prepared[t.dataset.sn].shopName=t.value;else if(t.dataset.spr!==undefined&&U.prepared[t.dataset.spr])U.prepared[t.dataset.spr].shopPrice=t.value.replace(/\D/g,'')});
+  $('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);$('spuList').addEventListener('input',function(e){var t=e.target,U=A.upl;if(t.dataset.sn!==undefined&&U.prepared[t.dataset.sn])U.prepared[t.dataset.sn].shopName=t.value;else if(t.dataset.spr!==undefined&&U.prepared[t.dataset.spr])U.prepared[t.dataset.spr].shopPrice=t.value.replace(/\D/g,'');else if(t.dataset.sd!==undefined&&U.prepared[t.dataset.sd])U.prepared[t.dataset.sd].shopDesc=t.value});
   document.addEventListener('keydown',function(e){
     var top=layers[layers.length-1];if(!top)return;
     if(e.key==='Enter'&&top==='spDialog'&&dlgPrimary&&e.target&&e.target.id==='spDlgI'){e.preventDefault();dlgPrimary.click();return}
@@ -22589,6 +22725,7 @@ function handleAct(a,el,e){
     case 'pplclose':closeLayer('spPeople');break;
     case 'shopkey':shopUnlock();break;
     case 'shoprep':shopReport();break;
+    case 'shopshare':copyText(linkFor(S.gallery));toast('🔗 Link copiado. Pasáselo a tus compradores.',3500);break;
     case 'agenda':openAgenda();break;
     case 'tickets':openTickets();break;
     case 'dir':openDir();break;
@@ -22729,6 +22866,7 @@ function init(){
 }
 try{ctBind()}catch(e){}
 try{if(typeof window.luxAlert==='function'&&!window.__luxDd){var _lx=window.luxAlert,_ll={};window.__luxDd=1;window.luxAlert=function(t,m){var k=String(t)+'|'+String(m),n=Date.now();if(_ll[k]&&n-_ll[k]<4000)return;_ll[k]=n;return _lx.apply(this,arguments)}}}catch(e){}
+window.tkOpenList=function(){var m=document.getElementById('ticketModal');if(m)m.style.display='none';if(!document.getElementById('tkBox'))openTickets(true)};
 window.tomaunoSpecial={openPros:function(o){return openPros(o)},openCmpPanel:function(){return openCmpPanel()},cmpOwn:function(){return myComposite('',cmpOwnBase())},openPrac:function(i){return openPrac(i)},openEntrena:function(){return openEntrena()},openFaq:function(i){return openFaq(i)},openPrints:function(g){return openPrints(g)},openProsPublic:function(i){return openProsPublic(i)},closeForOrders:function(){try{if(!document.getElementById('spGallery')&&!document.getElementById('spAdmin'))return;S.fromAdmin=false;closeGallery();closeLayer('spAdmin')}catch(e){}},openProDataForm:function(a,b,c){return openProDataForm(a,b,c)},pollAlerts:function(){return pollAlerts()},openMsgInbox:function(g){return openMsgInbox(g)},crText:function(d,t){return crText(d,t)},crPdf:function(d,t){return crPdf(d,t)},renderGrid:function(){return renderGrid()},cpvOpen:function(l,p){return cpvOpen(l,p)},_ct:function(){return CT},openCatalog:function(){return openCatalog()},ctHtml:function(o){return ctHtml(o)},cmp:function(){return CMP},_S:function(){return S},_openMark:function(p){return openMark(p)},svParse:function(t){return svParse(t)},openCmpUse:function(){return openCmpUse()},openReviewForm:openReviewForm,renderCastStrip:renderCastStrip,openUpload:openUpload,cfgCopy:cfgCopy,cfgPaste:cfgPaste,openConfig:openConfig,openCastAdm:openCastAdm,openCastingLink:openCastingLink,al:AL,cast:CAST,openGallery:openGallery,openAdmin:openAdmin,state:S,admin:A,pollAlerts:pollAlerts,refreshHome:refreshHome,st:ST,syncEntry:syncEntry,openInbox:openInbox,castPostList:castPostList,castConvText:castConvText,castSelPhonesText:castSelPhonesText};
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pollAlerts()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
