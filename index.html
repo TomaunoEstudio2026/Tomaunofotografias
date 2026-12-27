@@ -14021,7 +14021,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V381</div>
+<div id="v110Version">TOMAUNO FOTOS · V382</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -17139,7 +17139,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V381';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V382';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17148,7 +17148,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=370,SRV={v:null,warned:false};
+var SRV_MIN=371,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -22545,6 +22545,7 @@ async function startUpload(){
     if(U.applyTo&&done>0){var me3=getMe();if(me3){try{await post({action:'applyToCasting',castingId:U.applyTo,pid:me3.pid,token:me3.token});toast('✓ Fotos cargadas y quedaste postulada al casting.',5000);loadCastings()}catch(e3){toast(e3.message||e3)}}U.applyTo=''}
     if(fail.length)toast('⚠ '+fail[0].slice(0,140),7000);st.textContent=fail.length?'✓ '+done+' cargadas. No se pudieron cargar: '+fail.join(' · '):'✓ Se subieron '+done+' fotografía'+(done===1?'':'s')+(omit?' ('+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s')+')':'')+(U.quick?'. ¡Gracias! Podés subir más.':'. No hace falta volver a subirlas.');if(done&&!fail.length)toast('✓ Se subieron '+done+' foto'+(done===1?'':'s')+(omit?' · '+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s'):''),5000);if(!done&&omit&&!fail.length)st.textContent='Todas las fotos elegidas ya estaban subidas: no se subió ninguna de nuevo.';
     if(done){
+      if(!isAdm()&&reg&&reg.photographer&&reg.photographer.token){post({action:'ntfyUploadDoneV382',silent:true,galleryId:g.id,pid:reg.photographer.id,token:reg.photographer.token,count:done}).catch(function(){})}
       if(S.gallery&&S.gallery.id===g.id&&isOpen('spGallery')){loadPhotos().catch(function(){});if(g.shopMode)shopLoad()}
       loadAdminList(true);refreshHome();delete CACHE[ckey(g.id)];
       if(g.shopMode&&g.shopApprove&&!isAdm()){shopLoad().then(function(){var me9=getMe(),s9=me9?((SHOP.sellers||{})[String(me9.pid)]||{}).st:'';if(s9==='PENDIENTE')$('spuStatus').textContent='✓ Listo. Tus productos ya figuran en la galería y se mostrarán como “Próximamente”: cuando se verifique tu perfil se publican.'})}
