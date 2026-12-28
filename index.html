@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 393</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14021,7 +14021,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V392</div>
+<div id="v110Version">TOMAUNO FOTOS · V393</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16814,6 +16814,9 @@ body:has(#spViewer.open) #spPendTab{display:none}
 
 /* V391 */
 .px-hr{border:0;border-top:1px solid #3a3a3a;margin:14px 0 8px}.px-vis{margin-top:12px;border:1px solid #2a2a2a;border-radius:10px;padding:8px 10px}.px-vis summary{cursor:pointer;font:800 13px Montserrat,Arial;color:#ddd}.px-vis summary small{font-weight:600;color:#888}.px-vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:5px 0;border-top:1px solid #222;font-size:13px}.px-vrow .px-nota{margin:0}
+
+/* V393 */
+.gn-g{margin:8px 0}.gn-g>b{display:block;font:800 11px Montserrat,Arial;color:#999;margin-bottom:4px;letter-spacing:.5px}.gn-o{display:inline-flex;align-items:center;gap:5px;margin:3px 12px 3px 0;font:600 13px Montserrat,Arial;color:#eee;cursor:pointer}.gn-o input{width:14px;height:14px;margin:0;accent-color:#ff0000}.gn-o.off{opacity:.32;cursor:not-allowed}.gn-o.gn-b{display:flex;margin:6px 0}.gn-o.gn-b small{display:block;font-weight:500;color:#999}.gn-r{margin-top:8px;font:600 12px Montserrat,Arial;color:#bbb}.gn-r b{color:#fff}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17173,7 +17176,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V392';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V393';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -20183,6 +20186,7 @@ async function requestRemoval(){
   if(!ok)return;
   try{var r=await post({action:'requestSpecialRemoval',galleryId:g.id,pid:me.pid,token:me.token});toast(r.already?'Ya habías hecho este pedido: Tomauno lo está revisando.':'✓ Pedido enviado. Tomauno lo va a atender.',5500)}catch(e){toast(e.message||e)}
 }
+function proGoPhotos(pid){var v=CAST.view,m=v&&v.models.filter(function(x){return x.pid===String(pid)})[0];if(!v)return;['spCastPro','spCast','spLb'].forEach(closeLayer);S.castBack={kind:'pro',title:v.casting.title};showBackBar();S.q='';S.pidSet=m?[String(m.pid)]:null;var si=$('spSearch');if(si)si.value='';renderGrid();var sc=$('spGallery');if(sc)sc.scrollTop=0}
 function pLock(){return !!(S.castBack&&S.castBack.kind==='pro'&&CAST.pro&&!isAdm())}
 function showBackBar(){var b=$('spCastBack');if(!b||!S.castBack)return;$('spCastBackT').textContent=S.castBack.title;b.style.display='block'}
 function hideBackBar(){var _nw=(S.flt==='new');if(_nw)S.flt='';if(S.pidSet||_nw){S.pidSet=null;try{renderFlt();renderGrid()}catch(e){}}S.castBack=null;var b=$('spCastBack');if(b)b.style.display='none'}
@@ -21392,7 +21396,7 @@ async function proClick(e){
   var b=e.target.closest('[data-pa]');if(!b)return;var card=b.closest('[data-pid]'),pid=card&&card.dataset.pid,a=b.dataset.pa;
   if(a==='pick')return proPick(pid);if(a==='unpick')return proUnpick(pid);
   if(a==='zoom'){lbOpenPro(pid);return}
-    if(a==='view'){var m=CAST.view.models.filter(function(x){return x.pid===pid})[0];closeLayer('spCastPro');S.castBack={kind:'pro',title:CAST.view.casting.title};showBackBar();S.q='';S.pidSet=m?[String(m.pid)]:null;var si=$('spSearch');if(si)si.value='';renderGrid();var sc=$('spGallery');if(sc)sc.scrollTop=0}
+    if(a==='view')proGoPhotos(pid)
 }
 /* ----- panel del administrador ----- */
 async function openCastAdm(cid){hideBackBar();CAST.panel={cid:cid,tab:(CAST.panel&&CAST.panel.cid===cid)?CAST.panel.tab:'post',data:null};$('spCastAdmBody').innerHTML='<div class="sp-state"><span class="sp-hg">⌛</span><br>Cargando…</div>';$('spCadmTabs').innerHTML='';openLayer('spCastAdm');await loadCastAdm();startCastPoll()}
@@ -21637,7 +21641,36 @@ function castSelPhonesText(d){
 }
 function nmBtns(a){return '<button type="button" class="sp-btn sm" data-cb="note" title="Nota interna: solo la ves vos">📝 NOTA'+(a.note?' ●':'')+'</button><button type="button" class="sp-btn sm" data-cb="msg" title="Mensajes con la modelo">💬 MENSAJE'+(a.unread?' <b>('+a.unread+')</b>':'')+'</button>'}
 function castTh(pid){var ph=castPhoto(pid);return ph?'<img class="sp-th" alt="" loading="lazy" data-cb="zoom" title="'+(ph.hidden?'Foto oculta al público · ':ph.pending?'Foto pendiente de aprobar · ':'')+'Tocá para verla grande" src="'+esc(thumb(ph,300))+'">':'<div class="sp-th nof" title="'+esc(castNoPhotoTip(pid))+'">👤</div>'}
-function selTools(){return '<div class="sp-row sp-seltools"><button type="button" class="sp-btn red sm" data-cb="selcopy">✅ ELEGIDAS (grupo)</button><button type="button" class="sp-btn sm" data-cb="selcopyig">✅ ELEGIDAS + INSTAGRAM</button><button type="button" class="sp-btn sm" data-cb="selphone">📞 ELEGIDAS CON TELÉFONOS</button><button type="button" class="sp-btn sm" data-cb="pdfselt">📄 PDF ELEGIDAS (con teléfonos)</button><button type="button" class="sp-btn red sm" data-cb="pdfselpro">📄 ELEGIDAS CON FOTOS + PROFESIONAL</button><button type="button" class="sp-btn sm" data-cb="notall">📲 AVISAR A TODAS (de a una)</button></div>'}
+/* informes del casting: un solo cuadro que llama a los informes de siempre */
+var GEN_MAP={'sel|txt|':'selcopy','sel|txt|ig':'selcopyig','sel|txt|tel':'selphone','sel|txt|pro':'wa','sel|pdf|tel':'pdfselt','sel|pdfph|':'pdfsel','sel|pdfph|tel':'pdfselft','sel|pdfph|pro':'pdfselpro','sel|xls|':'csv','post|txt|':'copy','post|pdf|':'pdf0','post|pdf|tel':'pdf','post|pdfph|':'pdfph','post|xls|':'csv'};
+var GEN_NAME={selcopy:'✅ Elegidas para el grupo',selcopyig:'✅ Elegidas + Instagram (con las cuentas a etiquetar)',selphone:'📞 Elegidas con teléfonos (uso interno)',wa:'💬 Lista para el grupo, por profesional',pdfselt:'📄 PDF de elegidas con teléfonos',pdfsel:'📄 PDF con fotos de las elegidas',pdfselft:'📄 Elegidas con fotos y teléfonos',pdfselpro:'📄 Elegidas con fotos + profesional',csv:'⬇ Excel con todas',copy:'📋 Lista completa',pdf:'📄 PDF con teléfonos',pdf0:'📄 PDF sin teléfonos',pdfph:'📄 PDF con fotos de las postuladas'};
+function castRun(a){return cadmClick({target:{closest:function(){return {dataset:{cb:a},closest:function(){return null}}}}})}
+function genOk(w,f,x){return !!GEN_MAP[w+'|'+f+'|'+x]}
+async function openGen(w0){
+  var st={w:w0||'sel',f:'txt',x:''};
+  try{var sv=JSON.parse(localStorage.getItem('TOMAUNO_SP_GEN')||'null');if(sv){if(sv.f)st.f=sv.f;if(!w0&&sv.w)st.w=sv.w;if(sv.x!==undefined)st.x=sv.x}}catch(e){}
+  function fix(){if(genOk(st.w,st.f,st.x))return;['','tel','ig','pro'].some(function(x){if(genOk(st.w,st.f,x)){st.x=x;return true}})}
+  function opt(n,v,t,on,off){return '<label class="gn-o'+(off?' off':'')+'"><input type="radio" name="'+n+'" value="'+v+'"'+(on?' checked':'')+(off?' disabled':'')+'> '+t+'</label>'}
+  function paint(){fix();var key=GEN_MAP[st.w+'|'+st.f+'|'+st.x];
+    $('genBox').innerHTML='<div class="gn-g"><b>¿DE QUIÉNES?</b>'+opt('gw','sel','Elegidas',st.w==='sel')+opt('gw','post','Postuladas',st.w==='post')+'</div>'
+     +'<div class="gn-g"><b>¿EN QUÉ FORMATO?</b>'+opt('gf','txt','Texto para copiar',st.f==='txt')+opt('gf','pdf','PDF',st.f==='pdf')+opt('gf','pdfph','PDF con fotos',st.f==='pdfph')+opt('gf','xls','Excel',st.f==='xls')+'</div>'
+     +'<div class="gn-g"><b>AGREGAR</b>'+opt('gx','','Nada más',st.x==='')+opt('gx','tel','Teléfonos',st.x==='tel',!genOk(st.w,st.f,'tel'))+opt('gx','ig','Instagram',st.x==='ig',!genOk(st.w,st.f,'ig'))+opt('gx','pro','Profesional que la eligió',st.x==='pro',!genOk(st.w,st.f,'pro'))+(genOk(st.w,st.f,'')?'':'')+'</div>'
+     +'<div class="gn-r">Se genera: <b>'+esc(GEN_NAME[key]||'')+'</b></div>'}
+  var pr=dlg({title:'📄 GENERAR INFORME',html:'<div id="genBox"></div>',buttons:[{t:'CERRAR',v:'no'},{t:'GENERAR',v:'ok',cls:'red'}]});
+  var bx=$('spDlgB');paint();
+  bx.onchange=function(e){var t=e.target;if(t.name==='gw')st.w=t.value;else if(t.name==='gf')st.f=t.value;else if(t.name==='gx')st.x=t.value;paint()};
+  var r=await pr;if(r.v!=='ok')return;
+  try{localStorage.setItem('TOMAUNO_SP_GEN',JSON.stringify(st))}catch(e){}
+  await castRun(GEN_MAP[st.w+'|'+st.f+'|'+st.x]);
+}
+var SHARE_OPTS=[['conv','📣 Convocatoria para modelos','texto para pegar en grupos o historias'],['flyer','🖼 Flyer','imagen para historias o post'],['qr','▦ QR del casting','para imprimir o mostrar'],['invite','📨 Invitación para profesionales','texto con link y clave'],['cover','🖼 Portada','la foto de presentación del casting']];
+async function castShareDlg(){
+  var cur='conv';try{cur=localStorage.getItem('TOMAUNO_SP_SHR')||'conv'}catch(e){}
+  var pr=dlg({title:'📣 COMPARTIR EL CASTING',html:'<div class="gn-g">'+SHARE_OPTS.map(function(o){return '<label class="gn-o gn-b"><input type="radio" name="sh" value="'+o[0]+'"'+(o[0]===cur?' checked':'')+'> <span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></label>'}).join('')+'</div>',buttons:[{t:'CERRAR',v:'no'},{t:'HACER',v:'ok',cls:'red'}]});
+  var bx=$('spDlgB');bx.onchange=function(e){if(e.target.name==='sh')cur=e.target.value};
+  var r=await pr;if(r.v!=='ok')return;try{localStorage.setItem('TOMAUNO_SP_SHR',cur)}catch(e){}await castRun(cur);
+}
+function selTools(){return '<div class="sp-row sp-seltools"><button type="button" class="sp-btn red sm" data-cb="gen" data-w="sel" title="Informes de las elegidas: texto, PDF, con fotos, con teléfonos…">📄 GENERAR INFORME</button><button type="button" class="sp-btn sm" data-cb="notall">📲 AVISAR A TODAS (de a una)</button></div>'}
 function castOnly(kind){
   var P=CAST.panel,d=P.data,ids=kind==='sel'?d.selections.map(function(x){return x.pid}):d.applicants.filter(function(a){return a.state==='POSTULADA'}).map(function(a){return a.pid});
   if(!ids.length){toast('No hay modelos para mostrar.');return}
@@ -21727,7 +21760,7 @@ function renderCastAdm(){
       h+='<div class="sp-irow'+(x.double?' dbl':'')+'"><div class="rw" data-pid="'+esc(x.pid)+'">'+castTh(x.pid)+'<div class="rb"><div class="who"><b><span class="sp-num">#'+selNo(d,x.pid)+'</span> '+esc(x.name)+'</b>'+wkBadge(x)+(x.double?' <span class="sp-badge dbl">⚠ DOBLE SELECCIÓN</span>':'')+'<small>Elegida por: <b>'+esc(x.pros.map(function(p){return p.name}).join(' + '))+'</b></small><small>'+(wn?'<a href="https://wa.me/'+wn+'" target="_blank" rel="noopener">📞 '+esc(x.whatsapp)+'</a>':'')+(x.instagram?' · <a href="'+igLink(x.instagram)+'" target="_blank" rel="noopener">'+esc(x.instagram)+'</a>':'')+'</small></div><div class="acts" data-pid="'+esc(x.pid)+'"><button type="button" class="sp-btn sm" data-cb="view">👁 VER FOTOS</button>'+'<button type="button" class="sp-btn sm" data-cb="assign" title="Pasarla a otro profesional o sumarla a otro">👔 ASIGNAR</button><button type="button" class="sp-btn sm danger" data-cb="unsel">🚫 QUITAR</button>'+notifyIcons({whatsapp:x.whatsapp,notified:ap.notified})+'</div></div></div></div>'});
   }else{
     h+='<div class="sp-ccard">'+covHtml(c.coverUrl)+(c.date?'<div class="ln">📅 '+esc(c.date)+'</div>':'')+(c.place?'<div class="ln">📍 '+(c.mapsUrl?'<a href="'+esc(c.mapsUrl)+'" target="_blank" rel="noopener">'+esc(c.place)+' <small>· ver mapa</small></a>':esc(c.place))+'</div>':'')+(c.group?'<div class="ln">👥 <a href="'+esc(c.group)+'" target="_blank" rel="noopener">Abrir grupo de WhatsApp</a></div>':'<div class="ln sp-muted">👥 Sin grupo de WhatsApp cargado (agregalo en ✏️ EDITAR)</div>')+'<div class="ln">🔑 Clave de profesionales: <b>'+esc(c.key)+'</b></div></div>'
-      +'<div class="sp-row cb-row" style="margin-top:8px"><button type="button" class="sp-btn red" data-cb="conv">📣 CONVOCATORIA PARA MODELOS</button><button type="button" class="sp-btn" data-cb="flyer">🖼 FLYER (HISTORIAS / POST)</button><button type="button" class="sp-btn" data-cb="qr">▦ QR DEL CASTING</button><button type="button" class="sp-btn" data-cb="invite">📨 INVITACIÓN PARA PROFESIONALES</button><button type="button" class="sp-btn" data-cb="wa">💬 LISTA PARA EL GRUPO DE WHATSAPP</button><button type="button" class="sp-btn" data-cb="copy">📋 LISTA COMPLETA</button><button type="button" class="sp-btn" data-cb="selcopy">✅ ELEGIDAS PARA EL GRUPO</button><button type="button" class="sp-btn" data-cb="selcopyig">✅ ELEGIDAS + INSTAGRAM</button><button type="button" class="sp-btn" data-cb="selphone">📞 ELEGIDAS CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdf">📄 PDF CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdf0">📄 PDF SIN TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdfph">📄 PDF CON FOTOS · POSTULADAS</button><button type="button" class="sp-btn" data-cb="pdfsel">📄 PDF CON FOTOS · ELEGIDAS</button><button type="button" class="sp-btn" data-cb="pdfselt">📄 SOLO ELEGIDAS · CON TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdfselft">📄 ELEGIDAS CON FOTOS Y TELÉFONOS</button><button type="button" class="sp-btn" data-cb="pdfselpro">📄 ELEGIDAS CON FOTOS + PROFESIONAL</button><button type="button" class="sp-btn" data-cb="cover">🖼 PORTADA</button><button type="button" class="sp-btn" data-cb="csv">⬇ EXCEL</button></div>';
+      +'<div class="sp-row cb-row" style="margin-top:8px"><button type="button" class="sp-btn red" data-cb="gen" title="Elegís de quiénes, en qué formato y qué agregar (teléfonos, Instagram, profesional)">📄 GENERAR INFORME</button><button type="button" class="sp-btn" data-cb="cshare" title="Convocatoria, flyer, QR, invitación para profesionales y portada">📣 COMPARTIR</button></div>';
   }
   $('spCastAdmBody').innerHTML=h;
 }
@@ -21755,6 +21788,8 @@ async function cadmClick(e){
   try{
     if(/^(tmadd|tmedit|tmdel|crcopy|crpdf|dlink|plink|rvlink)$/.test(a)){await teamAct(a,b,d,P);return}
     if(a==='tab'){P.tab=b.dataset.t;renderCastAdm();return}
+    if(a==='gen'){openGen(b.dataset.w||'');return}
+    if(a==='cshare'){castShareDlg();return}
     if(a==='note'||a==='msg'){var ap=(d.applicants||[]).filter(function(x){return x.pid===pid})[0];if(!ap)return;var gid0=(d.casting&&d.casting.galleryId)||(S.gallery&&S.gallery.id);if(a==='note')openNote(gid0,ap);else openMsgThread(gid0,pid,'adm',ap.name,false);return}
     if(a==='copy'){await copyText(castAdmText(d));toast('✓ Lista copiada. Pegala donde necesites.');return}
     if(a==='wa'){await copyText(castWaText(d));toast('✓ Lista para WhatsApp copiada (con emojis y por profesional). Pegala en el grupo.',5000);return}
@@ -22936,7 +22971,7 @@ function handleAct(a,el,e){
     case 'lbclose':closeLayer('spLb');break;
     case 'lbprev':if(el._pd&&Date.now()-el._pd<700)break;lbStep(-1);break;
     case 'lbnext':if(el._pd&&Date.now()-el._pd<700)break;lbStep(1);break;
-    case 'lbview':var _it=LB.list[LB.i];closeLayer('spLb');if(_it){if(LB.src==='pro'){var _m=CAST.view.models.filter(function(x){return x.pid===_it.pid})[0];closeLayer('spCastPro');S.castBack={kind:'pro',title:CAST.view.casting.title};showBackBar();S.q='';S.pidSet=_m?[String(_m.pid)]:null;var _si=$('spSearch');if(_si)_si.value='';renderGrid();$('spGallery').scrollTop=0}else castGoPhotos(_it.pid)}break;
+    case 'lbview':var _it=LB.list[LB.i];closeLayer('spLb');if(_it){if(LB.src==='pro')proGoPhotos(_it.pid);else castGoPhotos(_it.pid)}break;
     case 'lbpick':(async function(){var _i2=LB.list[LB.i];if(!_i2)return;var _mm=CAST.view.models.filter(function(x){return x.pid===_i2.pid})[0];if(_mm&&!_mm.mine){var _okc=await confirmDlg('⭐ ELEGIR MODELO','¿Elegir a <b>'+esc(_i2.name)+'</b> para este casting?','SÍ, ELEGIR');if(!_okc)return}try{if(_mm&&_mm.mine)await proUnpick(_i2.pid);else await proPick(_i2.pid)}catch(e){}lbPaint()})();break;
     case 'cadmclose':closeLayer('spCastAdm');break;
     case 'cproclose':closeLayer('spCastPro');break;
@@ -23103,7 +23138,7 @@ function init(){
 try{ctBind()}catch(e){}
 try{if(typeof window.luxAlert==='function'&&!window.__luxDd){var _lx=window.luxAlert,_ll={};window.__luxDd=1;window.luxAlert=function(t,m){var k=String(t)+'|'+String(m),n=Date.now();if(_ll[k]&&n-_ll[k]<4000)return;_ll[k]=n;return _lx.apply(this,arguments)}}}catch(e){}
 window.tkOpenList=function(){var m=document.getElementById('ticketModal');if(m)m.style.display='none';if(!document.getElementById('tkBox'))openTickets(true)};
-window.tomaunoSpecial={openPros:function(o){return openPros(o)},openMark:function(id){var p=S.photos.filter(function(x){return String(x.id)===String(id)})[0];return p?openMark(p):0},openCmpPanel:function(){return openCmpPanel()},cmpOwn:function(){return myComposite('',cmpOwnBase())},openPrac:function(i){return openPrac(i)},openEntrena:function(){return openEntrena()},openFaq:function(i){return openFaq(i)},openPrints:function(g){return openPrints(g)},openProsPublic:function(i){return openProsPublic(i)},closeForOrders:function(){try{if(!document.getElementById('spGallery')&&!document.getElementById('spAdmin'))return;S.fromAdmin=false;closeGallery();closeLayer('spAdmin')}catch(e){}},openProDataForm:function(a,b,c){return openProDataForm(a,b,c)},pollAlerts:function(){return pollAlerts()},openMsgInbox:function(g){return openMsgInbox(g)},crText:function(d,t){return crText(d,t)},crPdf:function(d,t){return crPdf(d,t)},renderGrid:function(){return renderGrid()},cpvOpen:function(l,p){return cpvOpen(l,p)},_ct:function(){return CT},openCatalog:function(){return openCatalog()},ctHtml:function(o){return ctHtml(o)},cmp:function(){return CMP},_S:function(){return S},_openMark:function(p){return openMark(p)},svParse:function(t){return svParse(t)},openCmpUse:function(){return openCmpUse()},openReviewForm:openReviewForm,renderCastStrip:renderCastStrip,openUpload:openUpload,cfgCopy:cfgCopy,cfgPaste:cfgPaste,openConfig:openConfig,openCastAdm:openCastAdm,openCastingLink:openCastingLink,al:AL,cast:CAST,openGallery:openGallery,openAdmin:openAdmin,state:S,admin:A,pollAlerts:pollAlerts,refreshHome:refreshHome,st:ST,syncEntry:syncEntry,openInbox:openInbox,castPostList:castPostList,castConvText:castConvText,castSelPhonesText:castSelPhonesText};
+window.tomaunoSpecial={castRun:function(a){return castRun(a)},openPros:function(o){return openPros(o)},openMark:function(id){var p=S.photos.filter(function(x){return String(x.id)===String(id)})[0];return p?openMark(p):0},openCmpPanel:function(){return openCmpPanel()},cmpOwn:function(){return myComposite('',cmpOwnBase())},openPrac:function(i){return openPrac(i)},openEntrena:function(){return openEntrena()},openFaq:function(i){return openFaq(i)},openPrints:function(g){return openPrints(g)},openProsPublic:function(i){return openProsPublic(i)},closeForOrders:function(){try{if(!document.getElementById('spGallery')&&!document.getElementById('spAdmin'))return;S.fromAdmin=false;closeGallery();closeLayer('spAdmin')}catch(e){}},openProDataForm:function(a,b,c){return openProDataForm(a,b,c)},pollAlerts:function(){return pollAlerts()},openMsgInbox:function(g){return openMsgInbox(g)},crText:function(d,t){return crText(d,t)},crPdf:function(d,t){return crPdf(d,t)},renderGrid:function(){return renderGrid()},cpvOpen:function(l,p){return cpvOpen(l,p)},_ct:function(){return CT},openCatalog:function(){return openCatalog()},ctHtml:function(o){return ctHtml(o)},cmp:function(){return CMP},_S:function(){return S},_openMark:function(p){return openMark(p)},svParse:function(t){return svParse(t)},openCmpUse:function(){return openCmpUse()},openReviewForm:openReviewForm,renderCastStrip:renderCastStrip,openUpload:openUpload,cfgCopy:cfgCopy,cfgPaste:cfgPaste,openConfig:openConfig,openCastAdm:openCastAdm,openCastingLink:openCastingLink,al:AL,cast:CAST,openGallery:openGallery,openAdmin:openAdmin,state:S,admin:A,pollAlerts:pollAlerts,refreshHome:refreshHome,st:ST,syncEntry:syncEntry,openInbox:openInbox,castPostList:castPostList,castConvText:castConvText,castSelPhonesText:castSelPhonesText};
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pollAlerts()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
