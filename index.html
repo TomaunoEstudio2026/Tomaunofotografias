@@ -14021,7 +14021,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V385</div>
+<div id="v110Version">TOMAUNO FOTOS · V386</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16794,6 +16794,16 @@ body:has(#spViewer.open) #spPendTab{display:none}
 .cl-c{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.cl-c img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#111;display:block}.cl-c small{opacity:.7}
 .nw-tr.bio1{display:block!important;padding:0!important;overflow:visible!important;cursor:default!important}.bio1 .nw-c{width:100%!important;transform:none!important;opacity:1!important}.bio1 .nw-c:hover{transform:none!important}
 @media(max-width:700px){.bio1 .nw-im{aspect-ratio:4/3!important}}
+
+/* V386 · cartel central de subida */
+#spUpOv{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px}
+#spUpOv.on{display:flex}
+#spUpOv .uo-b{position:relative;width:min(420px,94vw);background:#111;border:1px solid #ff0000;border-radius:18px;padding:30px 22px 22px;text-align:center;box-shadow:0 18px 60px #000}
+#spUpOv .uo-i{font-size:44px;line-height:1}#spUpOv .uo-t{font:900 24px Montserrat,Arial;margin:10px 0 12px;color:#fff}
+#spUpOv .uo-bar{height:14px;background:#222;border-radius:9px;overflow:hidden}#spUpOv .uo-bar i{display:block;height:100%;width:0;background:#ff0000;transition:width .3s}
+#spUpOv .uo-s{margin:14px 0 4px;font-size:15px;line-height:1.4;color:#ddd}
+#spUpOv .uo-ok{margin-top:14px;min-width:180px;font-size:15px;padding:12px 20px}
+#spUpOv .uo-x{position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;border:1px solid #444;background:#1b1b1d;color:#aaa;font-size:12px;cursor:pointer;padding:0}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17153,7 +17163,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V385';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V386';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17162,7 +17172,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=374,SRV={v:null,warned:false};
+var SRV_MIN=375,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -22471,14 +22481,14 @@ function openUpload(g,opts){
   $('spuNote').textContent=quick?'':((g.compressOnUpload!==false?'Compresión automática activada.':'Compresión desactivada; se conserva el archivo hasta '+Number(g.maxFileMB||25)+' MB.')+((g.uploadEnabled===false&&isAdm())?' Las subidas están cerradas al público: como administrador podés subir igual.':''));
   var ag=$('spuAgain');if(ag){ag.style.display=(models&&!isAdm())?'':'none';var tx=$('spuAgainTx');if(tx)tx.textContent='¿Ya te registraste antes? Escribí tu WhatsApp y no tenés que completar todo de nuevo.';var aw=$('spuAgainWa');if(aw){aw.value='';aw.parentNode.style.display=''}}
   openLayer('spUpload');setTimeout(function(){$('spuName').focus()},60);
-  if(models&&!isAdm())autoFillMe(g);
+  if((models||g.shopMode)&&!isAdm())autoFillMe(g);
   segPaint();
 }
 /* V259 · modelo que ya se registró: se completan sus datos (por el celular o buscándola por WhatsApp) y solo elige fotos. */
 function fillModelForm(r){
   var m=r.model||{};function V(id,v){var e=$(id);if(e&&v!==undefined&&v!==null&&v!=='')e.value=v}
   V('spuName',r.name);V('spuIg',r.instagram);V('spuWa',r.whatsapp);V('spmAge',m.age);V('spmHeight',m.height);V('spmBust',m.bust);V('spmWaist',m.waist);V('spmHip',m.hip);V('spmLoc',m.locality);V('spmProv',m.province);V('spmTutN',m.tutorName);V('spmTutW',m.tutorWa);cntFill(m.country);agFill(m.agency);V('spmExp',m.experience);V('spmBio',m.bio);V('spmSex',m.sex);
-  var t=$('spuAgainTx');if(t)t.innerHTML='✓ Hola <b>'+esc(r.name||'')+'</b>, ya estás registrado/a. '+(A.upl.dataOnly?'Revisá tus datos y tocá GUARDAR.':'Elegí tus fotos nuevas y tocá SUBIR.');segPaint();
+  var ag0=$('spuAgain');if(ag0)ag0.style.display='';var t=$('spuAgainTx');if(t)t.innerHTML='👋 ¡Hola, <b>'+esc(r.name||'')+'</b>! Ya estás registrado/a. '+(A.upl.dataOnly?'Revisá tus datos y tocá GUARDAR.':(A.upl.g&&A.upl.g.shopMode?'Elegí tus productos y tocá SUBIR.':'Elegí tus fotos nuevas y tocá SUBIR.'))+' <button type="button" class="sp-btn sm" data-act="unme" title="Si no sos esta persona, entrá con otros datos">¿No sos vos?</button>';segPaint();
   var w=$('spuAgainWa');if(w)w.parentNode.style.display='none';
 }
 async function uploadAgain(){
@@ -22508,8 +22518,8 @@ function quickPick(cam){
   var st=$('spuStatus');if($('spuName').value.trim().length<2){st.textContent='Primero escribí tu nombre.';$('spuName').focus();return}
   st.textContent='';(cam?$('spuCam'):$('spuFiles')).click();
 }async function prepareFiles(){
-  var U=A.upl,g=U.g,files=Array.from($('spuFiles').files||[]),list=$('spuList');U.prepared=[];$('spuGo').disabled=true;
-  if(!files.length){list.innerHTML='';return}
+  var U=A.upl,g=U.g,files=Array.from($('spuFiles').files||[]),list=$('spuList');if(!U.prepared)U.prepared=[];var start=U.prepared.length;try{$('spuFiles').value=''}catch(e){}$('spuGo').disabled=true;
+  if(!files.length){renderPrep();$('spuGo').disabled=!U.prepared.length;return}
   var maxBytes=Number(g.maxFileMB||25)*1048576;
   var bad=[];
   for(var i=0;i<files.length;i++){
@@ -22517,14 +22527,26 @@ function quickPick(cam){
     try{U.prepared.push(await compress(files[i],maxBytes,g.compressOnUpload!==false))}catch(e){bad.push(String(e.message||e));continue}
     if((i+1)%4===0&&i+1<files.length){U.prepared.forEach(function(x){if(x.rot===undefined){x.rot=0;x.keep=true}});renderPrep();list.insertAdjacentHTML('afterbegin','<div class="sp-muted">Preparando '+(i+1)+' de '+files.length+'…</div>')}
   }
-  var seen={},_um=upMemGet(U.g&&U.g.id);U.prepared.forEach(function(x){x.fp=x.file.name+'|'+x.file.size+'|'+(x.file.lastModified||0);x.rot=0;x.keep=true;if(_um.indexOf(x.fp)>=0){x.dup=true;x.keep=false;x.dupNote='ya la habías subido antes (desde este celular)'}if(seen[x.fp]){x.dup=true;x.keep=false;x.dupNote='repetida en esta selección'}seen[x.fp]=1});
-  if(!U.prepared.length){list.innerHTML='<div style="color:#ff6875">No se pudo usar ninguna foto:<br>'+bad.map(esc).join('<br>')+'</div>';return}
+  var seen={},_um=upMemGet(U.g&&U.g.id);U.prepared.slice(0,start).forEach(function(x){if(x.fp)seen[x.fp]=1});U.prepared.slice(start).forEach(function(x){x.fp=x.file.name+'|'+x.file.size+'|'+(x.file.lastModified||0);x.rot=0;x.keep=true;if(_um.indexOf(x.fp)>=0){x.dup=true;x.keep=false;x.dupNote='ya la habías subido antes (desde este celular)'}if(seen[x.fp]){x.dup=true;x.keep=false;x.dupNote='repetida en esta selección'}seen[x.fp]=1});
+  if(!U.prepared.length||U.prepared.length===start){if(U.prepared.length){renderPrep();$('spuGo').disabled=false}else list.innerHTML='<div style="color:#ff6875">No se pudo usar ninguna foto:<br>'+bad.map(esc).join('<br>')+'</div>';return}
   $('spuGo').disabled=false;$('spuStatus').textContent=bad.length?'⚠️ Se descartaron '+bad.length+' foto'+(bad.length===1?'':'s')+' dañada'+(bad.length===1?'':'s')+' ('+bad.join(' · ')+'). El resto está listo, tocá SUBIR.':'✓ Archivos listos. Revisá las miniaturas y tocá SUBIR.';
   renderPrep();
   var me0=getMe();if(me0&&!U.quick){try{await dupMark(me0.pid)}catch(e){}}
   if(U.quick&&U.prepared.length)startUpload();
 }
 /* V276 · miniaturas antes de subir: girar (↻), quitar (✕) y aviso de fotos repetidas */
+function upMemDel(gid,fp){try{var l=upMemGet(gid).filter(function(x){return x!==fp});localStorage.setItem('TOMAUNO_UPFP_'+gid,JSON.stringify(l))}catch(e){}}
+function upOv(){var o=$('spUpOv');if(o)return o;o=document.createElement('div');o.id='spUpOv';
+  o.innerHTML='<div class="uo-b" role="alertdialog" aria-live="polite"><button type="button" class="uo-x" title="Cancelar la subida" aria-label="Cancelar la subida">✕</button><div class="uo-i">⏳</div><div class="uo-t"></div><div class="uo-bar"><i></i></div><div class="uo-s"></div><button type="button" class="sp-btn red uo-ok" style="display:none">ACEPTAR</button></div>';
+  document.body.appendChild(o);o.querySelector('.uo-x').onclick=upCancelAsk;o.querySelector('.uo-ok').onclick=function(){upOvHide(!!o._close)};return o}
+function upOvShow(total){var o=upOv();o._close=false;o.classList.add('on');o.querySelector('.uo-i').textContent='⏳';o.querySelector('.uo-t').textContent='Subiendo 1 de '+total;o.querySelector('.uo-bar i').style.width='0';o.querySelector('.uo-bar').style.display='';o.querySelector('.uo-s').textContent='No cierres ni repitas: se están enviando tus fotos.';o.querySelector('.uo-ok').style.display='none';o.querySelector('.uo-x').style.display=''}
+function upOvSet(i,total){var o=upOv();if(A.upl.cancel)return;o.querySelector('.uo-t').textContent='Subiendo '+i+' de '+total}
+function upOvBar(f){var o=upOv();o.querySelector('.uo-bar i').style.width=Math.round(f*100)+'%'}
+function upOvEnd(ico,title,txt,closeAfter){var o=upOv();o._close=!!closeAfter;o.classList.add('on');o.querySelector('.uo-i').textContent=ico;o.querySelector('.uo-t').textContent=title;o.querySelector('.uo-bar').style.display='none';o.querySelector('.uo-s').textContent=txt;o.querySelector('.uo-ok').style.display='';o.querySelector('.uo-x').style.display='none'}
+function upOvHide(close){var o=$('spUpOv');if(o)o.classList.remove('on');if(close&&!(A.upl&&A.upl.quick))closeLayer('spUpload')}
+async function upCancelAsk(){var U=A.upl;if(!U.busy||U.cancel)return;
+  var r=await dlg({title:'¿Cancelar todo el proceso?',html:'<div>Las fotos todavía no terminaron de subirse. Si cancelás, <b>se descarta toda la subida</b> y se borran las que ya llegaron. ¿Querés cancelar todo?</div>',buttons:[{t:'SEGUIR SUBIENDO',v:'no',cls:'red'},{t:'SÍ, CANCELAR TODO',v:'yes'}]});
+  if(r&&r.v==='yes'&&U.busy&&!U.cancel){U.cancel=true;var o=upOv();o.querySelector('.uo-t').textContent='Cancelando…';o.querySelector('.uo-s').textContent='Terminando la foto en curso y borrando lo que ya se subió.';o.querySelector('.uo-x').style.display='none'}}
 function upMemGet(gid){try{return JSON.parse(localStorage.getItem('TOMAUNO_UPFP_'+gid)||'[]')}catch(e){return []}}
 function upMem(gid,fp){try{if(!fp)return;var l=upMemGet(gid);l.push(fp);localStorage.setItem('TOMAUNO_UPFP_'+gid,JSON.stringify(l.slice(-400)))}catch(e){}}
 async function dupMark(pid){
@@ -22584,30 +22606,37 @@ async function startUpload(){
     if(U.dataOnly){st.textContent='✓ Datos guardados.';delete CACHE[ckey(g.id)];loadAdminList(true);if(S.gallery&&S.gallery.id===g.id&&isOpen('spGallery'))loadPhotos().catch(function(){});setTimeout(function(){closeLayer('spUpload')},900);return}
     try{await dupMark(reg.photographer.id)}catch(e){}
     var queue=U.prepared.filter(function(x){return !(x.dup&&!x.keep)}),omit=U.prepared.length-queue.length,maxB=Number(g.maxFileMB||25)*1048576;
+    U.cancel=false;U.sent=[];U.sentFp=[];if(queue.length)upOvShow(queue.length);
     for(var i=0;i<queue.length;i++){
-      var x=queue[i];st.textContent='Subiendo '+(i+1)+' de '+queue.length+'… NO cierres ni repitas: se están enviando.';
+      if(U.cancel)break;
+      var x=queue[i];st.textContent='Subiendo '+(i+1)+' de '+queue.length+'… NO cierres ni repitas: se están enviando.';upOvSet(i+1,queue.length);
       try{
         var data=x.data,mime=x.mime;if((x.rot||0)%360){data=await rotateData(x,maxB);mime='image/jpeg'}
-        var up=await post({action:'uploadSpecialPhoto',galleryId:g.id,uploadKey:$('spuKey').value.trim(),photographerId:reg.photographer.id,fileName:x.file.name,mimeType:mime,imageData:data,fp:x.fp||'',pin:isAdm()?PIN:''});if(up&&up.dup){omit++}else done++;upMem(g.id,x.fp);
+        var up=await post({action:'uploadSpecialPhoto',galleryId:g.id,uploadKey:$('spuKey').value.trim(),photographerId:reg.photographer.id,fileName:x.file.name,mimeType:mime,imageData:data,fp:x.fp||'',pin:isAdm()?PIN:''});if(up&&up.dup){omit++}else{done++;if(up&&up.id){U.sent.push(String(up.id));U.sentFp.push(x.fp)}}upMem(g.id,x.fp);
         if(g.shopMode&&up&&up.id&&(x.shopName||x.shopPrice||x.shopDesc)){try{var sd={action:'shopSaveV366',id:g.id,photoId:String(up.id),name:x.shopName||'',desc:x.shopDesc||'',price:Number(String(x.shopPrice||'').replace(/\D/g,''))||0};if(isAdm())sd.pin=PIN;else if(g.shopSolo)sd.uploadKey=$('spuKey').value.trim();else sd.token=reg.photographer.token;try{await post(sd)}catch(e1){await new Promise(function(r){setTimeout(r,1200)});await post(sd)}}catch(e){fail.push((x.file.name||'foto')+': subió, pero no se pudo guardar nombre y precio ('+(e.message||e)+'). Editalo con ✏ EDITAR.')}}}
       catch(e){fail.push(x.file.name+': '+(e.message||e));if(/clave|límite|permite/i.test(String(e.message)))break}
-      $('spuProg').style.width=Math.round((i+1)/queue.length*100)+'%';
+      $('spuProg').style.width=Math.round((i+1)/queue.length*100)+'%';upOvBar((i+1)/queue.length);
     }
+    if(U.cancel){var nd=U.sent.length;if(nd){try{var cq={action:'uploadCancelV386',galleryId:g.id,pid:reg.photographer.id,token:reg.photographer.token,ids:U.sent};if(isAdm())cq.pin=PIN;await post(cq)}catch(ec){}U.sentFp.forEach(function(f){upMemDel(g.id,f)})}
+      st.textContent='🚫 Subida cancelada. '+(nd?'Se borraron '+nd+' foto'+(nd===1?'':'s')+' que ya habían llegado.':'No se subió nada.');upOvEnd('🚫','Subida cancelada',(nd?'Se descartó todo: se borraron las '+nd+' foto'+(nd===1?'':'s')+' que ya habían llegado.':'No se subió ninguna foto.'),false);
+      delete CACHE[ckey(g.id)];if(S.gallery&&S.gallery.id===g.id&&isOpen('spGallery')){loadPhotos().catch(function(){});if(g.shopMode)shopLoad()}loadAdminList(true);return}
     if(U.applyTo&&done>0){var me3=getMe();if(me3){try{await post({action:'applyToCasting',castingId:U.applyTo,pid:me3.pid,token:me3.token});toast('✓ Fotos cargadas y quedaste postulada al casting.',5000);loadCastings()}catch(e3){toast(e3.message||e3)}}U.applyTo=''}
+    if(queue.length)upOvEnd(fail.length?'⚠️':'✅',fail.length?(done?'Se subieron '+done+', pero hubo un problema':'No se pudo subir'):'LISTO',fail.length?fail[0].slice(0,160):(done+' fotografía'+(done===1?'':'s')+' enviada'+(done===1?'':'s')+(omit?' ('+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s')+')':'')+'. No hace falta volver a enviarlas.'),!fail.length&&!U.quick);
     if(fail.length)toast('⚠ '+fail[0].slice(0,140),7000);st.textContent=fail.length?'✓ '+done+' cargadas. No se pudieron cargar: '+fail.join(' · '):'✅ LISTO: se enviaron '+done+' fotografía'+(done===1?'':'s')+(omit?' ('+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s')+')':'')+(U.quick?'. ¡Gracias! Podés subir más.':'. No hace falta volver a subirlas.');if(done&&!fail.length)toast('✓ Se subieron '+done+' foto'+(done===1?'':'s')+(omit?' · '+omit+' repetida'+(omit===1?'':'s')+' omitida'+(omit===1?'':'s'):''),5000);if(!done&&omit&&!fail.length)st.textContent='Todas las fotos elegidas ya estaban subidas: no se subió ninguna de nuevo.';
     if(done){
       if(!isAdm()&&reg&&reg.photographer&&reg.photographer.token){post({action:'ntfyUploadDoneV382',silent:true,galleryId:g.id,pid:reg.photographer.id,token:reg.photographer.token,count:done}).catch(function(){})}
       if(S.gallery&&S.gallery.id===g.id&&isOpen('spGallery')){loadPhotos().catch(function(){});if(g.shopMode)shopLoad()}
       loadAdminList(true);refreshHome();delete CACHE[ckey(g.id)];
       if(g.shopMode&&g.shopApprove&&!isAdm()){shopLoad().then(function(){var me9=getMe(),s9=me9?((SHOP.sellers||{})[String(me9.pid)]||{}).st:'';if(s9==='PENDIENTE')$('spuStatus').textContent='✓ Listo. Tus productos ya figuran en la galería y se mostrarán como “Próximamente”: cuando se verifique tu perfil se publican.'})}
-      if(!fail.length&&!U.quick)setTimeout(function(){closeLayer('spUpload')},2600);
       if(U.quick){$('spuFiles').value='';$('spuCam').value='';U.prepared=[];$('spuList').innerHTML=''}
     }
-  }catch(e){st.textContent='ERROR: '+(e.message||e)}finally{U.busy=false;$('spuGo').disabled=!U.prepared.length&&!U.dataOnly}
+  }catch(e){st.textContent='ERROR: '+(e.message||e);upOvHide(false)}finally{U.busy=false;$('spuGo').disabled=!U.prepared.length&&!U.dataOnly}
 }
 
 /* ---------- eventos ---------- */
 function bind(){
+  window.addEventListener('keydown',function(e){var o=$('spUpOv');if(e.key==='Escape'&&A.upl&&A.upl.busy&&o&&o.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();upCancelAsk()}},true);
+  window.addEventListener('beforeunload',function(e){if(A.upl&&A.upl.busy){e.preventDefault();e.returnValue=''}});
   document.addEventListener('click',function(e){
     var t=e.target.closest?e.target.closest('[data-act]'):null;
     if(t&&t.closest('#spAdmin,#spConfig,#spUpload,#spGallery,#spViewer,#spPodium,#spScroll,#spBack,#spLead,#spInbox,#spStory,#spShare,#spSel,#spPeople,#spAgenda,#spDir,#spAlb,#spModF,#spNew,#spCast,#spCastAdm,#spCastPro,#spCastBack,#spLb,#spMsg,#spNote,#spNotes')){handleAct(t.dataset.act,t,e);return}
@@ -22904,6 +22933,7 @@ function handleAct(a,el,e){
     case 'cclose':A.editing=null;closeLayer('spConfig');break;
     case 'csave':saveConfig();break;
     case 'uagain':uploadAgain();break;
+    case 'unme':try{var _u=A.upl;localStorage.removeItem(meKey(_u.g.id));openUpload(_u.g,{})}catch(e){}break;
     case 'cleanup':cleanupRestos();break;
     case 'uclose':if(!A.upl.busy)closeLayer('spUpload');break;
     case 'ugo':startUpload();break;
