@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 404</small></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 406</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14022,7 +14022,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V404</div>
+<div id="v110Version">TOMAUNO FOTOS · V406</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16882,6 +16882,9 @@ body:has(#spViewer.open) #spPendTab{display:none}
 /* V403 */
 .sp-uq{display:inline-flex;align-items:center;gap:6px;color:#ddd;font-size:12px;font-weight:700;cursor:pointer;padding:0 6px}.sp-uq input{accent-color:#ff0000;width:15px;height:15px}
 .sp-dlc{margin-left:auto;align-self:center;color:#aaa;font:700 12px Montserrat,Arial;white-space:nowrap}.sp-rcard .acts{align-items:center}
+
+/* V406 */
+.px-entc .im{background:linear-gradient(160deg,#b00000,#ff0000 70%);display:flex;align-items:center;justify-content:center}.px-entc .px-camart{min-height:0;width:100%;padding:14%}.px-entc .px-camsvg{animation:none;width:88%}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17241,7 +17244,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V404';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V406';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -18496,7 +18499,7 @@ function pxHome(){
   pxStop();pxSub('Elegí un reto y practicá frente a la cámara');var l=PX.retos||[];
   if(!l.length){pxB('<div class="px-empty">'+(isAdm()?'Todavía no creaste ningún reto activo. Tocá ⚙ RETOS arriba.':'Por ahora no hay retos activos. ¡Volvé pronto!')+'</div>');return}
   var DS=pxDoneSet();
-  pxB(pxDevHtml()+'<div class="px-intro">Armá tu sesión: la cámara dispara sola con cuenta regresiva. Apoyá el celular, imitá la pose de referencia y al final elegís las que querés enviar.</div><div class="px-cards">'+l.map(function(r){return '<button type="button" class="px-card'+(DS[r.id]?' done':'')+((r.solo&&!isAdm()&&!pxMe().pid)?' lock':'')+'" data-pxr="'+esc(r.id)+'" title="'+(r.solo&&!isAdm()&&!pxMe().pid?'Solo para modelos de Tomauno registradas':DS[r.id]?'Ya lo practicaste · tocá para repetirlo':'Empezar este reto')+'"><div class="im">'+pxCover(r)+(DS[r.id]?'<span class="px-ok">✓ HECHO</span>':'')+(r.solo?'<span class="px-so">🔒 SOLO MODELOS</span>':'')+'</div><b>'+esc(r.name)+'</b><small>'+esc(r.desc||'')+'</small><span class="px-meta">'+(r.mode==='quiz'?'❓ '+(r.qn||0)+' preguntas':r.mode==='secuencia'?'Secuencia · '+pxN(r)+' tomas':'Elegís tus poses')+((r.refs||[]).some(function(x){return x.kind==='video'})?' · 🎬':'')+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</span></button>'}).join('')+'</div>')}
+  pxB(pxDevHtml()+'<div class="px-intro">Armá tu sesión: la cámara dispara sola con cuenta regresiva. Apoyá el celular, imitá la pose de referencia y al final elegís las que querés enviar.</div><div class="px-cards">'+l.map(function(r){return '<button type="button" class="px-card'+(DS[r.id]?' done':'')+((r.solo&&!isAdm()&&!pxMe().pid)?' lock':'')+'" data-pxr="'+esc(r.id)+'" title="'+(r.solo&&!isAdm()&&!pxMe().pid?'Solo para modelos de Tomauno registradas':DS[r.id]?'Ya lo practicaste · tocá para repetirlo':'Empezar este reto')+'"><div class="im">'+pxCover(r)+(DS[r.id]?'<span class="px-ok">✓ HECHO</span>':'')+(r.solo?'<span class="px-so">🔒 SOLO MODELOS</span>':'')+'</div><b>'+esc(r.name)+'</b><small>'+esc(r.desc||'')+'</small><span class="px-meta">'+(r.mode==='quiz'?'❓ '+(r.qn||0)+' preguntas':r.mode==='secuencia'?'Secuencia · '+pxN(r)+' tomas':'Elegís tus poses')+((r.refs||[]).some(function(x){return x.kind==='video'})?' · 🎬':'')+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</span></button>'}).join('')+((PX.entrena!==false||isAdm())?'<button type="button" class="px-card px-entc" data-pxent="1" title="Practicá libre: elegís cuántas tomas y cada cuánto"><div class="im"><div class="px-camart">'+PX_CAM+'</div></div><b>ENTRÉNATE</b><small>Practicá libre: elegís cuántas tomas y cada cuántos segundos.</small><span class="px-meta">Libre'+(PX.entrena===false?' · en pausa':'')+'</span></button>':'')+'</div>')}
 function pxNum(n){return String(Math.round(n*10)/10).replace('.',',')}
 function pxQzCls(v){return v.pend?'pe':v.aprobada?'ok':'no'}
 function pxQzRes(v){var st=v.pend?'⏳ EN CORRECCIÓN':v.aprobada?'🎉 ¡APROBADA!':'💪 SEGUÍ PRACTICANDO';
@@ -18637,7 +18640,7 @@ async function pxAdm(){
   openLayer('spPrac');pxStop();$('spPracAdm').style.display='';pxSub('Administrar retos');pxB('<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando…</div>');
   try{await pxLoad()}catch(e){pxB('<div class="sp-state">'+esc(e.message||e)+'</div>');return}
   var l=PX.retos||[];
-  pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn red" data-px="new" title="Crear un reto nuevo con sus fotos de referencia">＋ NUEVO RETO</button><button type="button" class="sp-btn" data-px="ses" data-r="" title="Ver todas las sesiones enviadas por las modelos">📸 VER SESIONES'+(PX.nuevas?' <b class="px-nw">'+PX.nuevas+' nueva'+(PX.nuevas===1?'':'s')+'</b>':'')+'</button><button type="button" class="sp-btn sm" data-px="home" title="Ver cómo lo ven las modelos">👁 VER COMO MODELO</button></div><div class="px-row"><button type="button" class="sp-btn sm" data-px="entsw" title="Prender o apagar ENTRÉNATE (cámara libre) para las modelos">📷 ENTRÉNATE: <b>'+pxEntInfo()+'</b> · '+(PX.entrena===false?'ACTIVAR':'PAUSAR')+'</button><button type="button" class="sp-btn sm" data-px="ses" data-r="LIBRE" title="Ver las sesiones de práctica libre">📸 SESIONES LIBRES ('+(PX.libres||0)+')</button><button type="button" class="sp-btn sm" data-px="entlnk" title="Copiar el link directo a ENTRÉNATE para pasarlo a los grupos">🔗 LINK ENTRÉNATE</button></div>'
+  pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn red" data-px="new" title="Crear un reto nuevo con sus fotos de referencia">＋ NUEVO RETO</button><button type="button" class="sp-btn" data-px="ses" data-r="" title="Ver todas las sesiones enviadas por las modelos">📸 VER SESIONES'+(PX.nuevas?' <b class="px-nw">'+PX.nuevas+' nueva'+(PX.nuevas===1?'':'s')+'</b>':'')+'</button><button type="button" class="sp-btn sm" data-px="home" title="Ver cómo lo ven las modelos">👁 VER COMO MODELO</button></div><div class="px-row"><button type="button" class="sp-btn sm" data-px="entsw" title="Prender o apagar ENTRÉNATE (cámara libre) para las modelos">📷 ENTRÉNATE: <b>'+pxEntInfo()+'</b> · '+(PX.entrena===false?'ACTIVAR':'PAUSAR')+'</button><button type="button" class="sp-btn sm" data-px="ses" data-r="LIBRE" title="Ver las sesiones de práctica libre">📸 SESIONES LIBRES ('+(PX.libres||0)+')</button><button type="button" class="sp-btn sm" data-px="entlnk" title="Copiar el link directo a ENTRÉNATE para pasarlo a los grupos">🔗 LINK ENTRÉNATE</button><button type="button" class="sp-btn sm" data-px="retlnk" title="Copiar el link a la lista de todos los retos activos (el público elige cuál hacer)">🔗 LINK RETOS</button></div>'
    +(l.length?l.map(function(r){return '<div class="px-ar"><div class="im">'+pxCover(r)+'</div><div class="in"><b>'+esc(r.name)+'</b> <span class="px-chip'+(r.active?' on':'')+'">'+(r.active?'ACTIVO':'PAUSADO')+'</span><small>'+(r.mode==='secuencia'?'Secuencia':'Elige sus poses')+' · '+r.tomas+' tomas · '+r.interval+'s · '+(r.refs||[]).length+' referencias'+((r.refs||[]).some(function(x){return x.kind==='video'})?' (🎬 con video)':'')+' · '+(r.sesiones||0)+' sesiones'+(r.hasKey?' · 🔑 '+esc(r.key):'')+(r.until?' · hasta '+esc(r.until.split('-').reverse().join('/')):'')+'</small></div><div class="ac"><button type="button" class="sp-btn sm" data-px="tog" data-r="'+esc(r.id)+'" title="'+(r.active?'Pausar: deja de verse para las modelos':'Activar: las modelos lo pueden hacer')+'">'+(r.active?'⏸ PAUSAR':'▶ ACTIVAR')+'</button><button type="button" class="sp-btn sm" data-px="edit" data-r="'+esc(r.id)+'" title="Editar el reto y sus fotos">✏ EDITAR</button><button type="button" class="sp-btn sm" data-px="lnk" data-r="'+esc(r.id)+'" title="Copiar el link propio de este reto, para usarlo en clase sin entrar a la web">🔗 LINK</button><button type="button" class="sp-btn sm" data-px="ses" data-r="'+esc(r.id)+'" title="Ver las sesiones de este reto">📸 '+(r.sesiones||0)+'</button><button type="button" class="sp-btn sm" data-px="delr" data-r="'+esc(r.id)+'" title="Borrar este reto">🗑</button></div></div>'}).join(''):'<div class="px-empty">Todavía no hay retos. Creá el primero con ＋ NUEVO RETO.</div>')+'</div>')}
 function pxResize(file,max){return new Promise(function(ok,ko){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.86))};im.onerror=function(){URL.revokeObjectURL(u);ko(new Error('No pude leer esa imagen.'))};im.src=u})}
 function pxEditNew(){PX.ed={id:'',solo:false,quiz:null,name:'',desc:'',mode:'elegir',tomas:3,interval:5,key:'',until:'',active:true,refs:[],add:[],rm:[],vid:null,vlink:''};pxEdPaint()}
@@ -18756,6 +18759,7 @@ function pxDevHtml(){var l=PX.devs||[];if(!l.length)return '';var h='<div class=
 function pxBig(fid){var d=document.createElement('div');d.className='px-bigov';d.innerHTML='<img alt="" src="'+esc(thumb({fileId:fid},1600))+'"><button type="button" title="Cerrar">✕</button>';d.addEventListener('click',function(){d.remove()});document.body.appendChild(d)}
 async function pxClickH(e){
   var t=e.target,b;
+  if(t.closest('[data-pxent]')){openEntrena();return}
   if(b=t.closest('[data-pxr]')){var r=pxReto(b.dataset.pxr);if(r){if(r.solo&&!isAdm()&&!pxMe().pid){toast('🔒 Este reto es solo para modelos de Tomauno registradas.',4500);return}if(r.mode==='quiz')pxQuiz(r);else pxSetup(r)}return}
   if(b=t.closest('[data-evtg]')){pxEvRead();var tg=b.dataset.evtg,k2=PX.evTags.indexOf(tg);if(k2>=0)PX.evTags.splice(k2,1);else PX.evTags.push(tg);b.classList.toggle('on',k2<0);return}
   if(b=t.closest('[data-pxbig]')){pxBig(b.dataset.pxbig);return}
@@ -18796,6 +18800,7 @@ async function pxClickH(e){
   else if(a==='evsave')pxEvSave();else if(a==='evwa')pxEvWa();
   else if(a==='evcp')pxEvCp();
   else if(a==='delr'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿SEGURO?';return}try{await post({action:'retoSaveV342',pin:PIN,id:id,del:true});toast('Reto borrado',2500);pxAdm()}catch(x){toast(x.message||x,5000)}}
+  else if(a==='retlnk'){copyText(pxSiteUrl()+'/?practica=1').then(function(){toast('✓ Link de RETOS copiado: muestra todos los retos activos.',4000)})}
   else if(a==='entlnk'){copyText(pxSiteUrl()+'/?entrena=1').then(function(){toast('✓ Link de ENTRÉNATE copiado. Pegalo en los grupos.',4000)})}
   else if(a==='pause'){PX.paused=!PX.paused;b.textContent=PX.paused?'▶ SEGUIR':'⏸ PAUSA';b.classList.toggle('red',!!PX.paused);var pm=$('pxMsg');if(pm){if(PX.paused){pm.dataset.t=pm.textContent;pm.textContent='⏸ En pausa · tocá SEGUIR cuando estés lista';pm.style.display=''}else{pm.textContent=pm.dataset.t||'';if(!pm.textContent||$('pxCnt').style.display!=='none')pm.style.display='none'}}}
   else if(a==='fit'){PX.fit=PX.fit==='cover'?'contain':'cover';var vq=$('pxVp');if(vq)vq.classList.toggle('contain',PX.fit==='contain')}
