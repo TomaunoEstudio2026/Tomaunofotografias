@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 401</small></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 404</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14022,7 +14022,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V401</div>
+<div id="v110Version">TOMAUNO FOTOS · V404</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16872,6 +16872,16 @@ body:has(#spViewer.open) #spPendTab{display:none}
 #spDialog,#spDlgB{scrollbar-width:thin;scrollbar-color:#ff0000 #000}#spDialog ::-webkit-scrollbar,#spDlgB::-webkit-scrollbar{width:8px}#spDialog ::-webkit-scrollbar-track,#spDlgB::-webkit-scrollbar-track{background:#000}#spDialog ::-webkit-scrollbar-thumb,#spDlgB::-webkit-scrollbar-thumb{background:#ff0000;border-radius:8px}
 
 .px-card .im .qz-cv{opacity:1!important;font-size:110px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+
+/* V402 */
+.px-camart{display:flex;justify-content:center;align-items:center;min-height:300px}.px-camsvg{width:min(520px,90%);height:auto;filter:drop-shadow(0 0 18px rgba(255,255,255,.12));animation:pxcam 3.2s ease-in-out infinite}.px-camsvg .rg{stroke:#ff0000;stroke-width:3}.px-camsvg .fl{fill:#ff0000;stroke:none;animation:pxfl 3.2s ease-in-out infinite}
+@keyframes pxcam{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.02)}}@keyframes pxfl{0%,80%,100%{opacity:.3}88%{opacity:1}}
+.qz-tm{display:flex;align-items:center;gap:12px;margin:0 0 14px}.qz-tm b{font:900 30px Montserrat,Arial;color:#fff;min-width:44px;text-align:center}.qz-tm span{flex:1;height:10px;background:#1a1a1d;border-radius:999px;overflow:hidden}.qz-tm i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1f9d55,#ffd21f);border-radius:999px}.qz-tm.low b{color:#ff4d55;animation:qzpulse .5s infinite alternate}.qz-tm.low i{background:#ff0000}@keyframes qzpulse{to{transform:scale(1.25)}}
+.qz-sr{display:flex;align-items:center;gap:8px;color:#ccc;font-size:13px;margin:0 0 10px;cursor:pointer}.qz-sr input{accent-color:#1f9d55;width:16px;height:16px}
+
+/* V403 */
+.sp-uq{display:inline-flex;align-items:center;gap:6px;color:#ddd;font-size:12px;font-weight:700;cursor:pointer;padding:0 6px}.sp-uq input{accent-color:#ff0000;width:15px;height:15px}
+.sp-dlc{margin-left:auto;align-self:center;color:#aaa;font:700 12px Montserrat,Arial;white-space:nowrap}.sp-rcard .acts{align-items:center}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17231,7 +17241,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V401';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V404';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17240,7 +17250,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=382,SRV={v:null,warned:false};
+var SRV_MIN=383,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17353,6 +17363,9 @@ function linkFor(g,p){
   return location.origin+location.pathname+'?especial='+encodeURIComponent(g.id)+(p?'&foto='+encodeURIComponent(p.id):'');
 }
 function awardLabel(a){var c=String(a||'').charAt(0);return (c==='1'?'🥇 ':c==='2'?'🥈 ':c==='3'?'🥉 ':'')+a}
+function uqOn(g){try{var v=localStorage.getItem('TOMAUNO_SP_UQ_'+g.id);if(v==='1')return true;if(v==='0')return false}catch(e){}return !!g.modelsMode}
+function pKey(p){return String(p.photographerId||'')||String(p.author||'').trim().toLowerCase()||String(p.id)}
+function topPicks(ph,uq){var out=[],seen={};ph.forEach(function(p){if(out.length>=3||p.hidden||p.pending||!(p.voteCount>0))return;var k=pKey(p);if(uq&&seen[k])return;seen[k]=1;out.push(p)});return out}
 function rsum(p){var r=p.reactions||{};return Number(r.heart||0)+Number(r.clap||0)+Number(r.like||0)}
 function tcase(s){s=String(s||'').trim();if(!s||(s!==s.toLowerCase()&&s!==s.toUpperCase()))return s;var sm={de:1,del:1,la:1,las:1,los:1,y:1,e:1,da:1,di:1,do:1,van:1,von:1};return s.toLowerCase().split(/\s+/).map(function(w,i){if(i>0&&sm[w])return w;return w.replace(/(^|[-'’])([a-zà-ÿ])/g,function(m,a,b){return a+b.toUpperCase()})}).join(' ')}
 function normalize(p){if(!p.video&&/\.(mp4|mov|m4v|webm|3gp|avi|mkv|mts)$/i.test(String(p.fileName||'')))p.video=true;if(p.model&&p.author)p.author=tcase(p.author);p.reactions=Object.assign({heart:0,fire:0,clap:0,like:0},p.reactions||{});p.mine=p.mine||{};p.voteCount=Number(p.voteCount||0);p.hidden=!!p.hidden;p.tags=p.tags||[];delete p.__hay;return p}
@@ -18489,13 +18502,16 @@ function pxQzCls(v){return v.pend?'pe':v.aprobada?'ok':'no'}
 function pxQzRes(v){var st=v.pend?'⏳ EN CORRECCIÓN':v.aprobada?'🎉 ¡APROBADA!':'💪 SEGUÍ PRACTICANDO';
   return '<div class="qz-left"><div class="qz-score '+pxQzCls(v)+'"><div class="qz-big">'+pxNum(v.pts)+'<small>/'+v.n+'</small></div><div><b>'+st+'</b><div class="qz-sm">Se aprueba con '+v.pass+' puntos'+(v.pend?' · '+v.pend+' respuesta'+(v.pend===1?'':'s')+' abierta'+(v.pend===1?'':'s')+' esperan corrección':'')+'</div></div></div>'
    +v.items.map(function(x,i){var mk=x.g===1?'<i class="qz-mk ok">✓</i>':x.g===2?'<i class="qz-mk mid">~</i>':x.g===0?'<i class="qz-mk no">✗</i>':'<i class="qz-mk">⏳</i>';
-     return '<div class="qz-it done"><div class="qz-q"><b>'+(i+1)+'.</b> '+esc(x.q)+'</div>'+mk+(x.t==='m'?'<div class="qz-a">'+(x.a>=0?esc(x.opts[x.a]):'<em>sin responder</em>')+(x.g===0&&x.ok!==undefined?'<div class="qz-c">Correcta: '+esc(x.opts[x.ok])+'</div>':'')+'</div>':'<div class="qz-a">'+(esc(x.a||'')||'<em>sin responder</em>')+(x.g===2?'<div class="qz-c mid">Incompleta: le falta desarrollar más</div>':'')+'</div>')+'</div>'}).join('')+'</div>'}
+     return '<div class="qz-it done"><div class="qz-q"><b>'+(i+1)+'.</b> '+esc(x.q)+'</div>'+mk+(x.t==='m'?'<div class="qz-a">'+(x.a>=0?esc(x.opts[x.a]):'<em>sin responder</em>')+((x.g===0||(v.sr&&x.g!==1))&&x.ok!==undefined?'<div class="qz-c">Correcta: '+esc(x.opts[x.ok])+'</div>':'')+'</div>':'<div class="qz-a">'+(esc(x.a||'')||'<em>sin responder</em>')+(x.g===2?'<div class="qz-c mid">Incompleta: le falta desarrollar más</div>':'')+(x.ref&&x.g!==null?'<div class="qz-c">Respuesta correcta: '+esc(x.ref)+'</div>':'')+'</div>')+'</div>'}).join('')+'</div>'}
 async function pxQuiz(r){
   PX.r=r;pxStop();pxSub(r.name);var me=pxMe(),prev=null;
   if(me.pid){try{var pr=await post({action:'quizMiV400',galleryId:me.galleryId,pid:me.pid,token:me.token,retoId:r.id});prev=pr.result}catch(e){}}
   PX.qs={i:-1,a:[],prev:prev};pxQzPaint()}
 function pxQzAns(){var qs=PX.qs,q=((PX.r.quiz||{}).qs||[])[qs.i];if(!q||q.t!=='a')return;var t=document.querySelector('.qz-ta');if(t)qs.a[qs.i]=String(t.value||'')}
+function qzBeep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;PX.qac=PX.qac||new C();var o=PX.qac.createOscillator(),g=PX.qac.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(PX.qac.destination);o.start();o.stop(PX.qac.currentTime+.35)}catch(e){}}
+function pxQzTimer(sec,last){var el=document.querySelector('.qz-tm');if(!el)return;var t0=Date.now(),b=el.querySelector('b'),bar=el.querySelector('i');PX.qtm=setInterval(function(){var left=Math.max(0,sec-(Date.now()-t0)/1000);b.textContent=Math.ceil(left);bar.style.width=(left*100/sec)+'%';el.classList.toggle('low',left<=3);if(left<=0){clearInterval(PX.qtm);PX.qtm=null;qzBeep();pxQzAns();if(last)pxQuizSend(null,true);else{PX.qs.i++;pxQzPaint()}}},100)}
 function pxQzPaint(){
+  if(PX.qtm){clearInterval(PX.qtm);PX.qtm=null}
   var r=PX.r,qs=PX.qs,q=(r.quiz&&r.quiz.qs)||[],me=pxMe();
   if(qs.i<0){
     pxB('<div class="qz-wrap"><div class="qz-intro"><div class="qz-ico">❓</div><h2>'+esc(r.name)+'</h2><p>'+esc(r.desc||'')+'</p><div class="px-who">'+q.length+' pregunta'+(q.length===1?'':'s')+' · se aprueba con <b>'+(r.pass||0)+'</b> puntos · te las mostramos de a una</div>'
@@ -18503,24 +18519,24 @@ function pxQzPaint(){
      +(PX.name?'<div class="px-who">Participás como <b>'+esc(PX.name)+'</b> <button type="button" class="px-link" data-px="rename">cambiar</button></div>':'<label>Tu nombre<input type="text" id="pxNm" maxlength="60" placeholder="Nombre y apellido" autocomplete="name"></label>')
      +(me.pid?'':'<label>Tu WhatsApp'+(isAdm()?' (opcional)':'')+'<input type="tel" id="pxTel" maxlength="25" inputmode="tel" placeholder="Ej: 376 4123456" autocomplete="tel" value="'+esc(pxTelSaved())+'"></label>')+(r.hasKey&&!isAdm()?'<label>Clave del reto<input type="password" id="pxKey" maxlength="40" autocomplete="off" value="'+esc(PX.key)+'"></label>':'')
      +'<button type="button" class="sp-btn red px-go" data-px="qgo">'+(qs.prev?'🔁 RENDIR DE NUEVO':'▶ COMENZAR')+'</button><button type="button" class="sp-btn sm" data-px="home">← OTROS RETOS</button></div></div>');return}
-  var x=q[qs.i],last=qs.i===q.length-1,pct=Math.round((qs.i+1)*100/q.length);
-  pxB('<div class="qz-wrap"><div class="qz-prog"><span>PREGUNTA <b>'+(qs.i+1)+'</b> DE '+q.length+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div><div class="qz-card" key="'+qs.i+'"><div class="qz-qq">'+esc(x.q)+'</div>'
+  var x=q[qs.i],last=qs.i===q.length-1,pct=Math.round((qs.i+1)*100/q.length),tsec=(x.t==='m'&&r.quiz&&r.quiz.sec)?Number(r.quiz.sec):0;
+  pxB('<div class="qz-wrap"><div class="qz-prog"><span>PREGUNTA <b>'+(qs.i+1)+'</b> DE '+q.length+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div><div class="qz-card" key="'+qs.i+'">'+(tsec?'<div class="qz-tm" title="Tiempo para responder"><b>'+tsec+'</b><span><i></i></span></div>':'')+'<div class="qz-qq">'+esc(x.q)+'</div>'
    +(x.t==='m'?'<div class="qz-ops">'+x.opts.map(function(o,k){return '<button type="button" class="qz-op'+(qs.a[qs.i]===k?' on':'')+'" data-px="qop" data-k="'+k+'"><i></i>'+esc(o)+'</button>'}).join('')+'</div>':'<textarea class="qz-ta" rows="6" maxlength="800" placeholder="Escribí tu respuesta con tus palabras (3 o 4 renglones). Si no la sabés, podés dejarla en blanco.">'+esc(qs.a[qs.i]||'')+'</textarea>')
-   +'</div><div class="qz-nav"><button type="button" class="sp-btn" data-px="qprev"'+(qs.i<=0?' disabled':'')+'>← ANTERIOR</button><button type="button" class="sp-btn red" data-px="'+(last?'qsend':'qnext')+'">'+(last?'ENVIAR RESPUESTAS':'SIGUIENTE →')+'</button></div></div>');
-  var t=document.querySelector('.qz-ta');if(t)setTimeout(function(){try{t.focus()}catch(e){}},60)}
+   +'</div><div class="qz-nav">'+(tsec||(r.quiz&&r.quiz.sec)?'<span></span>':'<button type="button" class="sp-btn" data-px="qprev"'+(qs.i<=0?' disabled':'')+'>← ANTERIOR</button>')+'<button type="button" class="sp-btn red" data-px="'+(last?'qsend':'qnext')+'">'+(last?'ENVIAR RESPUESTAS':'SIGUIENTE →')+'</button></div></div>');
+  var t=document.querySelector('.qz-ta');if(t)setTimeout(function(){try{t.focus()}catch(e){}},60);if(tsec)pxQzTimer(tsec,last)}
 async function pxQuizGo(){
   var nm=$('pxNm');if(nm){PX.name=String(nm.value||'').trim();if(!PX.name){toast('Escribí tu nombre para empezar.',3000);nm.focus();return}try{localStorage.setItem('TOMAUNO_PRAC_NAME',PX.name)}catch(e){}}
   var tl=$('pxTel');if(tl){PX.tel=String(tl.value||'').trim();if(!isAdm()&&PX.tel.replace(/\D/g,'').length<8){toast('Escribí tu número de WhatsApp.',3500);tl.focus();return}try{localStorage.setItem('TOMAUNO_PRAC_TEL',PX.tel)}catch(e){}}
   var kk=$('pxKey');PX.key=kk?String(kk.value||'').trim():PX.key;PX.qs.a=[];PX.qs.i=0;pxQzPaint()}
-async function pxQuizSend(b){
-  var r=PX.r;if(!r||r.mode!=='quiz')return;pxQzAns();var q=(r.quiz&&r.quiz.qs)||[],ans=[],blank=0;
+async function pxQuizSend(b,force){
+  if(PX.qtm){clearInterval(PX.qtm);PX.qtm=null}var r=PX.r;if(!r||r.mode!=='quiz')return;pxQzAns();var q=(r.quiz&&r.quiz.qs)||[],ans=[],blank=0;
   q.forEach(function(x,i){var v=PX.qs.a[i];if(x.t==='m'){ans.push(typeof v==='number'?v:-1);if(typeof v!=='number')blank++}else{v=String(v||'').trim();ans.push(v);if(!v)blank++}});
-  if(blank){var yes=await confirmDlg('¿TERMINAR IGUAL?','Dejaste <b>'+blank+'</b> pregunta'+(blank===1?'':'s')+' sin responder. Esas no suman puntos.','SÍ, ENVIAR');if(!yes)return}
-  var me=pxMe();b.disabled=true;b.textContent='⏳ Enviando…';
+  if(blank&&!force){var yes=await confirmDlg('¿TERMINAR IGUAL?','Dejaste <b>'+blank+'</b> pregunta'+(blank===1?'':'s')+' sin responder. Esas no suman puntos.','SÍ, ENVIAR');if(!yes)return}
+  var me=pxMe();if(b){b.disabled=true;b.textContent='⏳ Enviando…'}
   try{var n=await post({action:'sesionNuevaV342',retoId:r.id,clave:PX.key,name:PX.name,tel:PX.tel||'',pid:me.pid,galleryId:me.galleryId,token:me.token,apin:isAdm()?PIN:''});
     var e2=await post({action:'quizEnviarV400',sid:n.sid,answers:ans});pxMarkDone(r.id);
     pxB('<div class="qz-wrap"><h2 class="qz-end">¡Respuestas enviadas!</h2>'+pxQzRes(e2.result)+'<div class="px-row"><button type="button" class="sp-btn red" data-px="home">← OTROS RETOS</button></div></div>');
-  }catch(e){b.disabled=false;b.textContent='ENVIAR RESPUESTAS';toast(e.message||e,5000)}}
+  }catch(e){if(b){b.disabled=false;b.textContent='ENVIAR RESPUESTAS'}toast(e.message||e,5000)}}
 function pxN(r){var n=(r.refs||[]).filter(function(x){return x.kind==='image'}).length;return r.mode==='secuencia'&&n?n:r.tomas}
 function pxRefHtml(r){
   var imgs=(r.refs||[]).filter(function(x){return x.kind==='image'}),vid=(r.refs||[]).filter(function(x){return x.kind==='video'})[0],h='';
@@ -18531,11 +18547,12 @@ function pxTg(k,l,t){return '<button type="button" class="px-tg'+(PX.cfg[k]?' on
 function pxTelSaved(){try{return localStorage.getItem('TOMAUNO_PRAC_TEL')||''}catch(e){return ''}}
 function pxSelTxt(r){var n=PX.cfg.n;if(r.mode==='secuencia')return 'Vas a hacer <b>'+n+' toma'+(n===1?'':'s')+'</b>: una por cada pose, en orden.';return n?'Elegiste <b>'+n+' pose'+(n===1?'':'s')+'</b>: una toma por cada una.':'Tocá las poses que te animás a hacer.'}
 function pxSelPaint(){var r=PX.r;if(!r)return;document.querySelectorAll('#spPracB .px-ref').forEach(function(x){var k=PX.sel.indexOf(x.dataset.pxref),i=x.querySelector('i');x.classList.toggle('on',k>=0);if(i){i.style.display=k>=0?'':'none';i.textContent=k+1}});PX.cfg.n=PX.sel.length;var t=$('pxSelTxt');if(t)t.innerHTML=pxSelTxt(r)}
+var PX_CAM='<svg viewBox="0 0 320 220" class="px-camsvg" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 78 h50 l14 -24 h88 l14 24 h94 a14 14 0 0 1 14 14 v100 a14 14 0 0 1 -14 14 h-260 a14 14 0 0 1 -14 -14 v-100 a14 14 0 0 1 14 -14z"/><circle cx="160" cy="132" r="62"/><circle cx="160" cy="132" r="46" class="rg"/><circle cx="160" cy="132" r="26"/><path d="M146 118 q8 -8 18 -6" stroke-width="3"/><rect x="40" y="52" width="26" height="14" rx="4"/><circle cx="262" cy="104" r="7" class="fl"/><path d="M200 54 v-10 h30 v10"/></svg>';
 function pxSetup(r){
   PX.r=r;pxStop();pxSub(r.name);var imgs=(r.refs||[]).filter(function(x){return x.kind==='image'});
   if(PX.selR!==r.id){PX.sel=[];PX.selR=r.id}PX.sel=PX.sel.filter(function(id){return imgs.some(function(x){return x.id===id})});
   var fix=imgs.length>0;PX.cfg.n=fix?(r.mode==='secuencia'?imgs.length:PX.sel.length):pxN(r);PX.cfg.iv=r.interval;
-  pxB('<div class="px-setup"><div class="px-st"><h2>'+(r.libre?'📷 ':'')+esc(r.name)+'</h2><p>'+esc(r.desc||'')+'</p>'+pxRefHtml(r)+'</div><div class="px-cfg"><div class="px-lbl">⚙ TU SESIÓN</div>'
+  pxB('<div class="px-setup"><div class="px-st"><h2>'+(r.libre?'📷 ':'')+esc(r.name)+'</h2><p>'+esc(r.desc||'')+'</p>'+pxRefHtml(r)+((r.refs||[]).length?'':'<div class="px-camart">'+PX_CAM+'</div>')+'</div><div class="px-cfg"><div class="px-lbl">⚙ TU SESIÓN</div>'
    +(fix?'<div class="px-who" id="pxSelTxt">'+pxSelTxt(r)+'</div>':'<label><span>Cantidad de tomas <b id="pxNv">'+PX.cfg.n+'</b></span><input type="range" id="pxN" min="1" max="10" value="'+PX.cfg.n+'"></label>')
    +'<label title="Podés hacerlo más rápido o más lento que lo sugerido"><span>Segundos entre tomas <b id="pxIv">'+PX.cfg.iv+'s</b></span><input type="range" id="pxI" min="2" max="20" value="'+PX.cfg.iv+'"></label>'
    +'<div class="px-tgs">'+(r.libre?'':pxTg('ghost','👻 Fantasma','Superpone la referencia en la cámara'))+pxTg('flash','⚡ Flash','Destello de pantalla al disparar')+pxTg('snd','🔊 Sonido','Click de obturador y bips de la cuenta')+'</div>'
@@ -18545,7 +18562,7 @@ function pxSetup(r){
 function pxAudio(){try{if(!PX.ac){var C=window.AudioContext||window.webkitAudioContext;if(C)PX.ac=new C()}if(PX.ac&&PX.ac.state==='suspended')PX.ac.resume()}catch(e){}}
 function pxBeep(f,d){if(!PX.cfg.snd||!PX.ac)return;try{var o=PX.ac.createOscillator(),g=PX.ac.createGain();o.frequency.value=f;o.type='sine';g.gain.value=.25;o.connect(g);g.connect(PX.ac.destination);o.start();o.stop(PX.ac.currentTime+d)}catch(e){}}
 function pxClick(){if(!PX.cfg.snd||!PX.ac)return;try{var n=Math.floor(PX.ac.sampleRate*.12),b=PX.ac.createBuffer(1,n,PX.ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)*(i<n*.12?1:.5);var s=PX.ac.createBufferSource(),g=PX.ac.createGain();g.gain.value=.9;s.buffer=b;s.connect(g);g.connect(PX.ac.destination);s.start()}catch(e){}}
-function pxStop(){PX.run++;PX.paused=false;PX.vtm&&clearTimeout(PX.vtm);if(PX.stream){try{PX.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}PX.stream=null}if(PX.wl){try{PX.wl.release()}catch(e){}PX.wl=null}}
+function pxStop(){if(PX.qtm){clearInterval(PX.qtm);PX.qtm=null}PX.run++;PX.paused=false;PX.vtm&&clearTimeout(PX.vtm);if(PX.stream){try{PX.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}PX.stream=null}if(PX.wl){try{PX.wl.release()}catch(e){}PX.wl=null}}
 async function pxCamStart(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Este navegador no permite usar la cámara. Probá con Chrome o Safari actualizado.');
   if(PX.stream){PX.stream.getTracks().forEach(function(t){t.stop()});PX.stream=null}
@@ -18647,12 +18664,12 @@ var QZ_MU=[[0,['Una tarjeta de presentación de la modelo con sus mejores fotos,
 [0,['Altura, busto, cintura, cadera y calzado','Solo el peso','El color favorito']],
 [1,['Llegando tarde para hacerse notar','Con puntualidad, respeto y escuchando las indicaciones','Sin hablar con nadie del equipo']]];
 function pxQzEx(kind){var qs=QZ_AB.map(function(x,i){if(kind==='a')return {q:x[0],t:'a',ref:x[1],opts:['','',''],ok:0};var m=QZ_MU[i];return {q:x[0],t:'m',ref:'',opts:m[1].slice(),ok:m[0]}});return {pass:6,qs:qs}}
-function pxQzRead(){var e=PX.ed;if(!e||e.mode!=='quiz'||!document.querySelector('.qz-ed'))return;var qs=[];document.querySelectorAll('.qz-blk').forEach(function(b){var t=b.dataset.t,q={q:b.querySelector('.qz-iq').value,t:t,ref:'',opts:['','',''],ok:0};if(t==='a'){q.ref=b.querySelector('.qz-ir').value}else{b.querySelectorAll('.qz-io').forEach(function(o,i){q.opts[i]=o.value});var c=b.querySelector('.qz-rd:checked');q.ok=c?Number(c.value):0}qs.push(q)});e.quiz=e.quiz||{pass:6,qs:[]};e.quiz.qs=qs;var p=$('qzPass');if(p)e.quiz.pass=Number(p.value)||6}
+function pxQzRead(){var e=PX.ed;if(!e||e.mode!=='quiz'||!document.querySelector('.qz-ed'))return;var qs=[];document.querySelectorAll('.qz-blk').forEach(function(b){var t=b.dataset.t,q={q:b.querySelector('.qz-iq').value,t:t,ref:'',opts:['','',''],ok:0};if(t==='a'){q.ref=b.querySelector('.qz-ir').value}else{b.querySelectorAll('.qz-io').forEach(function(o,i){q.opts[i]=o.value});var c=b.querySelector('.qz-rd:checked');q.ok=c?Number(c.value):0}qs.push(q)});e.quiz=e.quiz||{pass:6,qs:[]};e.quiz.qs=qs;var p=$('qzPass');if(p)e.quiz.pass=Number(p.value)||6;var tm=$('qzTm'),sc=$('qzSec');if(tm&&sc)e.quiz.sec=tm.checked?Math.max(3,Math.min(120,Number(sc.value)||10)):0}
 function pxQzEdHtml(e){var qz=e.quiz||(e.quiz={pass:6,qs:[]});
   return '<div class="qz-ed"><div class="px-lbl">📝 PREGUNTAS ('+qz.qs.length+')</div>'+qz.qs.map(function(x,i){var o=(x.opts||[]).concat(['','','']).slice(0,3);
     return '<div class="qz-blk" data-t="'+x.t+'"><div class="qz-hd"><b>'+(i+1)+'</b><button type="button" class="sp-btn sm" data-px="qtype" data-i="'+i+'" title="Cambiar entre respuesta abierta y opción múltiple">'+(x.t==='a'?'✍ ABIERTA':'☑ OPCIÓN MÚLTIPLE')+'</button><button type="button" class="px-x" data-px="qdel" data-i="'+i+'" title="Quitar esta pregunta">✕</button></div><div class="qz-lb">PREGUNTA</div><input type="text" class="qz-iq" maxlength="300" placeholder="Escribí la pregunta" value="'+esc(x.q)+'">'
      +(x.t==='a'?'<div class="qz-lb">TU RESPUESTA (solo la ves vos, para corregir)</div><textarea class="qz-ir" rows="3" maxlength="700" placeholder="Escribí cómo se debería responder">'+esc(x.ref||'')+'</textarea>':o.map(function(v,k){return '<div class="qz-lb" style="display:'+(k===0?'block':'none')+'">RESPUESTAS</div><label class="qz-lo"><input type="radio" class="qz-rd" name="qzr'+i+'" value="'+k+'"'+(k===(x.ok||0)?' checked':'')+' title="Marcar como la respuesta correcta"><input type="text" class="qz-io" maxlength="220" placeholder="Respuesta '+(k+1)+(k===2?' (opcional)':'')+'" value="'+esc(v)+'"></label>'}).join('')+'<small style="color:#999">El tilde verde marca la respuesta correcta.</small>')+'</div>'}).join('')
-   +'<div class="px-row"><button type="button" class="sp-btn sm" data-px="qadd" title="Agregar una pregunta abierta">＋ PREGUNTA</button><button type="button" class="sp-btn sm" data-px="qex" data-k="a" title="Cargar 11 preguntas de ejemplo para que respondan con sus palabras (podés editarlas)">📚 EJEMPLO ABIERTAS</button><button type="button" class="sp-btn sm" data-px="qex" data-k="m" title="Cargar 11 preguntas de ejemplo con respuestas para elegir (podés editarlas)">📚 EJEMPLO OPCIÓN MÚLTIPLE</button><label class="qz-ps">Aprueba con <input type="number" id="qzPass" min="1" max="30" value="'+(qz.pass||6)+'"> puntos</label></div></div>'}
+   +'<div class="px-row"><button type="button" class="sp-btn sm" data-px="qadd" title="Agregar una pregunta abierta">＋ PREGUNTA</button><button type="button" class="sp-btn sm" data-px="qex" data-k="a" title="Cargar 11 preguntas de ejemplo para que respondan con sus palabras (podés editarlas)">📚 EJEMPLO ABIERTAS</button><button type="button" class="sp-btn sm" data-px="qex" data-k="m" title="Cargar 11 preguntas de ejemplo con respuestas para elegir (podés editarlas)">📚 EJEMPLO OPCIÓN MÚLTIPLE</button><label class="qz-ps">Aprueba con <input type="number" id="qzPass" min="1" max="30" value="'+(qz.pass||6)+'"> puntos</label></div><div class="px-row"><label class="qz-ps" title="Cada pregunta de opción múltiple tiene un tiempo límite. Al terminar suena un aviso y pasa a la siguiente"><input type="checkbox" id="qzTm"'+(qz.sec?' checked':'')+'> ⏱ Activar contador en opción múltiple</label><label class="qz-ps">Tiempo por pregunta <input type="number" id="qzSec" min="3" max="120" value="'+(qz.sec||10)+'"> segundos</label></div></div>'}
 function pxEdPaint(){var e=PX.ed;pxSub(e.id?'Editar reto':'Nuevo reto');
   pxB('<div class="px-form"><label>Nombre del reto<input type="text" id="pxEn" maxlength="60" value="'+esc(e.name)+'" placeholder="Ej: Cara de modelo"></label><label>Descripción corta<input type="text" id="pxEd" maxlength="300" value="'+esc(e.desc)+'" placeholder="Qué tienen que lograr"></label>'
    +'<div class="px-row"><label>Modalidad<select id="pxEm"><option value="elegir"'+(e.mode==='elegir'?' selected':'')+'>Elige las poses que se anima a hacer</option><option value="secuencia"'+(e.mode==='secuencia'?' selected':'')+'>Secuencia: una pose por toma</option><option value="quiz"'+(e.mode==='quiz'?' selected':'')+'>❓ Preguntas y respuestas (test)</option></select></label><label title="En secuencia con fotos se hace una toma por foto; este número vale si usás solo video">Tomas'+(e.mode==='secuencia'?' (solo si no hay fotos)':'')+'<input type="number" id="pxEt" min="1" max="10" value="'+e.tomas+'"></label><label title="Es lo sugerido: cada modelo puede cambiarlo en su sesión">Segundos sugeridos<input type="number" id="pxEi" min="2" max="20" value="'+e.interval+'"></label></div>'
@@ -18670,18 +18687,19 @@ async function pxEdSave(){
   }catch(x){pg.textContent='';toast(x.message||x,6000)}}
 async function pxSes(retoId){
   PX.sesF=retoId||'';pxSub('Sesiones de las modelos');pxB('<div class="sp-state sp-wait2" style="padding:24px">⏳ Cargando…</div>');
+  PX.seen0=0;try{PX.seen0=Number(localStorage.getItem('TOMAUNO_PX_SEEN')||0)}catch(e){}
   try{var r=await get({action:'sesionesListV342',pin:PIN,retoId:PX.sesF,all:1},1);try{localStorage.setItem('TOMAUNO_PX_SEEN',String(Date.now()))}catch(e){}PX.nuevas=0;var _all=r.sesiones||[];PX.ses=_all.filter(function(x){return x.estado==='ENVIADA'&&x.fotos.length});PX.qz=_all.filter(function(x){return x.quiz&&x.estado==='ENVIADA'});PX.vis=_all.filter(function(x){return !x.fotos.length&&!x.quiz});PX.vsel={}}catch(e){pxB('<div class="sp-state">'+esc(e.message||e)+'</div>');return}
   var l=PX.ses;
   pxB('<div class="px-adm"><div class="px-row"><button type="button" class="sp-btn sm" data-px="adm" title="Volver a los retos">← RETOS</button><b>'+l.length+' sesión'+(l.length===1?'':'es')+'</b>'+(l.length?'<button type="button" class="sp-btn sm" data-px="clean" title="Borra de Drive las fotos que las modelos NO tildaron, en estas sesiones">🧹 BORRAR LAS SIN ✓</button>':'')+'</div>'+pxQzHtml()+(l.length?l.map(function(x){return '<div class="px-ses" data-sid="'+esc(x.id)+'"><div class="hd"><b>'+esc(x.name)+'</b> <span>'+esc(x.reto)+' · '+pxFechaCorta(x.t)+' · '+x.fotos.length+' tomas · <b class="ok">✓ '+x.oks+'</b></span></div>'+(x.nota?'<div class="px-nota">“'+esc(x.nota)+'”</div>':'')+pxAnimo(x)+'<div class="px-shots sm">'+x.fotos.map(function(f,i){return '<div class="px-shot'+(f.ok?' on':'')+'" data-pxbig="'+esc(f.id)+'"><img alt="" loading="lazy" src="'+esc(thumb({fileId:f.id},480))+'">'+(f.ref?'<img class="rf" alt="" title="Pose de referencia" src="'+esc(thumb({fileId:f.ref},160))+'">':'')+(f.ok?'<em>✓</em>':'')+'</div>'}).join('')+'</div><div class="px-row"><button type="button" class="sp-btn sm red" data-px="eval" data-s="'+esc(x.id)+'" title="Ver las fotos junto a la referencia y escribir la devolución">🔍 EVALUAR</button>'+(x.folderId?'<a class="sp-btn sm" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/'+esc(x.folderId)+'" title="Abrir la carpeta de esta sesión en Drive">📂 DRIVE</a>':'')+'<button type="button" class="sp-btn sm" data-px="cleans" data-s="'+esc(x.id)+'" title="Borrar de Drive solo las fotos sin ✓ de esta sesión">🧹 SIN ✓</button><button type="button" class="sp-btn sm" data-px="delses" data-s="'+esc(x.id)+'" title="Borrar esta sesión y sus fotos">🗑</button></div></div>'}).join('')+pxVisHtml():pxVisHtml()+'<div class="px-empty">Todavía no hay sesiones enviadas.</div>')+'</div>')}
 function pxQzHtml(){var q=PX.qz||[];if(!q.length)return '';
   return '<details class="px-vis qz-list" open><summary>❓ PREGUNTAS Y RESPUESTAS ('+q.length+')</summary>'+q.map(function(x){var z=x.quiz,st=z.pend?'<b class="qz-pe">⏳ '+z.pend+' por corregir</b>':z.aprobada?'<b class="ok">✓ APROBADA</b>':'<b class="qz-no">NO APROBADA</b>';
-    return '<div class="px-vrow qz-row"><b>'+esc(x.name)+'</b> <span>'+esc(x.reto)+' · '+pxFechaCorta(x.t)+' · '+pxNum(z.pts)+'/'+z.n+' (aprueba con '+z.pass+')</span> '+st+'<button type="button" class="sp-btn sm red" data-px="qcor" data-s="'+esc(x.id)+'" title="Ver sus respuestas y marcarlas">📝 CORREGIR</button>'+(x.tel?'<a class="sp-btn sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum(x.tel))+'" title="Escribirle por WhatsApp">💬</a>':'')+'<button type="button" class="sp-btn sm" data-px="qdelses" data-s="'+esc(x.id)+'" title="Borrar esta respuesta">🗑</button></div>'}).join('')+'</details>'}
+    return '<div class="px-vrow qz-row"><b>'+esc(x.name)+'</b>'+(x.t>(PX.seen0||0)?' <b class="px-nw">NUEVA</b>':'')+' <span>'+esc(x.reto)+' · '+pxFechaCorta(x.t)+' · '+pxNum(z.pts)+'/'+z.n+' (aprueba con '+z.pass+')</span> '+st+'<button type="button" class="sp-btn sm red" data-px="qcor" data-s="'+esc(x.id)+'" title="Ver sus respuestas y marcarlas">📝 CORREGIR</button>'+(x.tel?'<a class="sp-btn sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum(x.tel))+'" title="Escribirle por WhatsApp">💬</a>':'')+'<button type="button" class="sp-btn sm" data-px="qdelses" data-s="'+esc(x.id)+'" title="Borrar esta respuesta">🗑</button></div>'}).join('')+'</details>'}
 async function pxQzCor(sid){
   var x=(PX.qz||[]).filter(function(y){return y.id===sid})[0];if(!x)return;var rt=pxReto(x.retoId),qs=(rt&&rt.quiz&&rt.quiz.qs)||[];
   var st=null;try{var r=await post({action:'quizCorregirV400',pin:PIN,sid:sid,g:[]});st=r.result}catch(e){toast(e.message||e,4000);return}
-  var G=st.items.map(function(i){return i.g});
+  var G=st.items.map(function(i){return i.g}),SR=st.sr!==false;
   var MK={1:['✓','ok'],2:['~','mid'],0:['✗','no']};
-  var h='<div class="qz-bar" id="qzBar"></div><div class="qz-cor">'+st.items.map(function(it,i){var q=qs[i]||{};
+  var h='<div class="qz-bar" id="qzBar"></div><label class="qz-sr" title="La modelo verá, junto a cada pregunta, la respuesta correcta o tu respuesta"><input type="checkbox" id="qzSr" checked> Mostrarle a la modelo las respuestas correctas</label><div class="qz-cor">'+st.items.map(function(it,i){var q=qs[i]||{};
     return '<div class="qz-it" id="qzI'+i+'"><i class="qz-mk" id="qzM'+i+'"></i><div class="qz-q"><b>'+(i+1)+'.</b> '+esc(it.q)+'</div>'
      +(it.t==='m'?'<div class="qz-lb">RESPONDIÓ</div><div class="qz-a">'+(it.a>=0?esc(it.opts[it.a]):'<em>sin responder</em>')+'</div>'
       :'<div class="qz-lb">RESPONDIÓ</div><div class="qz-a">'+(esc(it.a||'')||'<em>sin responder</em>')+'</div>'+(q.ref?'<div class="qz-lb">TU RESPUESTA</div><div class="qz-c">'+esc(q.ref)+'</div>':'')
@@ -18690,11 +18708,11 @@ async function pxQzCor(sid){
   function paint(){var c=calc(),cls=c.pe?'pe':c.p>=st.pass?'ok':'no',bar=$('qzBar');if(bar)bar.className='qz-bar '+cls,bar.innerHTML='<div class="qz-big">'+pxNum(c.p)+'<small>/'+st.n+'</small></div><div><b>'+(c.pe?'⏳ TE FALTAN '+c.pe+' POR CORREGIR':c.p>=st.pass?'🎉 APROBADA':'NO APROBADA')+'</b><div class="qz-sm">Se aprueba con '+st.pass+' puntos</div></div>';
     st.items.forEach(function(it,i){var el=$('qzI'+i),mk=$('qzM'+i);if(!el)return;var v=it.t==='m'?it.g:G[i];var done=v===0||v===1||v===2;el.classList.toggle('done',done);el.classList.toggle('pend',!done);mk.className='qz-mk '+(done?MK[v][1]:'');mk.textContent=done?MK[v][0]:'';
       el.querySelectorAll('.qz-gb [data-g]').forEach(function(z){z.classList.toggle('red',G[i]===Number(z.dataset.g))})})}
-  var pr=dlg({title:'❓ '+x.name,wide:true,html:h,buttons:[{t:'CERRAR',v:'no'},{t:'ENVIAR RESULTADOS',v:'ok',cls:'red'}]});
-  setTimeout(function(){paint();var b=$('spDlgB');if(b)b.onclick=function(e){var gb=e.target.closest('.qz-gb [data-g]');if(!gb)return;var i=Number(gb.parentNode.dataset.qi),v=Number(gb.dataset.g);G[i]=(G[i]===v)?null:v;paint()}},60);
+  var pr=dlg({title:'❓ '+x.name,wide:true,html:h,buttons:[{t:'CERRAR',v:'no',ttl:'Cerrar sin enviar nada'},{t:'ENVIAR RESULTADOS',v:'ok',cls:'red',ttl:'Guarda tu corrección y le avisa a la modelo para que vea su puntaje y las marcas de cada respuesta'}]});
+  setTimeout(function(){paint();var b=$('spDlgB');if(b)b.onchange=function(e){if(e.target&&e.target.id==='qzSr')SR=e.target.checked};if(b)b.onclick=function(e){var gb=e.target.closest('.qz-gb [data-g]');if(!gb)return;var i=Number(gb.parentNode.dataset.qi),v=Number(gb.dataset.g);G[i]=(G[i]===v)?null:v;paint()}},60);
   var res=await pr;if(!res||res.v!=='ok')return;
   if(calc().pe){var go=await confirmDlg('¿ENVIAR IGUAL?','Todavía te faltan <b>'+calc().pe+'</b> respuesta'+(calc().pe===1?'':'s')+' por corregir. La modelo verá esas como pendientes.','SÍ, ENVIAR');if(!go)return}
-  try{var r2=await post({action:'quizCorregirV400',pin:PIN,sid:sid,send:true,g:G.map(function(v){return v===null||v===undefined?'':v})});x.quiz={n:r2.result.n,pts:r2.result.pts,pend:r2.result.pend,pass:r2.result.pass,aprobada:r2.result.aprobada};toast('✓ Resultados enviados: la modelo los ve al entrar',3500);pxSes(PX.sesF)}catch(e){toast(e.message||e,5000)}}
+  try{var r2=await post({action:'quizCorregirV400',pin:PIN,sid:sid,send:true,showRef:SR,g:G.map(function(v){return v===null||v===undefined?'':v})});x.quiz={n:r2.result.n,pts:r2.result.pts,pend:r2.result.pend,pass:r2.result.pass,aprobada:r2.result.aprobada};toast('✓ Resultados enviados: la modelo los ve al entrar',3500);pxSes(PX.sesF)}catch(e){toast(e.message||e,5000)}}
 function pxInvText(x){return 'Hola '+String(x.name||'').split(' ')[0]+'! Vimos que probaste ENTRÉNATE en Tomauno 📷 ¿Querés sumarte a *Tomauno Models* para participar en castings? Respondé este mensaje y te pasamos los pasos. ¡Está con vos!'}
 function pxVisHtml(op){var v=PX.vis||[];if(!v.length)return '';var n=Object.keys(PX.vsel||{}).length;
   return '<details class="px-vis"'+(op?' open':'')+'><summary>👀 VISITAS SIN FOTOS ('+v.length+') <small>entraron y no hicieron la actividad</small></summary><div class="px-row" style="margin:6px 0"><button type="button" class="sp-btn sm" data-px="vall" title="Tildar o destildar todas">☑ TODAS</button><button type="button" class="sp-btn sm danger" data-px="vdelsel" id="pxVdel"'+(n?'':' disabled')+' title="Borra las visitas tildadas">🗑 BORRAR TILDADAS ('+n+')</button><button type="button" class="sp-btn sm" data-px="cleanvis" title="Borra todas las visitas sin fotos (menos las de los últimos 30 minutos)">🧹 LIMPIAR TODAS</button></div>'
@@ -19842,7 +19860,7 @@ function podiumEntries(){
   var ph=S.photos.filter(function(p){return !p.hidden}),list=[];
   [1,2,3].forEach(function(n){var p=ph.filter(function(x){return String(x.award||'').charAt(0)===String(n)})[0];if(p)list.push({place:n,p:p})});
   if(list.length)return {provisional:false,list:list};
-  var top=ph.filter(function(p){return p.voteCount>0}).sort(function(a,b){return b.voteCount-a.voteCount}).slice(0,3);
+  var top=topPicks(ph.slice().sort(function(a,b){return (b.voteCount-a.voteCount)||(rsum(b)-rsum(a))}),uqOn(S.gallery||{}));
   return {provisional:true,list:top.map(function(p,i){return {place:i+1,p:p}})};
 }
 function podiumText(pe){
@@ -22579,16 +22597,17 @@ function renderResults(){
   var tv=ph.reduce(function(n,p){return n+p.voteCount},0),st=contestState(g);
   var head='<div class="sp-hd"><div><div class="sp-title" style="font-size:16px">📊 '+esc(g.name||'')+'</div><div class="sp-muted">'+ph.length+' fotografías'+(contest?' · '+tv+' votos · votación: '+st+(g.resultsRevealed?' · RESULTADOS REVELADOS':''):'')+'</div></div><div class="sp-row">'
     +'<button type="button" class="sp-btn sm" data-r="open">👁 ABRIR GALERÍA</button>'
-    +(contest?'<button type="button" class="sp-btn sm" data-r="podium">🏆 VER PREMIADOS</button><button type="button" class="sp-btn sm '+(g.resultsRevealed?'':'red')+'" data-r="reveal">'+(g.resultsRevealed?'OCULTAR RESULTADOS':'REVELAR RESULTADOS')+'</button>':'')+'</div></div>';
+    +(contest?'<label class="sp-uq" title="Si está activado, una misma persona no puede quedarse con dos puestos: el sistema salta a la siguiente más votada"><input type="checkbox" data-r="uq"'+(uqOn(g)?' checked':'')+'> Una sola foto por persona</label><button type="button" class="sp-btn sm" data-r="auto" title="Pone el 🥇 🥈 🥉 a las más votadas, según el interruptor. Después podés cambiar cualquiera a mano">🏆 ASIGNAR 1º 2º 3º POR VOTOS</button><button type="button" class="sp-btn sm" data-r="podium">🏆 VER PREMIADOS</button><button type="button" class="sp-btn sm '+(g.resultsRevealed?'':'red')+'" data-r="reveal">'+(g.resultsRevealed?'OCULTAR RESULTADOS':'REVELAR RESULTADOS')+'</button>':'')+'</div></div>';
+  var tp=contest?topPicks(ph,uqOn(g)):ph.slice(0,3),MD=['🥇','🥈','🥉'];
   var cards=ph.slice(0,A.shown).map(function(p,i){
-    var n=String(p.author||'').trim()||'Sin autor',ig=igOf(p.instagram),ra=p.reactions;
-    return '<div class="sp-rcard'+(i<3&&(p.voteCount>0||!contest)?' top':'')+'" data-pid="'+esc(p.id)+'"><div class="ph"><img data-r="view" loading="lazy" alt="" src="'+esc(thumb(p,360))+'"><span class="rk">#'+(i+1)+'</span>'+(R&&R.g&&R.g.coverFileId&&String(p.fileId)===String(R.g.coverFileId)?'<span class="sp-covtag">📌 PORTADA</span>':'')
+    var n=String(p.author||'').trim()||'Sin autor',ig=igOf(p.instagram),ra=p.reactions,tpi=tp.indexOf(p);
+    return '<div class="sp-rcard'+(tpi>=0?' top':'')+'" data-pid="'+esc(p.id)+'"><div class="ph"><img data-r="view" loading="lazy" alt="" src="'+esc(thumb(p,360))+'"><span class="rk">'+(tpi>=0&&contest?MD[tpi]+' ':'')+'#'+(i+1)+'</span>'+(R&&R.g&&R.g.coverFileId&&String(p.fileId)===String(R.g.coverFileId)?'<span class="sp-covtag">📌 PORTADA</span>':'')
       +(p.award?'<span class="sp-award" style="left:auto;right:7px">'+esc(awardLabel(p.award))+'</span>':'')+(p.hidden?'<span class="sp-hidtag">OCULTA</span>':'')+(p.pending?'<span class="sp-pendtag" style="top:auto;bottom:7px">⏳ POR APROBAR</span>':'')+'</div>'
       +'<div class="info"><div class="who" title="'+esc(n)+'">📷 '+esc(n)+(ig?' · @'+esc(ig):'')+'</div>'
-      +'<div class="nums">'+(contest?'<span>🗳 '+p.voteCount+'</span>':'')+'<span>❤️ '+Number(ra.heart||0)+'</span><span>👏 '+Number(ra.clap||0)+'</span><span>👍 '+Number(ra.like||0)+'</span><span>⬇ '+Number(p.downloadCount||0)+'</span></div>'
+      +'<div class="nums">'+(contest?'<span>🗳 '+p.voteCount+'</span>':'')+'<span>❤️ '+Number(ra.heart||0)+'</span><span>👏 '+Number(ra.clap||0)+'</span><span>👍 '+Number(ra.like||0)+'</span></div>'
       +'<div class="acts">'+(contest&&!p.hidden&&!p.pending?'<button type="button" class="sp-btn sm" data-r="a1" title="Premio 1º">🥇</button><button type="button" class="sp-btn sm" data-r="a2" title="Premio 2º">🥈</button><button type="button" class="sp-btn sm" data-r="a3" title="Premio 3º">🥉</button>'+(p.award?'<button type="button" class="sp-btn sm danger" data-r="a0" title="Quitar premio">✖</button>':''):'')
       +(p.pending?'<button type="button" class="sp-btn sm red" data-r="aprv">✓ APROBAR</button><button type="button" class="sp-btn sm danger" data-r="rejt">✕</button>':'')
-      +'<button type="button" class="sp-btn sm" data-r="cover" title="Usar como portada de la galería">📌</button></div></div></div>';
+      +'<button type="button" class="sp-btn sm" data-r="cover" title="Usar como portada de la galería">📌</button><span class="sp-dlc" title="Veces que la descargaron">⬇ '+Number(p.downloadCount||0)+'</span></div></div></div>';
   }).join('');
   var more=ph.length>A.shown?'<div style="text-align:center;margin-top:12px"><button type="button" class="sp-btn sm" data-r="more">MOSTRAR MÁS ('+(ph.length-A.shown)+')</button></div>':'';
   $('spResults').innerHTML=head+(cards?'<div class="sp-rgrid">'+cards+'</div>':'<div class="sp-state">Todavía no hay fotografías.</div>')+more;
@@ -22606,13 +22625,25 @@ async function resultsAction(a,pid){
   }
   if(a==='reveal'){
     var on=!g.resultsRevealed;
-    var ok=await confirmDlg(on?'REVELAR RESULTADOS':'OCULTAR RESULTADOS',on?'Se cierra la votación y el público verá autores, premios y votos.':'Los resultados vuelven a ocultarse. La votación seguirá según las fechas configuradas.',on?'SÍ, REVELAR':'SÍ, OCULTAR');
+    var ok=await confirmDlg(on?'REVELAR RESULTADOS':'OCULTAR RESULTADOS',on?'Se cierra la votación y el público verá autores, votos y premios. Si todavía no hay premios, se asignan solos 🥇🥈🥉 según los votos (una sola foto por persona si el interruptor está activado). Después podés cambiarlos a mano.':'Los resultados vuelven a ocultarse. La votación seguirá según las fechas configuradas.',on?'SÍ, REVELAR':'SÍ, OCULTAR');
     if(!ok)return;
-    try{await post({action:'setSpecialResultsRevealed',pin:PIN,galleryId:g.id,revealed:on});g.resultsRevealed=on;var l=findAdm(g.id);if(l)l.resultsRevealed=on;renderAdminList();renderResults();toast(on?'Resultados revelados.':'Resultados ocultos.')}catch(e){toast(e.message||e)}
+    try{await post({action:'setSpecialResultsRevealed',pin:PIN,galleryId:g.id,revealed:on});g.resultsRevealed=on;var l=findAdm(g.id);if(l)l.resultsRevealed=on;var nAw=0;if(on&&g.contest&&!R.photos.some(function(p){return p.award})){var wn=topPicks(R.photos.slice().sort(function(x,y){return (y.voteCount-x.voteCount)||(rsum(y)-rsum(x))}),uqOn(g));for(var k=0;k<wn.length;k++){await post({action:'setSpecialAward',pin:PIN,galleryId:g.id,photoId:wn[k].id,place:k+1});wn[k].award=['1º','2º','3º'][k];nAw++}}renderAdminList();renderResults();toast(on?(nAw?'Resultados revelados y premios 🥇🥈🥉 asignados por votos.':'Resultados revelados.'):'Resultados ocultos.')}catch(e){toast(e.message||e)}
     return;
   }
+  if(a==='uq'){try{localStorage.setItem('TOMAUNO_SP_UQ_'+g.id,uqOn(g)?'0':'1')}catch(e){}renderResults();return}
+  if(a==='auto'){
+    var phs=R.photos.slice().sort(function(x,y){return (y.voteCount-x.voteCount)||(rsum(y)-rsum(x))}),win=topPicks(phs,uqOn(g));
+    if(!win.length){toast('Todavía no hay fotos con votos.',3500);return}
+    var lines=win.map(function(p,i){return ['🥇 1º','🥈 2º','🥉 3º'][i]+' · <b>'+esc(String(p.author||'Sin autor'))+'</b> · '+p.voteCount+' voto'+(p.voteCount===1?'':'s')}).join('<br>');
+    var okA=await confirmDlg('🏆 ASIGNAR PREMIOS POR VOTOS','Se van a asignar estos premios'+(uqOn(g)?' (una sola foto por persona)':'')+':<br><br>'+lines+'<br><br><small>Reemplaza los premios que haya ahora. Después podés cambiar cualquiera a mano.</small>','SÍ, ASIGNAR');
+    if(!okA)return;
+    try{for(var k=1;k<=3;k++){var old=R.photos.filter(function(p){return p.award===['','1º','2º','3º'][k]})[0];if(old&&!win[k-1])await post({action:'setSpecialAward',pin:PIN,galleryId:g.id,photoId:old.id,clear:true});if(win[k-1])await post({action:'setSpecialAward',pin:PIN,galleryId:g.id,photoId:win[k-1].id,place:k})}
+      R.photos.forEach(function(p){p.award=''});win.forEach(function(p,i){p.award=['1º','2º','3º'][i]});renderResults();toast('✓ Premios asignados por votos')}catch(e){toast(e.message||e,5000)}
+    return}
   var m=/^a([0-3])$/.exec(a);if(m){
     var place=Number(m[1]);
+    if(place&&uqOn(g)){var me0=R.photos.filter(function(p){return String(p.id)===String(pid)})[0],dup=me0&&R.photos.filter(function(p){return p.award&&p.id!==me0.id&&pKey(p)===pKey(me0)&&p.award!==['','1º','2º','3º'][place]})[0];
+      if(dup){var okD=await confirmDlg('YA TIENE UN PREMIO','<b>'+esc(String(me0.author||'Esta persona'))+'</b> ya tiene el <b>'+esc(awardLabel(dup.award))+'</b> con otra foto. ¿Darle también este puesto?','SÍ, DARLE TAMBIÉN');if(!okD)return}}
     try{
       if(place===0)await post({action:'setSpecialAward',pin:PIN,galleryId:g.id,photoId:pid,clear:true});
       else await post({action:'setSpecialAward',pin:PIN,galleryId:g.id,photoId:pid,place:place});
