@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 395</small></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 396</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14022,7 +14022,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V395</div>
+<div id="v110Version">TOMAUNO FOTOS · V396</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -17189,7 +17189,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V395';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V396';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17296,6 +17296,7 @@ function igLink(ig){return 'https://www.instagram.com/'+encodeURIComponent(Strin
 function thumb(p,w){if(p&&p.u)return p.u;var id=p&&p.fileId;w=Math.max(Number(w)||480,480);if(id&&p.video)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+Math.min(w,1600);return id?'https://lh3.googleusercontent.com/d/'+encodeURIComponent(id)+'=w'+w:String(p&&p.imageUrl||'')}
 /* si una miniatura rápida (lh3) no abre —archivo no compartido—, se vuelve sola al método anterior de Drive */
 document.addEventListener('error',function(e){var im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.fb2||(im.closest&&im.closest('#spGrid')))return;var m=String(im.src||'').match(/lh3\.googleusercontent\.com\/d\/([^=?&]+)=w(\d+)/);if(!m)return;im.dataset.fb2='1';im.src='https://drive.google.com/thumbnail?id='+m[1]+'&sz=w'+m[2]},true);
+function covStA(r){r=Number(r||0);if(r===90||r===270)return ' style="left:50%;top:50%;inset:auto;width:133.34%;height:75%;object-fit:contain;transform:translate(-50%,-50%) rotate('+r+'deg)"';return r?' style="object-fit:contain;transform:rotate('+r+'deg)"':''}
 function covSt(r){r=Number(r||0);return r?' style="transform:rotate('+r+'deg)'+((r===90||r===270)?' scale(1.34)':'')+'"':''}
 function cover(g,w){var u=String(g&&g.coverUrl||'');return u?u.replace(/sz=w\d+/,'sz=w'+Math.max(Number(w)||600,480)):''}
 var OG={on:false};
@@ -17576,7 +17577,7 @@ async function openGallery(id,opts){
 /* ===== V326 · álbumes (subcarpetas de Drive) ===== */
 var ALB={g:null,list:[]};
 function albCard(a){var cv=a.coverFileId?thumb({fileId:a.coverFileId},520):'';
-  return '<div class="alb-c" data-alb="'+esc(a.id)+'" title="Entrar a '+esc(a.name)+(a.locked?' (pide clave)':'')+'">'+(a.locked?'<i class="alb-lk" title="Este álbum pide clave">🔒</i>':'')+(ALB.adm?'<button type="button" class="alb-key'+(a.locked?' on':'')+'" data-albkey="'+esc(a.id)+'" title="'+(a.locked?'Cambiar o quitar la clave de este álbum':'Ponerle una clave propia a este álbum')+'">🔑</button>':'')+'<div class="alb-ph">'+(cv?'<img alt="" loading="lazy"'+covSt(a.coverRot)+' src="'+esc(cv)+'">':'<span>📂</span>')+'</div><div class="alb-nm">'+esc(a.name)+'</div><small>'+(a.count===0?'VACÍO · solo lo ves vos':a.count>=0&&a.count===a.count?a.count+' foto'+(a.count===1?'':'s'):'')+(a.views>0?' · 👁 '+a.views+' visita'+(a.views===1?'':'s'):'')+'</small></div>'}
+  return '<div class="alb-c" data-alb="'+esc(a.id)+'" title="Entrar a '+esc(a.name)+(a.locked?' (pide clave)':'')+'">'+(a.locked?'<i class="alb-lk" title="Este álbum pide clave">🔒</i>':'')+(ALB.adm?'<button type="button" class="alb-key'+(a.locked?' on':'')+'" data-albkey="'+esc(a.id)+'" title="'+(a.locked?'Cambiar o quitar la clave de este álbum':'Ponerle una clave propia a este álbum')+'">🔑</button>':'')+'<div class="alb-ph">'+(cv?'<img alt="" loading="lazy"'+covStA(a.coverRot)+' src="'+esc(cv)+'">':'<span>📂</span>')+'</div><div class="alb-nm">'+esc(a.name)+'</div><small>'+(a.count===0?'VACÍO · solo lo ves vos':a.count>=0&&a.count===a.count?a.count+' foto'+(a.count===1?'':'s'):'')+(a.views>0?' · 👁 '+a.views+' visita'+(a.views===1?'':'s'):'')+'</small></div>'}
 function albHero(g){var bg=g.coverFileId?thumb({fileId:g.coverFileId},900):'',tot=ALB.list.reduce(function(n,a){return n+(a.count>0?a.count:0)},0),cr=String(g.credits||'').trim(),ds=String(g.description||'').trim();
   return '<div class="alb-hero"'+(bg?' style="--hb:url('+esc(bg)+')"':'')+'><div class="alb-hfx"></div><div class="alb-hin"><h1>'+esc(g.name||'')+'</h1>'+(ds?'<p class="alb-ds">'+linkifyCredits(ds)+'</p>':'')+(cr?'<p class="alb-cr">'+linkifyCredits(cr)+'</p>':'')+'<div class="alb-meta">'+ALB.list.length+' álbum'+(ALB.list.length===1?'':'es')+(tot?' · '+tot+' fotos':'')+'</div></div><button type="button" class="alb-sh" data-albsh="1" title="Copiar el link de este evento para compartir">🔗</button><div class="alb-brand"><b><span>TOMA</span><em>UNO</em></b><small>¡ESTÁ CON VOS!</small></div></div>'}
 async function openAlbums(g,adm){
@@ -19161,12 +19162,12 @@ var VTOK=0;
 function vidWatch(v,fail){var t0=Date.now(),last=t0,done=false,iv;function ok(){done=true;clearInterval(iv)}
   ['loadedmetadata','canplay','playing'].forEach(function(e){v.addEventListener(e,ok)});
   ['loadstart','progress','stalled','suspend','waiting'].forEach(function(e){v.addEventListener(e,function(){if(e==='progress'||e==='loadstart')last=Date.now()})});
-  iv=setInterval(function(){if(done||!v.isConnected){clearInterval(iv);return}var n=Date.now();if(n-last>20000||n-t0>75000){clearInterval(iv);fail()}},1000)}
+  iv=setInterval(function(){if(done||!v.isConnected){clearInterval(iv);return}var n=Date.now();if(n-last>45000||n-t0>180000){clearInterval(iv);fail()}},1000)}
 function vidPlay(vf,p){vf.innerHTML='';vf.dataset.id=p.id;var tok=++VTOK;vf._tok=tok;
   var v=document.createElement('video');v.controls=true;v.autoplay=true;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=false;v.preload='auto';v.poster=thumb(p,1200);v.src=vidSrc(p);vf.appendChild(v);
   var big=document.createElement('button');big.type='button';big.className='vv-play';big.title='Reproducir el video';big.textContent='▶';big.style.display='none';big.onclick=function(){big.style.display='none';v.muted=false;v.play().catch(function(){})};v.addEventListener('play',function(){big.style.display='none'});vf.appendChild(big);
-  var fell=false,fb=function(){if(fell||vf._tok!==tok||vf.dataset.id!==p.id)return;fell=true;vf.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen title="Video" src="https://drive.google.com/file/d/'+encodeURIComponent(p.fileId)+'/preview"></iframe>';vidLayout(vf,p)};
-  v.addEventListener('error',function(){if(!v._alt&&!fell){v._alt=1;v.src='https://drive.google.com/uc?export=download&id='+encodeURIComponent(p.fileId);try{v.load();v.play().catch(function(){})}catch(e){}}else fb()});
+  var fell=false,fb=function(){if(fell||vf._tok!==tok||vf.dataset.id!==p.id||v.readyState>=1)return;fell=true;vf.innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen title="Video" src="https://drive.google.com/file/d/'+encodeURIComponent(p.fileId)+'/preview"></iframe>';vidLayout(vf,p)};
+  v.addEventListener('error',function(){v._er=(v._er||0)+1;if(v._er>5||fell){fb();return}var u=(v._er%2)?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(p.fileId):vidSrc(p);setTimeout(function(){if(vf._tok!==tok||fell)return;v.src=u;try{v.load();v.play().catch(function(){})}catch(e){}},v._er*1500)});
   var ld=document.createElement('div');ld.className='vv-ld';ld.textContent='Cargando video…';ld.style.cssText='position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font:700 13px sans-serif;text-shadow:0 1px 4px #000;pointer-events:none';vf.appendChild(ld);['canplay','playing','loadeddata'].forEach(function(e){v.addEventListener(e,function(){ld.remove()})});
   v.addEventListener('ended',function(){try{v.currentTime=0;v.pause();v.load();big.style.display=''}catch(e){}});
   v.addEventListener('loadeddata',function(){vidLayout(vf,p)});v.addEventListener('click',function(){if(Number(p.rot||0)){if(v.paused)v.play().catch(function(){});else v.pause()}});
