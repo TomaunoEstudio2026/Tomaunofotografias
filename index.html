@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 411</small></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 412</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14022,7 +14022,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V411</div>
+<div id="v110Version">TOMAUNO FOTOS · V412</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16913,6 +16913,24 @@ body:has(#spViewer.open) #spPendTab{display:none}
 
 /* V411 */
 .px-ntc{margin-top:8px;text-align:center;font-size:11px;color:#8d8d8d}
+
+/* V412 · ruleta */
+.ru-w{position:fixed;inset:0;z-index:2147483641;background:radial-gradient(ellipse at 50% 40%,#5a0000 0%,#1a0000 45%,#000 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;color:#fff}
+.ru-ttl{font:900 clamp(20px,4vw,38px) Montserrat,Arial;letter-spacing:4px;text-transform:uppercase}.ru-tk{font:800 clamp(18px,3vw,30px) Montserrat,Arial;color:#ff3b3b;height:1.4em;max-width:90vw;text-align:center;white-space:nowrap;overflow:hidden}
+.ru-stage{position:relative;width:min(80vh,92vw,640px);aspect-ratio:1}.ru-stage canvas{width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(255,0,0,.45))}.ru-ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:44px;color:#fff;z-index:2;text-shadow:0 0 12px #f00;line-height:1}
+.ru-res{min-height:110px;text-align:center}.ru-win{animation:ruPop .5s ease-out}.ru-win small{display:block;color:#ff6b6b;font:800 14px Montserrat,Arial;letter-spacing:3px}.ru-win b{display:block;font:900 clamp(28px,6vw,60px) Montserrat,Arial;text-shadow:0 0 24px #f00}.ru-win i{font-style:normal;color:#ddd;font:600 16px Montserrat,Arial}
+@keyframes ruPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.ru-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;background:#111;color:#fff;border:1px solid #fff;font-size:18px;cursor:pointer}
+.ru-cf{position:absolute;top:-40px;animation:ruFall 3.4s linear forwards;pointer-events:none}@keyframes ruFall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.ru-adm .ru-top{margin-bottom:8px}.ru-sw{display:flex;gap:8px;align-items:center;font-weight:800}.ru-rq{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:12px}.ru-rq b{width:100%}.ru-bt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ru-ls{max-height:220px;overflow:auto;margin:6px 0}.ru-r{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #222;font-size:13px}.ru-r small{color:#aaa}
+.ru-w1{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid #222}.ru-w1.ok{opacity:.6}.ru-w1 small{color:#aaa;width:100%}
+.ru-me .ru-off{background:#222;border:1px solid #444;border-radius:10px;padding:8px;margin-bottom:8px;text-align:center}.ru-pz{background:rgba(255,0,0,.12);border:1px solid #f00;border-radius:12px;padding:10px;margin:8px 0}.ru-pz small{display:block;color:#ccc}
+.ru-it{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.ru-it i{font-style:normal;width:22px;height:22px;border-radius:50%;border:2px solid #555;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}.ru-it.ok i{background:#1f9d55;border-color:#1f9d55}.ru-it small{display:block;color:#aaa}
+.ru-st{margin:10px 0 4px;padding:8px;border-radius:10px;background:#1a1a1a;text-align:center;font-weight:800}.ru-st.ok{background:#12351f;color:#7dffb0}.ru-hint{color:#999;display:block;margin:4px 0}.ru-p{color:#ccc;font-size:13px;margin:4px 0}
+.ru-ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ru-ch span{background:#ff0000;color:#fff;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px}.ru-ch span button{background:none;border:0;color:#fff;cursor:pointer;min-height:0}
+.ru-cl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-height:150px;overflow:auto}.ru-cl button{background:#151515;color:#fff;border:1px solid #333;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer;min-height:0}
+#ruQ{width:100%}.ru-mt{background:#1a0d12;border:1px solid #f00;border-radius:12px;padding:10px;margin-top:8px}.ru-mt div{margin:4px 0}.ru-mt small{color:#aaa}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17273,7 +17291,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V411';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V412';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17282,7 +17300,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=385,SRV={v:null,warned:false};
+var SRV_MIN=386,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -17900,7 +17918,7 @@ function renderMeBar0(inFlt){
   if(S.greetG!==g.id){S.greetG=g.id;S.greetI=Math.floor(Math.random()*GR.length)}
   var _gr=GR[S.greetI%GR.length].replace('{n}',first||'linda').replace(', linda','').replace('linda, ','');
   var _pf=_rv&&_rv.pf?String(_rv.pf):'',_pic=mine.filter(function(p){return String(p.id)===_pf})[0]||mine.slice().sort(function(a,b){return String(a.date||'')<String(b.date||'')?-1:String(a.date||'')>String(b.date||'')?1:String(a.id)<String(b.id)?-1:1})[0]||mine[0];
-  el.innerHTML=(_pic?'<span class="pfw" data-act="mypf" title="Cambiar mi foto de perfil" role="button"><img alt="" src="'+esc(thumb(_pic,240))+'"><i>📷</i></span>':'<span class="nof">👤</span>')+'<div class="tx"><div class="grt"><b>'+esc(_gr)+'</b>'+(un?' <button type="button" class="sp-ib bell" data-act="mymsgs" title="Tenés '+un+' mensaje'+(un===1?'':'s')+' sin leer: tocá para leerlo" aria-label="Mensajes">🔔<b>'+un+'</b></button>':'')+(PX.devN?' <button type="button" class="sp-ib bell" data-act="myent" title="Tenés una devolución nueva de Tomauno: tocá para verla" aria-label="Devolución nueva">💬<b>'+PX.devN+'</b></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="mycomp" title="Tu composite: tarjeta de presentación para descargar, imprimir o compartir" aria-label="Mi composite"><span class="cmpi">🧩</span><small>MI COMPOSITE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="compo" title="Historias y posts: armá una imagen con tus fotos para compartir" aria-label="Historias y posts"><span class="cmpi">🎨</span><small>HISTORIAS Y POSTS</small></button>':'')+(PX.entrena?' <button type="button" class="sp-ib cmpb" data-act="myent" title="ENTRÉNATE: practicá tus poses con la cámara y mandale tus mejores fotos a Tomauno" aria-label="Entrénate"><span class="cmpi">📷'+(PX.devN?'<i class="qdot"></i>':'')+'</span><small>ENTRÉNATE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb qlb" data-act="myql" title="Sumá chances: completá tu perfil con tus cualidades y subí de nivel" aria-label="Completar mi perfil"><span class="cmpi">✨'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'':'<i class="qdot"></i>')+'</span><small>'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'MI PERFIL':'SUMÁ CHANCES')+'</small></button>':'')+' '+castBtnHtml(' xs')+'</div><small>'+mine.length+' foto'+(mine.length===1?'':'s')+' tuya'+(mine.length===1?'':'s')+(_rv&&_rv.jobs?' · 💼 '+_rv.jobs+' trabajo'+(_rv.jobs===1?'':'s')+' realizado'+(_rv.jobs===1?'':'s'):'')+(_rv&&_rv.count?' · <span role="button" data-act="myrev" title="Ver tus reseñas" style="color:#f5c518;cursor:pointer;text-decoration:underline">★ '+String(_rv.avg).replace('.',',')+' ('+_rv.count+' reseña'+(_rv.count===1?'':'s')+')</span>':'')+'</small></div>'
+  el.innerHTML=(_pic?'<span class="pfw" data-act="mypf" title="Cambiar mi foto de perfil" role="button"><img alt="" src="'+esc(thumb(_pic,240))+'"><i>📷</i></span>':'<span class="nof">👤</span>')+'<div class="tx"><div class="grt"><b>'+esc(_gr)+'</b>'+(un?' <button type="button" class="sp-ib bell" data-act="mymsgs" title="Tenés '+un+' mensaje'+(un===1?'':'s')+' sin leer: tocá para leerlo" aria-label="Mensajes">🔔<b>'+un+'</b></button>':'')+(PX.devN?' <button type="button" class="sp-ib bell" data-act="myent" title="Tenés una devolución nueva de Tomauno: tocá para verla" aria-label="Devolución nueva">💬<b>'+PX.devN+'</b></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="mycomp" title="Tu composite: tarjeta de presentación para descargar, imprimir o compartir" aria-label="Mi composite"><span class="cmpi">🧩</span><small>MI COMPOSITE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="compo" title="Historias y posts: armá una imagen con tus fotos para compartir" aria-label="Historias y posts"><span class="cmpi">🎨</span><small>HISTORIAS Y POSTS</small></button>':'')+((S.gallery&&S.gallery.ruletaOn)?' <button type="button" class="sp-ib cmpb" data-act="myru" title="Ruleta Tomauno: mirá los requisitos para entrar, el sorteo y tus matchs" aria-label="Ruleta"><span class="cmpi">🎡</span><small>RULETA</small></button>':'')+(PX.entrena?' <button type="button" class="sp-ib cmpb" data-act="myent" title="ENTRÉNATE: practicá tus poses con la cámara y mandale tus mejores fotos a Tomauno" aria-label="Entrénate"><span class="cmpi">📷'+(PX.devN?'<i class="qdot"></i>':'')+'</span><small>ENTRÉNATE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb qlb" data-act="myql" title="Sumá chances: completá tu perfil con tus cualidades y subí de nivel" aria-label="Completar mi perfil"><span class="cmpi">✨'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'':'<i class="qdot"></i>')+'</span><small>'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'MI PERFIL':'SUMÁ CHANCES')+'</small></button>':'')+' '+castBtnHtml(' xs')+'</div><small>'+mine.length+' foto'+(mine.length===1?'':'s')+' tuya'+(mine.length===1?'':'s')+(_rv&&_rv.jobs?' · 💼 '+_rv.jobs+' trabajo'+(_rv.jobs===1?'':'s')+' realizado'+(_rv.jobs===1?'':'s'):'')+(_rv&&_rv.count?' · <span role="button" data-act="myrev" title="Ver tus reseñas" style="color:#f5c518;cursor:pointer;text-decoration:underline">★ '+String(_rv.avg).replace('.',',')+' ('+_rv.count+' reseña'+(_rv.count===1?'':'s')+')</span>':'')+'</small></div>'
    +'<div class="bt"><button type="button" class="sp-btn sm" data-act="mepids" title="'+(own?'Ver a todos los modelos de la galería':'Volver a ver solo tus fotos')+'">'+(own?'👥 VER MODELOS':'📷 MIS FOTOS')+'</button>'
    +'<button type="button" class="sp-btn sm" data-act="testi" title="'+TIPS.testi+'">💬 TESTIMONIOS</button><button type="button" class="sp-btn sm" data-act="mydata" title="'+TIPS.mydata+'">✏️ MIS DATOS</button>'
    +'<button type="button" class="sp-btn sm'+(un?' red':'')+'" data-act="mymsgs" title="'+TIPS.mymsgs+'">'+(un?'🔔':'💬')+' MENSAJES'+(un?' · <b>'+un+'</b>':'')+'</button>'
@@ -18204,6 +18222,7 @@ function renderTools(){
   if(adm&&models)m.push(tb('gmark','🔒 MARCAR A LAS QUE VEO'));
   var hasHdr=!adm&&!!S.gallery&&!!S.gallery.modelsMode&&S.hdrK===S.gallery.id+'|1';
   if((!ownOnly()||getMe())&&!hasHdr)m.push(tb('compo',(S.gallery&&S.gallery.shopMode)?'🛍 HISTORIA DE LA TIENDA':'🎨 HISTORIAS Y POSTS','',(S.gallery&&S.gallery.shopMode)?'Armá una imagen para tus historias o posts con tus productos, nombres y precios':'Armá una imagen para tus historias o posts con tus fotos'));
+  if(models&&adm)m.push(tb('ruadm','🎡 RULETA','','Ruleta Tomauno: requisitos, sorteo en vivo, ganadoras y matchs entre modelos'));
   if(models&&(PX.hasActive||adm)&&!(hasHdr&&PX.entrena))m.push(tb('prac','🏆 RETOS'+(adm&&PX.nuevas?' <b>'+PX.nuevas+'</b>':''),'',adm?'Retos: crear, activar o pausar y ver las sesiones nuevas de las modelos':'Practicá poses frente a la cámara con retos de Tomauno'));
   if(g.contest&&(adm||g.resultsRevealed))m.push(tb('podium','🏆 VER PREMIADOS'));
   if(adm){var SYSO=['play','faq','greload','diag','dups','share'],SYS=[];[t,m].forEach(function(L){for(var i=L.length-1;i>=0;i--){var mm=/data-act="([a-z0-9]+)"/.exec(L[i]);if(mm&&SYSO.indexOf(mm[1])>=0){SYS.push([SYSO.indexOf(mm[1]),L[i]]);L.splice(i,1)}}});SYS.sort(function(a,b){return a[0]-b[0]});var _sy=$('spSys');if(_sy){_sy.innerHTML=SYS.map(function(x){return x[1]}).join('');_sy.classList.toggle('tbw',!!S.tbWait)}}
@@ -18820,7 +18839,7 @@ function pxDevHtml(){var l=PX.devs||[];if(!l.length)return '';var h='<div class=
 function pxBig(fid){pxBigL([{id:fid}],0,'')}
 function pxBigL(list,i,cap){var d=document.createElement('div');d.className='px-bigov';d._i=i;function paint(){d.innerHTML='<img alt="" src="'+esc(thumb({fileId:list[d._i].id},1600))+'">'+(cap?'<div class="cap">'+esc(cap)+(list.length>1?' · '+(d._i+1)+' de '+list.length:'')+'</div>':'')+(list.length>1?'<button type="button" class="pv" data-d="-1" title="Anterior (←)">‹</button><button type="button" class="nx" data-d="1" title="Siguiente (→)">›</button>':'')+'<button type="button" class="x" title="Cerrar (Esc)">✕</button>'}
   d._go=function(k){d._i=(d._i+k+list.length)%list.length;paint()};paint();d.addEventListener('click',function(e){var bt=e.target.closest('button[data-d]');if(bt){e.stopPropagation();d._go(Number(bt.dataset.d));return}d.remove()});document.body.appendChild(d)}
-window.addEventListener('keydown',function(e){var o=document.querySelectorAll('.px-bigov');o=o[o.length-1];if(!o)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();o.remove()}else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&o._go){e.preventDefault();e.stopImmediatePropagation();o._go(e.key==='ArrowLeft'?-1:1)}},true);
+window.addEventListener('keydown',function(e){var o=document.querySelectorAll('.px-bigov,.ru-w');o=o[o.length-1];if(!o)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(o._stop)o._stop();o.remove()}else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&o._go){e.preventDefault();e.stopImmediatePropagation();o._go(e.key==='ArrowLeft'?-1:1)}},true);
 async function pxQuickPhotos(xw){
   toast('⏳ Buscando sus fotos…',2500);var c=CACHE[ckey(xw.galleryId)],ph=c&&c.photos;
   if(!ph){try{var r=await get({action:'specialGalleryPhotos',id:xw.galleryId,pin:PIN});ph=r.photos||[]}catch(e){toast(e.message||e,4000);return}}
@@ -19920,9 +19939,84 @@ function onx(el,ev,fn){el['on'+ev]=fn}
     b.classList.add('sp-press');setTimeout(function(){b.classList.remove('sp-press')},1100);
     if(!bar){bar=document.createElement('div');bar.id='spLoadBar';bar.innerHTML='<i></i>';document.body.appendChild(bar)}
     bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on');clearTimeout(tb);tb=setTimeout(function(){bar.classList.remove('on')},2600)},true)})();
-function storyDownload(){if(!ST.blob)return;saveBlob(ST.blob,storyName());toast('✓ Imagen descargada',3500)}
+/* ---------- V412 · Ruleta Tomauno + Match ---------- */
+var RU={d:null};
+function ruWaText(w,who){var n=String(who||w.name).split(' ')[0];return '¡Hola '+n+'! 🎉 Ganaste *'+(w.prize||'un premio')+'* en la Ruleta Tomauno.'+(w.until?' Vale hasta el '+w.until+'.':'')+' Coordinemos para usarlo. ¡Tomauno está con Vos!'}
+function ruWinHtml(w){var d=w.estado==='ENTREGADO';return '<div class="ru-w1'+(d?' ok':'')+'"><b>'+esc(w.name)+'</b> <small>'+esc(w.prize||'')+' · '+new Date(w.t).toLocaleDateString('es-AR')+(w.mode==='match'?' · MATCH':'')+'</small> '
+  +(w.tel?'<a class="sp-btn sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum(w.tel))+'?text='+encodeURIComponent(ruWaText(w,w.name.split(' + ')[0]))+'" title="Avisarle por WhatsApp que ganó">💬</a>':'')
+  +(w.tel2?'<a class="sp-btn sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum(w.tel2))+'?text='+encodeURIComponent(ruWaText(w,(w.name.split(' + ')[1]||'')))+'" title="Avisarle a la otra modelo por WhatsApp">💬2</a>':'')
+  +'<button type="button" class="sp-btn sm" data-ru="cp" data-w="'+esc(w.id)+'" title="Copiar el mensaje para pegarlo donde quieras">📋</button>'
+  +'<button type="button" class="sp-btn sm'+(d?'':' red')+'" data-ru="ent" data-w="'+esc(w.id)+'" title="'+(d?'Volver a marcarlo pendiente':'Marcar que ya usó o recibió el premio')+'">'+(d?'✓ ENTREGADO':'MARCAR ENTREGADO')+'</button></div>'}
+function ruAdHtml(d){var c=d.cfg,R=c.req;
+  return '<div class="ru-adm"><div class="ru-top"><label class="ru-sw"><input type="checkbox" id="ruOn"'+(c.on?' checked':'')+'> RULETA ACTIVA <small>(las modelos ven su botón 🎡)</small></label></div>'
+  +'<div class="sp-grid2"><label>Título<input id="ruTi" maxlength="60" value="'+esc(c.title)+'"></label><label>Vence<input id="ruUn" maxlength="40" placeholder="31/03/2027" value="'+esc(c.until)+'"></label></div>'
+  +'<label>Premio<input id="ruPz" maxlength="160" placeholder="Ej: 1 hora de photobook con una amiga" value="'+esc(c.prize)+'"></label>'
+  +'<div class="ru-rq"><b>Requisitos para entrar:</b><label><input type="checkbox" id="ruR1"'+(R.phys?' checked':'')+'> Medidas completas</label><label><input type="checkbox" id="ruR2"'+(R.photos?' checked':'')+'> 3 fotos subidas</label><label><input type="checkbox" id="ruR3"'+(R.retos?' checked':'')+'> 2 retos terminados</label><label><input type="checkbox" id="ruR4"'+(R.tools?' checked':'')+'> Probó composite o historias</label><label><input type="checkbox" id="ruNr"'+(c.norep?' checked':'')+'> No repetir ganadoras</label></div>'
+  +'<div class="ru-bt"><button type="button" class="sp-btn sm" data-ru="save" title="Guardar la configuración">💾 GUARDAR</button><button type="button" class="sp-btn red" data-ru="spin" title="Abrir la ruleta en pantalla completa y girar">🎡 GIRAR ('+d.elig.length+' ELEGIBLES)</button><button type="button" class="sp-btn" data-ru="spinm" title="Sortear entre las parejas que hicieron match">💞 SORTEAR MATCHS ('+d.matches.length+')</button></div>'
+  +'<details open><summary>✅ ELEGIBLES ('+d.elig.length+') <small>⭐ = boleto extra (historia mencionándote)</small></summary><div class="ru-ls">'+(d.elig.map(function(x){return '<label class="ru-r"><input type="checkbox" data-ru="ex" data-p="'+esc(x.pid)+'"'+(x.extra?' checked':'')+' title="Boleto extra: publicó una historia mencionando a Tomauno"> '+esc(x.name)+(x.extra?' ⭐':'')+'</label>'}).join('')||'<small>Todavía nadie cumple los requisitos.</small>')+'</div></details>'
+  +'<details><summary>⏳ LES FALTA ('+d.faltanN+')</summary><div class="ru-ls">'+d.faltan.map(function(x){return '<div class="ru-r"><b>'+esc(x.name)+'</b> <small>'+esc(x.miss.join(' · '))+'</small></div>'}).join('')+'</div></details>'
+  +'<details><summary>💞 MATCHS ('+d.matches.length+')</summary><div class="ru-ls">'+(d.matches.map(function(m){return '<div class="ru-r">'+esc(m.na)+' 💞 '+esc(m.nb)+'</div>'}).join('')||'<small>Todavía no hay matchs.</small>')+'</div></details>'
+  +'<div class="px-lbl">🏆 GANADORAS</div><div id="ruWs">'+(c.winners.map(ruWinHtml).join('')||'<small>Todavía no giraste la ruleta.</small>')+'</div></div>'}
+async function ruAdmin(){
+  var g=S.gallery;if(!g||!isAdm())return;var d;try{d=await get({action:'ruletaAdminV412',id:g.id,pin:PIN})}catch(e){toast(e.message||e,4000);return}
+  RU.d=d;RU.gid=g.id;dlg({title:'🎡 RULETA TOMAUNO',html:ruAdHtml(d),buttons:[{t:'CERRAR',v:'x',ttl:'Cerrar'}],wide:true});
+  setTimeout(function(){var b=$('spDlgB');if(b)b.onclick=ruAdClick},40)}
+function ruRead(){return {on:$('ruOn').checked,title:$('ruTi').value,until:$('ruUn').value,prize:$('ruPz').value,norep:$('ruNr').checked,req:{phys:$('ruR1').checked,photos:$('ruR2').checked,retos:$('ruR3').checked,tools:$('ruR4').checked}}}
+async function ruAdClick(e){
+  var el=e.target.closest('[data-ru]');if(!el)return;var a=el.dataset.ru,d=RU.d;
+  if(a==='ex'){try{await post({action:'ruletaExtraV412',pin:PIN,id:RU.gid,pid:el.dataset.p,v:el.checked})}catch(x){toast(x.message||x,4000)}return}
+  if(a==='cp'){var w=d.cfg.winners.filter(function(y){return y.id===el.dataset.w})[0];if(w)copyText(ruWaText(w,w.name.split(' + ')[0])).then(function(){toast('✓ Mensaje copiado',2500)});return}
+  if(a==='ent'){var w2=d.cfg.winners.filter(function(y){return y.id===el.dataset.w})[0];if(!w2)return;var est=w2.estado==='ENTREGADO'?'PENDIENTE':'ENTREGADO';try{await post({action:'ruletaEntregaV412',pin:PIN,id:RU.gid,wid:w2.id,estado:est});w2.estado=est;$('ruWs').innerHTML=d.cfg.winners.map(ruWinHtml).join('')}catch(x){toast(x.message||x,4000)}return}
+  if(a==='save'){try{await post(Object.assign({action:'ruletaCfgSaveV412',pin:PIN,id:RU.gid},ruRead()));var r=ruRead();d.cfg.on=r.on;d.cfg.title=r.title;d.cfg.until=r.until;d.cfg.prize=r.prize;d.cfg.norep=r.norep;d.cfg.req=r.req;if(S.gallery)S.gallery.ruletaOn=r.on;toast('✓ Ruleta guardada',2500);ruAdmin()}catch(x){toast(x.message||x,4000)}return}
+  if(a==='spin'||a==='spinm'){try{await post(Object.assign({action:'ruletaCfgSaveV412',pin:PIN,id:RU.gid},ruRead()))}catch(x){}
+    try{var r2=await post({action:'ruletaGirarV412',pin:PIN,id:RU.gid,mode:a==='spinm'?'match':'all'});if(dlgResolve){dlgResolve({v:'x'});dlgResolve=null}closeLayer('spDialog');ruWheel(r2.entries,r2.winner,a==='spinm')}catch(x){toast(x.message||x,5000)}}}
+function ruWheel(entries,win,isMatch){
+  var o=document.createElement('div');o.className='ru-w';
+  o.innerHTML='<div class="ru-ttl">🎡 '+esc((RU.d&&RU.d.cfg.title)||'RULETA TOMAUNO')+'</div><div class="ru-tk" id="ruTk">&nbsp;</div><div class="ru-stage"><div class="ru-ptr">▼</div><canvas id="ruCv" width="640" height="640"></canvas></div><div class="ru-res" id="ruRes"></div><button type="button" class="ru-x" title="Cerrar (Esc)">✕</button>';
+  document.body.appendChild(o);o.querySelector('.ru-x').onclick=function(){if(o._stop)o._stop();o.remove();ruAdmin()};
+  var cv=o.querySelector('#ruCv'),cx=cv.getContext('2d'),N=entries.length,seg=2*Math.PI/N,cols=['#ff0000','#111111','#ffffff'],
+  mine=[];entries.forEach(function(x,i){if(x.pid===win.pid)mine.push(i)});var tgt=mine[Math.floor(Math.random()*mine.length)];
+  function draw(rot){cx.clearRect(0,0,640,640);cx.save();cx.translate(320,320);cx.rotate(rot);
+    for(var i=0;i<N;i++){cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,310,i*seg,(i+1)*seg);cx.closePath();cx.fillStyle=cols[(i===N-1&&i%3===0)?1:i%3];cx.fill();cx.strokeStyle='#000';cx.lineWidth=N>60?0:2;cx.stroke();
+      if(N<=40){cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle=(i%3===0)?'#fff':(i%3===1?'#fff':'#111');cx.font='700 '+(N>24?14:18)+'px Montserrat,Arial';cx.textAlign='right';cx.fillText(entries[i].name.slice(0,20),296,6);cx.restore()}}
+    cx.restore();cx.beginPath();cx.arc(320,320,46,0,7);cx.fillStyle='#000';cx.fill();cx.lineWidth=5;cx.strokeStyle='#ff0000';cx.stroke();cx.fillStyle='#fff';cx.font='900 20px Montserrat,Arial';cx.textAlign='center';cx.fillText('TOMA',320,318);cx.fillStyle='#f00';cx.fillText('UNO',320,342)}
+  /* el puntero está arriba (-90°): el centro del segmento ganador debe quedar ahí */
+  var turns=6+Math.floor(Math.random()*2),final=(-Math.PI/2-(tgt*seg+seg/2))+turns*2*Math.PI*-1+0,start=0,t0=performance.now(),dur=7000,raf=0,tk=o.querySelector('#ruTk');
+  final=-turns*2*Math.PI+(-Math.PI/2-(tgt*seg+seg/2));
+  o._stop=function(){cancelAnimationFrame(raf)};draw(0);
+  function name(rot){var a=((-Math.PI/2-rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),i=Math.floor(a/seg)%N;return entries[i].name}
+  function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4),rot=start+(final-start)*e;draw(rot);tk.textContent=name(rot);
+    if(k<1)raf=requestAnimationFrame(step);else{tk.textContent='';var rs=o.querySelector('#ruRes');rs.innerHTML='<div class="ru-win"><small>'+(isMatch?'💞 PAREJA GANADORA':'🏆 GANADORA')+'</small><b>'+esc(win.name)+'</b><i>'+esc(win.prize||'')+'</i></div>';ruConfetti(o);try{pxBeep(880,.15);setTimeout(function(){pxBeep(1175,.25)},180)}catch(e){}}}
+  raf=requestAnimationFrame(step)}
+function ruConfetti(o){var em=['🎉','✨','🔴','⚪','⚫','🎊'];for(var i=0;i<46;i++){var s=document.createElement('span');s.className='ru-cf';s.textContent=em[i%em.length];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(16+Math.random()*22)+'px';o.appendChild(s)}}
+/* lado modelo */
+async function ruMine(){
+  var m=getMe(),g=S.gallery;if(!m||!m.pid||!g)return;var d;try{d=await get({action:'ruletaMiV412',galleryId:g.id,pid:m.pid,token:m.token})}catch(e){toast(e.message||e,4000);return}
+  RU.m=d;RU.pk=d.picks.map(function(p){return p.pid});RU.pn={};d.picks.forEach(function(p){RU.pn[p.pid]=p.name});d.cands.forEach(function(p){RU.pn[p.pid]=p.name});
+  dlg({title:'🎡 '+(d.title||'RULETA TOMAUNO'),html:ruMeHtml(d),buttons:[{t:'CERRAR',v:'x',ttl:'Cerrar'}],wide:false});
+  setTimeout(function(){var b=$('spDlgB');if(b){b.onclick=ruMeClick;b.oninput=function(e){if(e.target.id==='ruQ')ruCands()}}ruCands()},40)}
+function ruMeHtml(d){
+  return '<div class="ru-me">'+(d.on?'':'<div class="ru-off">La ruleta no está activa por ahora.</div>')
+  +(d.prize?'<div class="ru-pz">🎁 <b>'+esc(d.prize)+'</b>'+(d.until?'<small>Vale hasta el '+esc(d.until)+'</small>':'')+'</div>':'')
+  +'<div class="px-lbl">PARA ENTRAR AL SORTEO</div>'+d.items.map(function(x){return '<div class="ru-it'+(x.ok?' ok':'')+'"><i>'+(x.ok?'✓':'○')+'</i><span>'+esc(x.t)+(x.x?'<small>'+esc(x.x)+'</small>':'')+'</span></div>'}).join('')
+  +'<div class="ru-st'+(d.elig?' ok':'')+'">'+(d.elig?'¡Ya estás en la ruleta!'+(d.extra?' ⭐ Tenés un boleto extra.':''):'Todavía te faltan pasos para entrar.')+'</div>'
+  +'<small class="ru-hint">⭐ Boleto extra: publicá una historia mencionando a @tomaunomodels y avisanos.</small>'
+  +'<div class="px-lbl" style="margin-top:14px">💞 MATCH</div><p class="ru-p">Elegí hasta 3 modelos con quienes te gustaría hacer una mini sesión. Si ellas también te eligen, ¡hay match!</p>'
+  +'<div id="ruPk" class="ru-ch"></div><input id="ruQ" placeholder="Buscar modelo por nombre…" autocomplete="off"><div id="ruCl" class="ru-cl"></div>'
+  +'<div class="ru-bt"><button type="button" class="sp-btn sm red" data-ru="pk" title="Guardar mis elecciones">GUARDAR MIS ELECCIONES</button></div>'
+  +'<div id="ruMt">'+ruMtHtml(d.matches)+'</div></div>'}
+function ruMtHtml(l){return l.length?'<div class="ru-mt"><b>💞 TUS MATCHS</b>'+l.map(function(x){return '<div>🎉 ¡Match con <b>'+esc(x.name)+'</b>!</div>'}).join('')+'<small>Escribile por los mensajes de la plataforma para coordinar.</small></div>':'<small class="ru-hint">Todavía no tenés matchs.</small>'}
+function ruCands(){var q=String(($('ruQ')||{}).value||'').toLowerCase().trim(),l=(RU.m.cands||[]).filter(function(x){return RU.pk.indexOf(x.pid)<0&&(!q||x.name.toLowerCase().indexOf(q)>=0)}).slice(0,30);
+  var cl=$('ruCl');if(cl)cl.innerHTML=l.map(function(x){return '<button type="button" data-ru="add" data-p="'+esc(x.pid)+'">+ '+esc(x.name)+'</button>'}).join('')||'<small>No hay resultados.</small>';
+  var pk=$('ruPk');if(pk)pk.innerHTML=RU.pk.length?RU.pk.map(function(p){return '<span>'+esc(RU.pn[p]||'')+' <button type="button" data-ru="rm" data-p="'+esc(p)+'" title="Quitar">✕</button></span>'}).join(''):'<small>Todavía no elegiste a nadie.</small>'}
+async function ruMeClick(e){var el=e.target.closest('[data-ru]');if(!el)return;var a=el.dataset.ru;
+  if(a==='add'){if(RU.pk.length>=3){toast('Podés elegir hasta 3 modelos.',3000);return}RU.pk.push(el.dataset.p);ruCands();return}
+  if(a==='rm'){RU.pk=RU.pk.filter(function(x){return x!==el.dataset.p});ruCands();return}
+  if(a==='pk'){var m=getMe();try{var r=await post({action:'ruletaPickV412',galleryId:S.gallery.id,pid:m.pid,token:m.token,picks:RU.pk});toast('✓ Elecciones guardadas',2500);var d=$('ruMt');if(d)d.innerHTML=ruMtHtml(r.matches||[])}catch(x){toast(x.message||x,4000)}}}
+function ruUse(){try{var m=getMe();if(!m||!m.pid||admView())return;post({action:'toolUseV412',galleryId:S.gallery.id,pid:m.pid,token:m.token,tool:'story'}).catch(function(){})}catch(e){}}
+function storyDownload(){if(!ST.blob)return;ruUse();saveBlob(ST.blob,storyName());toast('✓ Imagen descargada',3500)}
 function storyCopyImg(){
-  if(!ST.blob)return;
+  if(!ST.blob)return;ruUse();
   try{
     navigator.clipboard.write([new ClipboardItem({'image/png':ST.blob})]).then(function(){toast('✓ Imagen copiada. Pegala con Ctrl+V en WhatsApp Web o donde quieras.',4500)}).catch(function(){saveBlob(ST.blob,storyName());toast('Tu navegador no dejó copiar la imagen: se descargó.',4500)});
   }catch(e){saveBlob(ST.blob,storyName());toast('No se pudo copiar la imagen: se descargó.',4500)}
@@ -23227,6 +23321,8 @@ function handleAct(a,el,e){
     case 'rmreq':requestRemoval();break;
     case 'memenu':openMeMenu();break;
     case 'mycomp':myComposite();break;
+    case 'myru':ruMine();break;
+    case 'ruadm':ruAdmin();break;
     case 'mysv':openServices();break;
     case 'nwp':openNewPanel();break;
     case 'castp':openCastPanel();break;
