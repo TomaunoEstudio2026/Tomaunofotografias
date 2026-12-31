@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 427</small></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 431</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14022,7 +14022,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V427</div>
+<div id="v110Version">TOMAUNO FOTOS · V431</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -16978,6 +16978,17 @@ body:has(#spViewer.open) #spPendTab{display:none}
 
 /* V427 */
 .sp-mbtn{position:relative}.sp-mbtn .mb{position:absolute;top:-7px;right:-7px;background:#ff0000;color:#fff;border-radius:999px;min-width:17px;height:17px;font-size:11px;line-height:17px;text-align:center;padding:0 4px}
+#spDialog{z-index:2147483647!important}
+
+.ru-ttl{color:#fff;font-size:15px;font-weight:800;letter-spacing:.3px;margin-right:auto}
+.ru-cl{max-height:290px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-right:4px}
+#spMsgLk{background:#151517;color:#fff;border:1px solid #444;border-radius:8px;font:700 13px Arial;padding:6px 4px;max-width:64px;cursor:pointer}
+
+.lv-qr{position:absolute;right:14px;bottom:14px;background:#fff;color:#000;border-radius:10px;padding:8px 8px 6px;text-align:center;z-index:5;line-height:1}.lv-qr canvas{display:block;width:120px;height:120px}.lv-qr small{display:block;margin-top:4px;font:800 10px Arial;letter-spacing:.3px}
+@media(max-width:600px){.lv-qr canvas{width:84px;height:84px}}
+
+@keyframes lvFl{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}.lv-tag{animation:lvFl 3.5s ease-in-out infinite}.lv-tag.new{animation:ruPop .6s ease-out,lvFl 3.5s ease-in-out .6s infinite}
+.lv-pl{max-height:55vh;overflow:auto}.lv-ph{margin:10px 0 4px;font-weight:800;color:#f66}.lv-pr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #222}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17265,7 +17276,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
   <div class="sp-hd"><div><div class="sp-title" id="spMsgT">💬 MENSAJES</div><div class="sp-muted" id="spMsgS"></div></div><button type="button" class="sp-btn sm" data-act="msgclose">✕</button></div>
   <div id="spMsgBar" class="sp-row" style="gap:6px;margin:2px 0 4px"></div>
   <div id="spMsgBody" class="sp-msgbody"></div>
-  <div id="spMsgForm" class="sp-msgform"><div id="spMsgSug" class="sp-sug"></div><div id="spMsgEm" class="sp-em" style="display:none"></div><textarea id="spMsgTx" rows="2" maxlength="1000" placeholder="Escribí tu mensaje…"></textarea><div class="sp-msgrow"><div class="sp-row"><button type="button" class="sp-btn sm" data-act="msgem" title="Agregar una carita o emoji">😊</button><button type="button" class="sp-btn sm" data-act="msgmen" title="Mencionar a otra modelo de la galería">👤 MENCIONAR MODELO</button><button type="button" class="sp-btn sm" id="spMsgWa" data-act="msgwa" style="display:none">📲 AVISARLE POR WHATSAPP</button></div><button type="button" class="sp-btn red" id="spMsgSend" data-act="msgsend">ENVIAR</button></div></div>
+  <div id="spMsgForm" class="sp-msgform"><div id="spMsgSug" class="sp-sug"></div><div id="spMsgEm" class="sp-em" style="display:none"></div><textarea id="spMsgTx" rows="2" maxlength="1000" placeholder="Escribí tu mensaje…"></textarea><div class="sp-msgrow"><div class="sp-row"><button type="button" class="sp-btn sm" data-act="msgem" title="Agregar una carita o emoji">😊</button><select id="spMsgLk" class="sp-lk" style="display:none" title="Agregar un botón que le abre una sección a la modelo"></select><button type="button" class="sp-btn sm" data-act="msgmen" title="Mencionar a otra modelo de la galería">👤 MENCIONAR MODELO</button><button type="button" class="sp-btn sm" id="spMsgWa" data-act="msgwa" style="display:none">📲 AVISARLE POR WHATSAPP</button></div><button type="button" class="sp-btn red" id="spMsgSend" data-act="msgsend">ENVIAR</button></div></div>
 </div></div>
 </div></div>
 <div id="spNote" class="sp-layer sp-modal" aria-hidden="true"><div class="sp-box narrow" style="width:min(520px,96vw)">
@@ -17338,7 +17349,7 @@ body:has(#spViewer.open) #spPendTab{display:none}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V427';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V431';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -17347,7 +17358,7 @@ function takenMs(p){var t=p.taken?Date.parse(p.taken):0;return t||Date.parse(p.d
 var S={gallery:null,photos:[],view:[],idx:0,admin:false,asPublic:false,filter:'',flt:'',seq:0,play:null,pod:null,fromAdmin:false,q:'',ov:false,
   sort:'taken'};
 var CACHE={};
-var SRV_MIN=396,SRV={v:null,warned:false};
+var SRV_MIN=397,SRV={v:null,warned:false};
 var ROLES=[['modelo','Modelo'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['lugar','Lugar / Estudio'],['instituto','Instituto'],['profesor','Profesor'],['asistente','Asistente'],['otro','Otro']];
 var LEAD_ROLES=[['modelo','Modelo'],['baile','Bailarín/a'],['musica','Músico/a'],['actuacion','Actor / Actriz'],['maquillaje','Make up'],['estilismo','Estilismo'],['diseno','Diseño'],['accesorios','Accesorios'],['peinado','Peinado'],['fotografia','Fotografía'],['produccion','Producción'],['otro','Otro']];
 var ROLE_MAP={baile:'Baile',musica:'Música',actuacion:'Actuación'};ROLES.concat(LEAD_ROLES).forEach(function(r){ROLE_MAP[r[0]]=r[1]});
@@ -20035,7 +20046,7 @@ function ruAdHtml(d){var c=d.cfg,R=c.req,n=Object.keys(RU.flSet||{}).length;RU.t
   +'<div class="ru-rq"><label><input type="checkbox" id="ruR1"'+(R.phys?' checked':'')+'> Medidas completas</label><label><input type="checkbox" id="ruR2"'+(R.photos?' checked':'')+'> 3 fotos subidas</label><label><input type="checkbox" id="ruR3"'+(R.retos?' checked':'')+'> 2 retos terminados</label><label><input type="checkbox" id="ruR4"'+(R.tools?' checked':'')+'> Probó composite o historias</label><label title="Marcó al menos 3 cualidades en su ficha"><input type="checkbox" id="ruR5"'+(R.quals?' checked':'')+'> 3 cualidades marcadas</label><label><input type="checkbox" id="ruNr"'+(c.norep?' checked':'')+'> No repetir ganadoras</label>'
   +'<label class="ru-fl2" title="Usa solo las modelos que se ven ahora en la galería (según el filtro que dejaste puesto: altura, edad, agencia, sexo, experiencia…)"><input type="checkbox" id="ruFl"> 🔎 Solo las que muestra la galería ('+n+')</label></div>'
   +'<div class="ru-bt"><button type="button" class="sp-btn red" id="ruSp" data-ru="spin" title="Abrir la ruleta a pantalla completa">🎡 GIRAR</button><button type="button" class="sp-btn sm" data-ru="txt" title="Textos listos para copiar y mandar por WhatsApp">📣 TEXTOS</button></div>'
-  +'<div class="ru-lv0"><b>🔴 SALA EN VIVO</b> <small>(opcional: para sortear con todas conectadas)</small> <label><input type="radio" name="ruLvM" value="reg" checked> Solo registradas</label><label><input type="radio" name="ruLvM" value="pub"> Público en general</label><button type="button" class="sp-btn sm red" data-ru="lvopen" title="Abre la sala: las modelos entran con el link y vos girás la ruleta en vivo">▶ ABRIR SALA</button></div>'
+  +'<div class="ru-lv0"><b>🔴 SALA EN VIVO</b> <small>(opcional: para sortear con todas conectadas)</small> <label><input type="radio" name="ruLvM" value="reg" checked> Solo registradas</label><label><input type="radio" name="ruLvM" value="pub"> Público en general</label><button type="button" class="sp-btn sm red" data-ru="lvopen" title="Abre la sala: las modelos entran con el link y vos girás la ruleta en vivo">▶ ABRIR SALA</button><button type="button" class="sp-btn sm" data-ru="lvpart" title="Lista de todas las personas que entraron a salas en vivo, con su WhatsApp">👥 QUIÉNES PARTICIPARON</button></div>'
   +'<details><summary id="ruElT">✅ ELEGIBLES</summary><div class="ru-ls" id="ruEl"></div></details></div>'
   +'<div class="ru-pane'+(T==='m'?' on':'')+'" data-p="m">'
   +'<div class="ru-top"><label class="ru-sw" title="Abierto: las modelos ven el botón 💞 MATCH. Cerrado: se les va el botón y no pueden elegir más. Lo ya elegido queda guardado."><input type="checkbox" id="ruOn"'+(c.on?' checked':'')+'> <span id="ruOnT">'+(c.on?'💞 MATCH ABIERTO para las modelos':'💞 MATCH CERRADO (las modelos no lo ven)')+'</span></label></div>'
@@ -20060,7 +20071,7 @@ function ruTexts(){var r=ruRead(),o=location.origin+location.pathname.replace(/i
    {g:'m',k:'💞 MATCH',t:'💞 *¡LLEGÓ EL MATCH TOMAUNO!* 💞\n\n¿Con quién te gustaría hacer una sesión de fotos? 📸✨\n\n👉 Entrá a tu perfil y tocá *💞 MATCH*\n👉 Elegí hasta *3 compañeras* con las que te encantaría producir\n👉 Si ella *también te elige a vos*… ¡*HAY MATCH!* 😍🎉\n'+(r.until?'\n⏰ Tenés tiempo hasta el *'+r.until+'*.':'')+'\n🎡 Cuando cierre hago la *RULETA* por historias de Instagram @tomaunomodels y sale la *PAREJA GANADORA*: ¡una *sesión de fotos juntas*! 🎁'+(r.prize?' ('+r.prize+')':'')+'\n\n📲 Si no ves el botón, actualizá la página.\n\n*¡Participá, hacé match y entrá seguido a la plataforma!* 💫\n¡Tomauno está con Vos! ❤️🤍🖤'}]}
 function ruTxtWin(){var old=document.querySelector('.ru-fl');if(old){old.remove();return}var T=ruTexts().filter(function(x){return x.g===RU.tab}),f=document.createElement('div'),cur=0;T.forEach(function(x){var v=null;try{v=localStorage.getItem(ruTxtKey(x.k))}catch(e){}if(v)x.t=v});f.className='ru-fl';
   function keep(){var ta=f.querySelector('textarea');if(ta){T[cur].t=ta.value;try{localStorage.setItem(ruTxtKey(T[cur].k),ta.value)}catch(e){}}}
-  function paint(){f.innerHTML='<div class="ru-fh">'+T.map(function(t,i){return '<button type="button" class="ru-tab'+(i===cur?' on':'')+'" data-i="'+i+'">'+t.k+'</button>'}).join('')+'<button type="button" class="ru-fx" title="Cerrar">✕</button></div><textarea rows="11" title="Podés editar el texto antes de copiarlo">'+esc(T[cur].t)+'</textarea><div class="ru-fa"><button type="button" class="sp-btn sm" data-rs="1" title="Volver al texto original (se arma con tu título, premio y fecha)">↺ ORIGINAL</button><button type="button" class="sp-btn red" data-cp="1" title="Copiar el texto">📋 COPIAR</button><button type="button" class="sp-btn" data-wa="1" title="Abrir WhatsApp con este texto; elegís a quién mandarlo">💬 WHATSAPP</button></div>'}
+  function paint(){f.innerHTML='<div class="ru-fh">'+T.map(function(t,i){if(T.length<2)return '<b class="ru-ttl">'+t.k+'</b>';return '<button type="button" class="ru-tab'+(i===cur?' on':'')+'" data-i="'+i+'">'+t.k+'</button>'}).join('')+'<button type="button" class="ru-fx" title="Cerrar">✕</button></div><textarea rows="11" title="Podés editar el texto antes de copiarlo">'+esc(T[cur].t)+'</textarea><div class="ru-fa"><button type="button" class="sp-btn sm" data-rs="1" title="Volver al texto original (se arma con tu título, premio y fecha)">↺ ORIGINAL</button><button type="button" class="sp-btn red" data-cp="1" title="Copiar el texto">📋 COPIAR</button><button type="button" class="sp-btn" data-wa="1" title="Abrir WhatsApp con este texto; elegís a quién mandarlo">💬 WHATSAPP</button></div>'}
   f.onclick=function(e){if(e.target.closest('[data-rs]')){try{localStorage.removeItem(ruTxtKey(T[cur].k))}catch(x){}T[cur].t=ruTexts().filter(function(y){return y.k===T[cur].k})[0].t;paint();return}var t=e.target.closest('.ru-tab');if(t){keep();cur=+t.dataset.i;paint();return}if(e.target.closest('.ru-fx')){f.remove();return}keep();if(e.target.closest('[data-cp]'))copyText(T[cur].t).then(function(){toast('✓ Texto copiado',2500)});if(e.target.closest('[data-wa]'))window.open('https://wa.me/?text='+encodeURIComponent(T[cur].t),'_blank','noopener')};
   paint();document.body.appendChild(f)}
 async function ruAdClick(e){
@@ -20072,6 +20083,7 @@ async function ruAdClick(e){
   if(a==='cp'){var w=d.cfg.winners.filter(function(y){return y.id===el.dataset.w})[0];if(w)copyText(ruWaText(w,w.name.split(' + ')[0])).then(function(){ruSay('✓ Mensaje copiado')});return}
   if(a==='ent'){var w2=d.cfg.winners.filter(function(y){return y.id===el.dataset.w})[0];if(!w2)return;var est=el.checked?'ENTREGADO':'PENDIENTE';try{await post({action:'ruletaEntregaV412',pin:PIN,id:RU.gid,wid:w2.id,estado:est});w2.estado=est;ruWsPaint()}catch(x){el.checked=!el.checked;ruSay(x.message||x)}return}
   if(a==='del'||a==='delall'){if(!el.dataset.sure){el.dataset.sure='1';var t0=el.textContent;el.textContent='¿SEGURO?';setTimeout(function(){if(el.isConnected){delete el.dataset.sure;el.textContent=t0}},3000);return}var wid=a==='delall'?'*':el.dataset.w;try{await post({action:'ruletaEntregaV412',pin:PIN,id:RU.gid,wid:wid,estado:'BORRAR'});d.cfg.winners=wid==='*'?[]:d.cfg.winners.filter(function(y){return y.id!==wid});ruWsPaint();ruRefresh()}catch(x){ruSay(x.message||x)}return}
+  if(a==='lvpart'){ruPartList(RU.gid);return}
   if(a==='lvopen'){el.disabled=true;var rr=ruRead();try{await post({action:'ruLiveStartV417',pin:PIN,id:RU.gid,mode:ruLvMode(),title:rr.title,prize:rr.prize,until:rr.until});ruLiveOpen(RU.gid,true)}catch(x){ruSay(x.message||x)}el.disabled=false;return}
   if(a==='rf'){ruReload();return}
   if(a==='txt'){ruTxtWin();return}
@@ -20095,24 +20107,38 @@ function ruWheel(mode){
     entries=r2.entries;N=entries.length;seg=2*Math.PI/N;var mine=[];entries.forEach(function(x,i){if(x.pid===last.pid)mine.push(i)});var tgt=mine[Math.floor(Math.random()*mine.length)];
     var start=rot%(2*Math.PI),base=-Math.PI/2-(tgt*seg+seg/2),final=base+2*Math.PI*Math.floor((start-(6+Math.floor(Math.random()*2))*2*Math.PI-base)/(2*Math.PI)),t0=performance.now(),dur=7000;
     function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);rot=start+(final-start)*e;draw(rot);tk.textContent=nameAt(rot);
-      if(k<1)raf=requestAnimationFrame(step);else{rot=final;tk.innerHTML='&nbsp;';res.innerHTML='<div class="ru-win"><small>'+(isMatch?'💞 PAREJA GANADORA':'🏆 GANADORA')+'</small><b>'+esc(last.name)+'</b><i>'+esc(last.prize||'')+'</i></div>';ruConfetti(o);try{pxBeep(880,.15);setTimeout(function(){pxBeep(1175,.25)},180)}catch(e){}busy=false;go.disabled=false;go.textContent='🔁 VOLVER A GIRAR';go.title='Quita esta ganadora y vuelve a sortear';ruWsPaint()}}
+      if(k<1)raf=requestAnimationFrame(step);else{rot=final;tk.innerHTML='&nbsp;';res.innerHTML='<div class="ru-win"><small>'+(isMatch?'💞 PAREJA GANADORA':'🏆 GANADORA')+'</small><b>'+esc(last.name)+'</b><i>'+esc(last.prize||'')+'</i></div>';ruConfetti(o);try{lvAc();lvTone(880,.15,.25);setTimeout(function(){lvTone(1175,.3,.25)},180);setTimeout(lvClap,350)}catch(e){}busy=false;go.disabled=false;go.textContent='🔁 VOLVER A GIRAR';go.title='Quita esta ganadora y vuelve a sortear';ruWsPaint()}}
     raf=requestAnimationFrame(step)}
   go.onclick=spin;cv.onclick=function(ev){var b=cv.getBoundingClientRect(),dx=ev.clientX-b.left-b.width/2,dy=ev.clientY-b.top-b.height/2;if(Math.hypot(dx,dy)<b.width*.08)spin()}}
 function ruConfetti(o){var em=['🎉','✨','🔴','⚪','⚫','🎊'];for(var i=0;i<46;i++){var s=document.createElement('span');s.className='ru-cf';s.textContent=em[i%em.length];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(16+Math.random()*22)+'px';o.appendChild(s)}}
 /* ---------- V417 · Ruleta en vivo ---------- */
-var LV={o:null,t:0,raf:0,off:0,ver:'',st:null,spinId:'',seen:{},joined:false,busy:false};
+var LV={ac:null,k:'',hb:0,o:null,t:0,raf:0,off:0,ver:'',st:null,spinId:'',seen:{},joined:false,busy:false};
 function ruDrawW(cx,entries,rot){var N=entries.length,seg=2*Math.PI/N,cols=['#ff0000','#000000','#ffffff'];cx.clearRect(0,0,640,640);cx.save();cx.translate(320,320);cx.rotate(rot);
   for(var i=0;i<N;i++){cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,310,i*seg,(i+1)*seg);cx.closePath();cx.fillStyle=cols[(i===N-1&&i%3===0)?1:i%3];cx.fill();cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=N>60?0:1.5;cx.stroke();
     if(N<=40){cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle=(i%3===2)?'#000':'#fff';cx.font='700 '+(N>24?14:18)+'px Montserrat,Arial';cx.textAlign='right';cx.fillText(String(entries[i].name||entries[i]).slice(0,20),296,6);cx.restore()}}
   cx.restore();cx.beginPath();cx.arc(320,320,46,0,7);cx.fillStyle='#000';cx.fill();cx.lineWidth=5;cx.strokeStyle='#ff0000';cx.stroke();cx.fillStyle='#fff';cx.font='900 20px Montserrat,Arial';cx.textAlign='center';cx.fillText('TOMA',320,318);cx.fillStyle='#f00';cx.fillText('UNO',320,342)}
 function openExt(u){try{var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);copyText(u).catch(function(){});toast('📁 Abriendo Drive… (si no se abre, el link quedó copiado: pegalo en el navegador)',5000)}catch(e){copyText(u);toast('Link de Drive copiado: pegalo en el navegador.',5000)}}
+var LV_EM=['🦊','🐼','🦄','🐯','🐸','🐙','🦋','🐝','🦁','🐧','🐬','🌈','⭐','🔥','🍀','🌸','🍒','🎈','🎀','💎','🌟','🐰','🦜','🐢'];
+function lvH(n){var h=0;n=String(n);for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return h}
+function lvEm(n){return LV_EM[lvH(n)%LV_EM.length]}
+function lvAc(){try{if(!LV.ac){var C=window.AudioContext||window.webkitAudioContext;if(C)LV.ac=new C()}if(LV.ac&&LV.ac.state==='suspended')LV.ac.resume()}catch(e){}return LV.ac}
+function lvTone(f,d,v,ty){var a=LV.ac;if(!a)return;try{var o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function lvTick(){lvTone(1500,.035,.18,'square')}
+function lvClap(){var a=LV.ac;if(!a)return;try{var len=Math.floor(a.sampleRate*2.6),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++){var t=i/a.sampleRate,env=Math.max(0,1-t/2.6)*(Math.random()<.003?1:.25)*(1+Math.sin(t*30)*.5);d[i]=(Math.random()*2-1)*env}var s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=2200;f.Q.value=.6;g.gain.value=.9;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}catch(e){}}
+async function ruPartList(gid){var r;try{r=await get({action:'ruLivePartV430',galleryId:gid,pin:PIN},0,15000)}catch(e){toast(e.message||e,4000);return}
+  var L=r.list||[];if(!L.length){toast('Todavía no entró nadie a una sala en vivo.',3500);return}
+  var by={},ord=[];L.forEach(function(x){if(!by[x.sid]){by[x.sid]=[];ord.push(x.sid)}by[x.sid].push(x)});
+  var h='<div class="lv-pl">'+ord.map(function(sid){var a=by[sid].slice().reverse(),d=new Date(a[0].t||0);return '<div class="lv-ph">Sala del '+d.toLocaleDateString('es-AR')+' '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+' · <b>'+a.length+'</b></div>'+a.map(function(x){return '<div class="lv-pr"><span>'+esc(x.n)+'</span>'+(x.tel?'<a class="sp-btn sm" target="_blank" rel="noopener" href="https://wa.me/'+esc(waNum(x.tel))+'" title="Escribirle por WhatsApp">📱 '+esc(x.tel)+'</a>':'<small>sin WhatsApp</small>')+'</div>'}).join('')}).join('')+'</div>';
+  var res=await dlg({title:'👥 QUIÉNES PARTICIPARON',html:h,wide:true,x:true,stack:true,buttons:[{t:'CERRAR',v:'x'},{t:'COPIAR LISTA',v:'cp',cls:'red',ttl:'Copia nombres y WhatsApp para pegar donde quieras'}]});
+  if(res&&res.v==='cp'){var t=ord.map(function(sid){return by[sid].slice().reverse().map(function(x){return x.n+(x.tel?' — '+x.tel:'')}).join('\n')}).join('\n\n');copyText(t).then(function(){toast('✓ Lista copiada',3000)})}}
 function ruLiveLink(gid){return location.origin+location.pathname.replace(/index\.html$/,'')+'?ruleta='+encodeURIComponent(gid)}
-function ruLiveStop(){clearInterval(LV.t);cancelAnimationFrame(LV.raf);LV.t=0;LV.raf=0}
+function ruLiveStop(){try{if(LV.wl){LV.wl.release();LV.wl=null}}catch(e){}clearInterval(LV.t);clearInterval(LV.hb);LV.hb=0;cancelAnimationFrame(LV.raf);LV.t=0;LV.raf=0}
 function ruLiveOpen(gid,admin){
   if(LV.o){ruLiveStop();LV.o.remove()}
   var o=document.createElement('div');o.className='ru-w ru-lv';LV.o=o;LV.gid=gid;LV.admin=!!admin;LV.ver='';LV.st=null;LV.spinId='';LV.seen={};LV.joined=false;LV.busy=false;
   o.innerHTML='<div class="ru-ttl" id="lvT">🎡 RULETA EN VIVO</div><div class="lv-sub" id="lvS">Conectando…</div><div class="lv-body" id="lvB"></div><div class="lv-bar" id="lvBar"></div><button type="button" class="ru-x" title="Salir (Esc)">✕</button>';
-  document.body.appendChild(o);o._stop=function(){ruLiveStop();if(LV.admin)try{ruWsPaint()}catch(e){}};
+  document.body.appendChild(o);if(admin){var qd=document.createElement('div');qd.className='lv-qr';qd.title='Quien escanea este QR entra a la sala desde su celular';qd.innerHTML='<canvas id="lvQr" width="150" height="150"></canvas><small>ESCANEÁ Y PARTICIPÁ</small>';o.appendChild(qd);try{qrToCanvas(qd.querySelector('canvas'),ruLiveLink(gid),150)}catch(e){}}
+  o._stop=function(){ruLiveStop();if(LV.admin)try{ruWsPaint()}catch(e){}};
   o.querySelector('.ru-x').onclick=function(){o._stop();o.remove()};
   o.addEventListener('click',ruLiveClick);ruLivePoll();LV.t=setInterval(ruLivePoll,admin?2000:3000)}
 async function ruLivePoll(){if(LV.busy||!LV.o)return;LV.busy=true;
@@ -20126,7 +20152,7 @@ function ruLivePaint(){var o=LV.o;if(!o)return;var s=LV.st||{},T=o.querySelector
   if(s.spin&&s.spin.id!==LV.spinId){LV.spinId=s.spin.id;ruLiveSpin(s.spin);return}
   if(s.spin&&LV.spinId===s.spin.id){if(LV.admin)ruLiveBarAdmin(bar,s);return}
   var n=s.n||0;S_.innerHTML=(s.open?'Sala abierta · ':'Sala cerrada · ')+'<b>'+n+'</b> '+(n===1?'presente':'presentes')+(s.prize?' · 🎁 '+esc(s.prize):'');
-  if(LV.admin){var pl=s.players||[];B.innerHTML='<div class="lv-wall">'+pl.map(function(p){var nw=!LV.seen[p.n+'|'+p.pid];LV.seen[p.n+'|'+p.pid]=1;return '<span class="lv-tag'+(nw?' new':'')+'">'+esc(p.n)+'</span>'}).join('')+'</div>'+(pl.length?'':'<div class="lv-wait">Esperando que entren las modelos…</div>');ruLiveBarAdmin(bar,s);return}
+  if(LV.admin){var pl=s.players||[];B.innerHTML='<div class="lv-wall">'+pl.map(function(p){var nw=!LV.seen[p.n+'|'+p.pid];LV.seen[p.n+'|'+p.pid]=1;return '<span class="lv-tag'+(nw?' new':'')+'" style="animation-delay:'+(lvH(p.n)%30)/10+'s;animation-duration:'+(3+lvH(p.n)%25/10)+'s">'+lvEm(p.n)+' '+esc(p.n)+'</span>'}).join('')+'</div>'+(pl.length?'':'<div class="lv-wait">Esperando que entren las modelos…</div>');ruLiveBarAdmin(bar,s);return}
   if(!s.open){B.innerHTML='<div class="lv-wait">La sala está cerrada.</div>';bar.innerHTML='';return}
   if(LV.joined){B.innerHTML='<div class="lv-wait">✅ <b>¡Estás adentro!</b><br>Quedate en esta pantalla: cuando Tomauno gire la ruleta lo vas a ver en vivo.</div>';bar.innerHTML='';return}
   var me=ruLiveMe();
@@ -20134,17 +20160,27 @@ function ruLivePaint(){var o=LV.o;if(!o)return;var s=LV.st||{},T=o.querySelector
   var saved={};try{saved=JSON.parse(localStorage.getItem('TOMAUNO_RULIVE_ME')||'{}')}catch(e){}
   B.innerHTML='<div class="lv-form">'+(s.mode==='pub'?'<label>Tu nombre<input id="lvN" maxlength="40" autocomplete="name" value="'+esc(saved.n||'')+'"></label><label>Tu WhatsApp (para avisarte si ganás)<input id="lvW" type="tel" inputmode="tel" maxlength="25" value="'+esc(saved.w||'')+'"></label>':'<label>Tu WhatsApp (el que usaste al registrarte)<input id="lvW" type="tel" inputmode="tel" maxlength="25" placeholder="Ej: 376 4123456" value="'+esc(saved.w||'')+'"></label>')+'<button type="button" class="sp-btn red ru-go" data-lv="join">✅ ENTRAR A LA RULETA</button><div class="ru-err" id="lvE"></div></div>';bar.innerHTML=''}
 function ruLiveMe(){try{var m=getMe&&getMe();if(m&&m.pid&&S.gallery&&S.gallery.id===LV.gid)return {pid:m.pid,token:m.token}}catch(e){}try{var raw=localStorage.getItem('TOMAUNO_SP_ME_'+LV.gid);if(raw){var j=JSON.parse(raw);if(j&&j.pid&&j.token)return {pid:j.pid,token:j.token}}}catch(e){}return null}
-async function ruLiveJoin(me){var E=LV.o&&LV.o.querySelector('#lvE');try{var q=Object.assign({action:'ruLiveJoinV417',galleryId:LV.gid},me);var r=await post(q);LV.joined=true;try{if(me.n||me.tel)localStorage.setItem('TOMAUNO_RULIVE_ME',JSON.stringify({n:me.name||'',w:me.tel||''}))}catch(e){}LV.ver='';ruLivePoll()}
+function lvWake(){try{if(navigator.wakeLock&&!LV.admin&&LV.joined&&!document.hidden)navigator.wakeLock.request('screen').then(function(l){LV.wl=l}).catch(function(){})}catch(e){}}
+function ruLiveBeat(start){if(start){clearInterval(LV.hb);LV.hb=setInterval(function(){ruLiveBeat()},10000);if(!LV.vis){LV.vis=1;document.addEventListener('visibilitychange',function(){if(!document.hidden&&LV.joined){ruLiveBeat();lvWake()}})}}if(!LV.k||!LV.joined||!LV.o)return;get({action:'ruLiveBeatV430',galleryId:LV.gid,k:LV.k},0,8000).catch(function(){})}
+async function ruLiveJoin(me){var E=LV.o&&LV.o.querySelector('#lvE');try{var q=Object.assign({action:'ruLiveJoinV417',galleryId:LV.gid},me);var r=await post(q);LV.joined=true;LV.k=r.k||'';ruLiveBeat(true);lvWake();try{if(me.n||me.tel)localStorage.setItem('TOMAUNO_RULIVE_ME',JSON.stringify({n:me.name||'',w:me.tel||''}))}catch(e){}LV.ver='';ruLivePoll()}
   catch(e){var b=LV.o&&LV.o.querySelector('#lvB');if(b)b.innerHTML='<div class="lv-form"><div class="ru-err">'+esc(e.message||e)+'</div><button type="button" class="sp-btn" data-lv="retry">REINTENTAR</button></div>'}}
 function ruLiveBarAdmin(bar,s){var spun=s.spin&&LV.spinId===s.spin.id;
   var link=ruLiveLink(LV.gid);
-  bar.innerHTML='<button type="button" class="sp-btn sm" data-lv="link" title="Copiar el link para pasarlo por WhatsApp">🔗 COPIAR LINK</button>'
+  bar.innerHTML='<button type="button" class="sp-btn sm" data-lv="link" title="Copiar el link para pasarlo por WhatsApp">🔗 COPIAR LINK</button><button type="button" class="sp-btn sm" data-lv="part" title="Lista de todas las personas que entraron, con su WhatsApp">👥 LISTA</button>'+(spun&&ruLiveNow()>=s.spin.t0+s.spin.dur?'<button type="button" class="sp-btn sm" data-lv="img" title="Copia una imagen con la ganadora para pegarla en WhatsApp o en tus historias">🖼 COPIAR IMAGEN</button>':'')
    +(spun?'<button type="button" class="sp-btn red ru-go" data-lv="spin" id="lvGo"'+((s.spin&&ruLiveNow()<s.spin.t0+s.spin.dur)?' disabled':'')+' title="Quita esta ganadora y vuelve a sortear">🔁 VOLVER A GIRAR</button>':'<button type="button" class="sp-btn red ru-go" data-lv="spin" id="lvGo" title="Cuenta regresiva y giro en vivo para todas">🎡 GIRAR EN VIVO ('+(s.n||0)+')</button>')
    +(s.open?'<button type="button" class="sp-btn sm" data-lv="shut" title="Que no entre nadie más">⏹ CERRAR ENTRADA</button>':(spun?'':'<button type="button" class="sp-btn sm" data-lv="reopen" title="Dejar entrar de nuevo">▶ ABRIR ENTRADA</button>'))
    +'<button type="button" class="sp-btn sm" data-lv="end" title="Terminar y borrar la sala">🗑 TERMINAR SALA</button>'}
-async function ruLiveClick(e){var el=e.target.closest('[data-lv]');if(!el)return;var a=el.dataset.lv,s=LV.st||{};
+async function ruLiveClick(e){lvAc();var el=e.target.closest('[data-lv]');if(!el)return;var a=el.dataset.lv,s=LV.st||{};
   if(a==='join'){var n=(LV.o.querySelector('#lvN')||{}).value||'',w=(LV.o.querySelector('#lvW')||{}).value||'';if(s.mode==='pub'&&n.trim().length<2){LV.o.querySelector('#lvE').textContent='Escribí tu nombre.';return}if(s.mode!=='pub'&&w.replace(/\D/g,'').length<8){LV.o.querySelector('#lvE').textContent='Escribí tu WhatsApp.';return}el.disabled=true;await ruLiveJoin({name:n.trim(),tel:w.trim()});return}
+  if(a==='img'){var sp=s.spin;if(!sp)return;var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var x=cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1080,1350);x.fillStyle='#f00';x.fillRect(0,0,1080,16);x.fillRect(0,1334,1080,16);x.textAlign='center';
+    x.fillStyle='#fff';x.font='900 64px Arial';x.fillText('TOMA',470,150);x.fillStyle='#f00';x.fillText('UNO',640,150);x.fillStyle='#fff';x.font='700 44px Arial';x.fillText(String(s.title||'Ruleta Tomauno').slice(0,34),540,300);
+    x.fillStyle='#f00';x.font='900 120px Arial';x.fillText('🏆',540,520);x.fillStyle='#fff';x.font='700 40px Arial';x.fillText('GANADORA',540,620);
+    var nm=String(sp.name||''),fs=110;x.font='900 '+fs+'px Arial';while(x.measureText(nm).width>960&&fs>40){fs-=6;x.font='900 '+fs+'px Arial'}x.fillStyle='#fff';x.fillText(nm,540,780);
+    if(sp.prize){x.fillStyle='#f00';x.font='800 54px Arial';var pz='🎁 '+String(sp.prize),fz=54;while(x.measureText(pz).width>960&&fz>26){fz-=4;x.font='800 '+fz+'px Arial'}x.fillText(pz,540,920)}
+    x.fillStyle='#fff';x.font='700 44px Arial';x.fillText('¡Felicitaciones!',540,1100);x.fillStyle='#aaa';x.font='600 34px Arial';x.fillText('@tomaunomodels  ·  ¡Está con Vos!',540,1250);
+    cv.toBlob(function(b){if(!b)return;try{navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){toast('✓ Imagen copiada. Pegala con Ctrl+V en WhatsApp Web, o en tus historias.',4500)}).catch(function(){saveBlob(b,'ganadora-tomauno.png');toast('Tu navegador no dejó copiar: se descargó la imagen.',4500)})}catch(e){saveBlob(b,'ganadora-tomauno.png');toast('Se descargó la imagen.',4500)}},'image/png');return}
   if(a==='retry'){LV.joined=false;LV.ver='';ruLivePoll();return}
+  if(a==='part'){ruPartList(LV.gid);return}
   if(a==='link'){copyText(ruLiveLink(LV.gid)).then(function(){toast('🔗 Link copiado',2500)});return}
   if(a==='spin'){el.disabled=true;var last=(RU.d&&RU.d.cfg.winners||[]).filter(function(w){return w.mode==='live'})[0];var und=(s.spin&&LV.spinId===s.spin.id&&last)?last.id:'';
     try{var r=await post({action:'ruLiveSpinV417',pin:PIN,id:LV.gid,undo:und,notify:ruNotifyNow()});if(RU.d){RU.d.cfg.winners=RU.d.cfg.winners.filter(function(w){return w.id!==und});RU.d.cfg.winners.unshift(r.winner)}LV.ver='';LV.st=r.state;ruLivePaint()}catch(x){toast(x.message||x,5000);el.disabled=false}return}
@@ -20156,12 +20192,12 @@ function ruLiveSpin(sp){var o=LV.o,B=o.querySelector('#lvB'),S_=o.querySelector(
   var cv=B.querySelector('#lvCv'),cx=cv.getContext('2d'),cd=B.querySelector('#lvCd'),tk=B.querySelector('#lvTk'),res=B.querySelector('#lvRes'),N=sp.entries.length,seg=2*Math.PI/N,
     base=-Math.PI/2-(sp.wi*seg+seg/2),final=base-2*Math.PI*7,ents=sp.entries.map(function(n){return {name:n}}),lastCd=-1,done=false;
   function nameAt(r){var a=((-Math.PI/2-r)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return ents[Math.floor(a/seg)%N].name}
-  function show(){done=true;cd.textContent='';tk.innerHTML='&nbsp;';ruDrawW(cx,ents,final);res.innerHTML='<div class="ru-win"><small>🏆 GANADORA</small><b>'+esc(sp.name)+'</b><i>'+esc(sp.prize||'')+'</i></div>';ruConfetti(o);try{pxBeep(880,.15);setTimeout(function(){pxBeep(1175,.25)},180)}catch(e){}S_.textContent='¡Felicitaciones!';if(LV.admin){ruLiveBarAdmin(bar,LV.st||{});try{ruWsPaint()}catch(e){}}}
+  function show(){done=true;cd.textContent='';tk.innerHTML='&nbsp;';ruDrawW(cx,ents,final);res.innerHTML='<div class="ru-win"><small>🏆 GANADORA</small><b>'+esc(sp.name)+'</b><i>'+esc(sp.prize||'')+'</i></div>';ruConfetti(o);try{lvAc();lvTone(880,.15,.25);setTimeout(function(){lvTone(1175,.3,.25)},180);setTimeout(lvClap,350)}catch(e){}S_.textContent='¡Felicitaciones!';if(LV.admin){ruLiveBarAdmin(bar,LV.st||{});try{ruWsPaint()}catch(e){}}}
   ruDrawW(cx,ents,0);S_.textContent='Prepárense…';
   function step(){if(!LV.o||LV.spinId!==sp.id)return;var t=ruLiveNow()-sp.t0;
-    if(t<0){var c=Math.ceil(-t/1000);if(c!==lastCd){lastCd=c;cd.textContent=c;try{pxBeep(c<=3?880:660,.1)}catch(e){}}LV.raf=requestAnimationFrame(step);return}
+    if(t<0){var c=Math.ceil(-t/1000);if(c!==lastCd){lastCd=c;cd.textContent=c;try{lvTone(c<=3?880:660,.1,.22)}catch(e){}}LV.raf=requestAnimationFrame(step);return}
     cd.textContent='';var k=Math.min(1,t/sp.dur);if(k>=1){if(!done)show();return}
-    var e=1-Math.pow(1-k,4),r=final*e;S_.textContent='¡Girando!';ruDrawW(cx,ents,r);tk.textContent=nameAt(r);LV.raf=requestAnimationFrame(step)}
+    var e=1-Math.pow(1-k,4),r=final*e;S_.textContent='¡Girando!';ruDrawW(cx,ents,r);var _nm=nameAt(r);if(_nm!==LV.lastNm){LV.lastNm=_nm;lvTick()}tk.textContent=_nm;LV.raf=requestAnimationFrame(step)}
   if(ruLiveNow()>sp.t0+sp.dur+500){show();return}
   LV.raf=requestAnimationFrame(step)}
 
@@ -20174,13 +20210,13 @@ async function ruMine(){
 function ruMeHtml(d){
   return '<div class="ru-me">'+(d.on?'':'<div class="ru-off">El match no está activo por ahora.</div>')
   +'<p class="ru-p">Elegí hasta <b>3 modelos</b> con quienes te gustaría hacer una mini sesión. Si ellas también te eligen, ¡hay match! 💞</p>'
-  +'<div id="ruPk" class="ru-ch"></div><div id="ruSt" class="ru-st"></div><input id="ruQ" placeholder="Escribí las primeras letras del nombre…" autocomplete="off"><div id="ruCl" class="ru-cl"></div>'
+  +'<div id="ruPk" class="ru-ch"></div><div id="ruSt" class="ru-st"></div><input id="ruQ" placeholder="Buscá por nombre o deslizá la lista…" autocomplete="off"><div id="ruCl" class="ru-cl"></div>'
   +'<div id="ruMt">'+ruMtHtml(d.matches)+'</div></div>'}
 function ruMtHtml(l){return l.length?'<div class="ru-mt"><b>💞 TUS MATCHS</b>'+l.map(function(x){return '<div>🎉 ¡Match con <b>'+esc(x.name)+'</b>!</div>'}).join('')+'<small>Te avisamos también por el chat de la plataforma.</small></div>':'<small class="ru-hint">Todavía no tenés matchs.</small>'}
 function ruPh(pid){var ph=(S.photos||[]).find(function(p){return String(p.photographerId)===String(pid)});return ph?thumb(ph,240):''}
 function ruCands(){var q=String(($('ruQ')||{}).value||'').toLowerCase().trim(),all=(RU.m.cands||[]).filter(function(x){return RU.pk.indexOf(x.pid)<0}),l;
-  if(q)l=all.filter(function(x){return x.name.toLowerCase().split(/[\s|\-_.,()]+/).some(function(w){return w.indexOf(q)===0})||x.name.toLowerCase().indexOf(q)===0}).slice(0,12);
-  else{if(!RU.sug)RU.sug=all.slice().sort(function(){return Math.random()-.5});l=RU.sug.filter(function(x){return RU.pk.indexOf(x.pid)<0}).slice(0,6)}
+  if(q)l=all.filter(function(x){return x.name.toLowerCase().split(/[\s|\-_.,()]+/).some(function(w){return w.indexOf(q)===0})||x.name.toLowerCase().indexOf(q)===0});
+  else l=all.slice().sort(function(a,b){return a.name.localeCompare(b.name,'es')});
   var cl=$('ruCl');if(cl)cl.innerHTML=l.map(function(x){var u=ruPh(x.pid);return '<button type="button" class="ru-cd" data-ru="add" data-p="'+esc(x.pid)+'" title="Elegir a '+esc(x.name)+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':'<i>'+esc(x.name.charAt(0))+'</i>')+'<span>'+esc(x.name)+'</span></button>'}).join('')||'<small>No hay nadie con ese comienzo.</small>';
   var pk=$('ruPk');if(pk)pk.innerHTML=RU.pk.length?RU.pk.map(function(p){return '<span>💞 '+esc(RU.pn[p]||'')+' <button type="button" data-ru="rm" data-p="'+esc(p)+'" title="Quitar">✕</button></span>'}).join('')+'<small>'+RU.pk.length+'/3</small>':'<small>Todavía no elegiste a nadie (hasta 3).</small>'}
 function ruSaveSoon(){clearTimeout(RU.t);var st=$('ruSt');if(st)st.textContent='Guardando…';RU.t=setTimeout(ruSaveNow,500)}
@@ -22664,7 +22700,7 @@ async function noteSave(){
 }
 function msgShop(){var g=(S.gallery&&S.gallery.id===MSG.gid)?S.gallery:(MSG.g||null);if(!g){try{g=((AL.cur||{})[MSG.gid])||null}catch(e){}}return !!(g&&g.shopMode)}
 function msgView(){
-  var adm=MSG.mode==='adm',_sh=msgShop();try{var _mb=document.querySelector('#spMsgForm [data-act=msgmen]');if(_mb)_mb.style.display=_sh?'none':''}catch(e){}$('spMsgForm').style.display=MSG.inbox?'none':'';$('spMsgWa').style.display=(adm&&MSG.wa&&!MSG.inbox)?'':'none';
+  var adm=MSG.mode==='adm',_sh=msgShop();try{var _mb=document.querySelector('#spMsgForm [data-act=msgmen]');if(_mb)_mb.style.display=_sh?'none':''}catch(e){}$('spMsgForm').style.display=MSG.inbox?'none':'';(function(){var l=$('spMsgLk');if(l){if(!l.innerHTML)l.innerHTML=BCLK.replace('➕ Agregar botón que abre…','➕');l.style.display=adm&&!MSG.inbox?'':'none'}})();$('spMsgWa').style.display=(adm&&MSG.wa&&!MSG.inbox)?'':'none';
   $('spMsgT').innerHTML=MSG.inbox?'💬 MENSAJES · '+esc((MSG.g&&MSG.g.name)||''):(adm?'💬 <button type="button" class="sp-hl" data-gom="1" title="Ver las fotos de '+esc(MSG.name)+'">'+esc(MSG.name)+'</button>':'💬 MENSAJES DE TOMAUNO');
   $('spMsgS').innerHTML=MSG.inbox?'Tocá una conversación para abrirla':(adm?'Conversación con '+(_sh?'el vendedor/a':'la modelo')+' · tocá su nombre para ver sus fotos':'Escribile a Tomauno. Cuando responda lo vas a ver acá.');
   $('spMsgBar').innerHTML=MSG.inbox?'<button type="button" class="sp-btn sm red" data-act="msgbc" title="Mandar un aviso a muchas modelos a la vez">📢 MENSAJE A TODAS</button>':(adm?'<button type="button" class="sp-btn sm red" data-act="msgback" title="Volver a la lista de mensajes">← VOLVER A MENSAJES</button>':'')+'<button type="button" class="sp-btn sm" data-act="msgcopy">📋 COPIAR CHAT</button>'+(adm?'<button type="button" class="sp-btn sm" data-act="msgnote">📝 NOTA'+(MSG.ap&&MSG.ap.note?' ●':'')+'</button><button type="button" class="sp-btn sm danger" data-act="msgdel" title="Borrar esta conversación">🗑 BORRAR</button>':'');
@@ -22711,6 +22747,7 @@ async function msgSend(){
 var BC={};
 function msgBcQ(mode){var v=function(i){var e=$(i);return e?e.value:''};return {action:'modelMsgBcV421',pin:PIN,galleryId:MSG.gid,only:v('bcOnly'),inact:v('bcIn'),mode:mode||'count',text:v('bcTx')}}
 async function msgBcCount(){var o=$('bcCnt');if(!o)return;o.textContent='Calculando…';try{var r=await post(msgBcQ('count'));o.innerHTML='👥 Le llega a <b>'+r.count+'</b> modelo'+(r.count===1?'':'s')+(r.names.length?': '+esc(r.names.join(', '))+(r.count>r.names.length?'…':''):'');var s=$('bcOnly');if(s&&!BC.ag){BC.ag=1;r.agencies.forEach(function(a){var op=document.createElement('option');op.value='ag:'+a;op.textContent='Solo agencia: '+a;s.appendChild(op)})}}catch(e){o.textContent=e.message||e}}
+var BCLK='<option value="">➕ Agregar botón que abre…</option><option value="retos|ENTRAR A LOS RETOS">Retos / práctica</option><option value="entrena|ENTRENATE">Entrénate</option><option value="composite|MI COMPOSITE">Composite</option><option value="historias|HISTORIAS Y POSTS">Historias y posts</option><option value="servicios|MIS SERVICIOS">Servicios</option><option value="faq|PREGUNTAS FRECUENTES">Preguntas frecuentes</option><option value="match|MI MATCH">Match</option>';
 function msgBc(){
   var last=null;try{last=JSON.parse(localStorage.getItem('TOMAUNO_BC_LAST')||'null')}catch(e){}
   BC.ag=0;
@@ -22719,7 +22756,7 @@ function msgBc(){
   +'<select id="bcIn"><option value="">Sin importar su actividad</option><option value="7">Que no entran hace 7+ días</option><option value="15">Que no entran hace 15+ días</option><option value="30">Que no entran hace 30+ días</option><option value="never">Que nunca entraron (desde que se cuenta)</option></select>'
   +'<div id="bcCnt" class="bc-n">…</div>'
   +'<label>Mensaje</label><textarea id="bcTx" rows="5" maxlength="900" placeholder="Ej: ¡Hay un reto nuevo! Entrá y mostranos tu mejor toma 📸"></textarea>'
-  +'<div class="bc-l"><select id="bcLk"><option value="">➕ Agregar botón que abre…</option><option value="retos|ENTRAR A LOS RETOS">Retos / práctica</option><option value="entrena|ENTRENATE">Entrénate</option><option value="composite|MI COMPOSITE">Composite</option><option value="faq|PREGUNTAS FRECUENTES">Preguntas frecuentes</option><option value="match|MI MATCH">Match</option></select></div>'
+  +'<div class="bc-l"><select id="bcLk">'+BCLK+'</select></div>'
   +(last?'<div class="bc-u">Último envío: '+last.count+' modelos · <button type="button" class="sp-btn sm danger" id="bcUndo" title="Borra ese aviso del chat de todas">🗑 DESHACER</button></div>':'')+'</div>',
   buttons:[{t:'CERRAR',v:'x',ttl:'Cerrar'},{t:'ENVIAR',v:'go',cls:'red',ttl:'Revisa y envía'}]}).then(async function(r){});
   setTimeout(function(){var b=$('spDlgB');if(!b)return;b.onchange=function(e){if(e.target.id==='bcLk'){var v=e.target.value;if(v){var p=v.split('|'),t=$('bcTx');t.value=(t.value?t.value+'\n':'')+'{{'+p[0]+'|'+p[1]+'}}';e.target.value=''}}else msgBcCount()};
@@ -22738,7 +22775,7 @@ async function podWin(){
   if(!ok||r.items.length===nf)return;
   var h2=cmpBusy('Enviando…');try{var rr=await post({action:'modelMsgWinV423',pin:PIN,galleryId:g.id,galleryName:g.name,items:items,mode:'send'});localStorage.setItem('TOMAUNO_BC_LAST',JSON.stringify({batch:rr.batch,count:rr.count,t:Date.now()}));toast('✓ Aviso enviado a '+rr.count+' ganadora'+(rr.count===1?'':'s')+'. Para deshacer: 📢 MENSAJE A TODAS → DESHACER.',6000)}catch(e){toast(e.message||e,5000)}h2()}
 function sysGo(k,id){try{closeLayer('spMsg');MSG.open=false}catch(e){}
-  if(k==='retos')openPrac(id||undefined);else if(k==='entrena')openEntrena();else if(k==='faq')openFaq(id||undefined);else if(k==='composite')cmpEntry();else if(k==='match')ruMine();else if(k==='casting'&&id)openCastingLink(id);else if(k==='premiados'){if(S.gallery&&S.gallery.resultsRevealed){S.podNoAdm=1;try{openPodium()}finally{S.podNoAdm=0}}else toast('Los resultados todavía no están revelados.',3000)}}
+  if(k==='retos')openPrac(id||undefined);else if(k==='entrena')openEntrena();else if(k==='faq')openFaq(id||undefined);else if(k==='composite')cmpEntry();else if(k==='historias')openCompo();else if(k==='servicios')openServices();else if(k==='match')ruMine();else if(k==='casting'&&id)openCastingLink(id);else if(k==='premiados'){if(S.gallery&&S.gallery.resultsRevealed){S.podNoAdm=1;try{openPodium()}finally{S.podNoAdm=0}}else toast('Los resultados todavía no están revelados.',3000)}}
 function msgWa(){
   if(!MSG.wa)return;var g=S.gallery||MSG.g||{id:MSG.gid},lk='';try{lk=linkFor(g)}catch(e){}
   var tx='Hola '+String(MSG.name||'').split(' ')[0]+'! Te dejé un mensaje en Tomauno. Entrá acá, tocá 💬 MENSAJES para leerlo y responder:\n'+lk;
@@ -23513,6 +23550,7 @@ if(a==='qual'){var m0=p.model||{};qEditModel(p.photographerId,String(p.author||'
     var t=e.target.closest('[data-thr]');if(t)openMsgThread(MSG.gid,t.dataset.thr,'adm',t.dataset.nm,true)});
   $('spMsgT').addEventListener('click',function(e){var b=e.target.closest('[data-gom]');if(b&&MSG.mode==='adm')msgGoModel(MSG.name)});
   $('spMsgEm').addEventListener('click',function(e){var b=e.target.closest('[data-emo]');if(!b)return;e.preventDefault();var t=$('spMsgTx'),st=t.selectionStart||t.value.length,en=t.selectionEnd||t.value.length;t.value=(t.value.slice(0,st)+b.dataset.emo+t.value.slice(en)).slice(0,1000);t.focus();var p=st+b.dataset.emo.length;try{t.setSelectionRange(p,p)}catch(x){}});
+  $('spMsgLk').addEventListener('change',function(){var v=this.value;if(!v)return;var p=v.split('|'),t=$('spMsgTx');t.value=(t.value?t.value+'\n':'')+'{{'+p[0]+'|'+p[1]+'}}';this.value='';t.focus()});
   $('spMsgBody').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sysgo]');if(b){e.preventDefault();sysGo(b.dataset.sysgo,b.dataset.id)}});
   $('spMsgTx').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&window.matchMedia&&matchMedia('(pointer:fine)').matches){e.preventDefault();msgSend()}});
   $('spCastBody').addEventListener('click',castClick);$('spCastFoot').addEventListener('click',castClick);$('spCastProBody').addEventListener('click',proClick);$('spCastAdmBody').addEventListener('click',cadmClick);
