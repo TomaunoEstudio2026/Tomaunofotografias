@@ -17094,6 +17094,15 @@ body:has(.ru-w) #spDialog:not(.lv-on){visibility:hidden!important}
  .sp-top.adm #spSys{order:9;flex:1 1 100%;margin-left:-100px;width:calc(100% + 100px);justify-content:flex-start;flex-wrap:wrap;gap:4px}
  .sp-top.adm #spSys .sp-btn{font-size:10px;padding:5px 7px;min-height:30px;letter-spacing:0}
 }
+
+/* V442 ruleta moderna */
+.ru-w{background:radial-gradient(ellipse at 50% 42%,#ff4f8b 0%,#c4175f 45%,#7a0a3c 100%)!important}
+.ru-w::before{content:"";position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.10) 0 7deg,transparent 7deg 14deg);pointer-events:none;z-index:-1}
+.ru-stage canvas{filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))!important}
+.ru-ptr{font-size:0!important;width:30px;height:30px;top:-12px!important;background:#ff5a1f;border:4px solid #e8b23a;border-radius:50% 50% 50% 0;transform:translateX(-50%) rotate(-45deg)!important;text-shadow:none!important;box-sizing:border-box}
+.ru-ptr::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff}
+.ru-cf{z-index:5;display:block}
+.ru-w .ru-tk{color:#ffe14d!important;text-shadow:0 3px 0 #7a0a3c}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -20219,7 +20228,7 @@ async function ruAdClick(e){
   if(a==='spin'||a==='spinm'){var mode=a==='spinm'?'match':'all';if(!ruEntries(mode).length){ruSay(mode==='match'?'Todavía no hay parejas con match.':'No hay modelos que cumplan lo tildado.');return}ruSay('');ruWheel(mode)}}
 function ruWheel(mode){
   var isMatch=mode==='match',entries=ruEntries(mode),N=entries.length,seg=2*Math.PI/N,rot=0,last=null,busy=false,raf=0,cols=['#ff0000','#000000','#ffffff'];
-  var o=document.createElement('div');o.className='ru-w';
+  var o=document.createElement('div');o.className='ru-w';wkHold(o);
   o.innerHTML='<div class="ru-ttl">🎡 '+esc(String($('ruTi').value||'RULETA TOMAUNO'))+'</div><div class="ru-tk" id="ruTk">&nbsp;</div><div class="ru-stage"><div class="ru-ptr">▼</div><canvas id="ruCv" width="640" height="640" title="Tocá el centro para girar"></canvas></div><div class="ru-res" id="ruRes"></div><div class="ru-bar"><button type="button" class="sp-btn red ru-go" id="ruGo" title="Hacer girar la ruleta">🎡 GIRAR</button></div><button type="button" class="ru-x" title="Cerrar (Esc)">✕</button>';
   document.body.appendChild(o);
   var cv=o.querySelector('#ruCv'),cx=cv.getContext('2d'),tk=o.querySelector('#ruTk'),go=o.querySelector('#ruGo'),res=o.querySelector('#ruRes');
@@ -20238,13 +20247,22 @@ function ruWheel(mode){
       if(k<1)raf=requestAnimationFrame(step);else{rot=final;tk.innerHTML='&nbsp;';res.innerHTML='<div class="ru-win"><small>'+(isMatch?'💞 GANADORES':'🏆 GANADOR')+'</small><b>'+esc(last.name)+'</b><i>'+esc(last.prize||'')+'</i></div>';ruConfetti(o);try{lvAc();lvTone(880,.15,.25);setTimeout(function(){lvTone(1175,.3,.25)},180);setTimeout(lvClap,350)}catch(e){}busy=false;go.disabled=false;go.textContent='🔁 VOLVER A GIRAR';go.title='Quita esta ganadora y vuelve a sortear';ruWsPaint()}}
     raf=requestAnimationFrame(step)}
   go.onclick=spin;cv.onclick=function(ev){var b=cv.getBoundingClientRect(),dx=ev.clientX-b.left-b.width/2,dy=ev.clientY-b.top-b.height/2;if(Math.hypot(dx,dy)<b.width*.08)spin()}}
-function ruConfetti(o){var em=['🎉','✨','🔴','⚪','⚫','🎊'];for(var i=0;i<46;i++){var s=document.createElement('span');s.className='ru-cf';s.textContent=em[i%em.length];s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(16+Math.random()*22)+'px';o.appendChild(s)}}
+function ruConfetti(o){var em=['🎉','✨','🎊','⭐','💖','🎈'],cc=['#ffcc00','#00b4e6','#34c759','#ff2d87','#fff','#ff9500','#7b4dff'];for(var i=0;i<70;i++){var s=document.createElement('span');s.className='ru-cf';if(i%2){s.textContent=em[i%em.length]}else{s.style.background=cc[i%cc.length];s.style.width=(8+Math.random()*8)+'px';s.style.height=(14+Math.random()*10)+'px';s.style.borderRadius='2px'}s.style.left=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*1.2)+'s';s.style.fontSize=(16+Math.random()*22)+'px';o.appendChild(s)}}
+function wkHold(o){var wl=null;function rq(){try{if(navigator.wakeLock&&!document.hidden)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}rq();function vis(){if(!document.hidden)rq()}document.addEventListener('visibilitychange',vis);var iv=setInterval(function(){if(!document.body.contains(o)){clearInterval(iv);document.removeEventListener('visibilitychange',vis);try{if(wl)wl.release()}catch(e){}}},2000)}
 /* ---------- V417 · Ruleta en vivo ---------- */
 var LV={ac:null,k:'',hb:0,o:null,t:0,raf:0,off:0,ver:'',st:null,spinId:'',seen:{},joined:false,busy:false};
-function ruDrawW(cx,entries,rot){var N=entries.length,seg=2*Math.PI/N,cols=['#ff0000','#000000','#ffffff'];cx.clearRect(0,0,640,640);cx.save();cx.translate(320,320);cx.rotate(rot);
-  for(var i=0;i<N;i++){cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,310,i*seg,(i+1)*seg);cx.closePath();cx.fillStyle=cols[(i===N-1&&i%3===0)?1:i%3];cx.fill();cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=N>60?0:1.5;cx.stroke();
-    if(N<=40){cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle=(i%3===2)?'#000':'#fff';cx.font='700 '+(N>24?14:18)+'px Montserrat,Arial';cx.textAlign='right';cx.fillText(String(entries[i].name||entries[i]).slice(0,20),296,6);cx.restore()}}
-  cx.restore();cx.beginPath();cx.arc(320,320,46,0,7);cx.fillStyle='#000';cx.fill();cx.lineWidth=5;cx.strokeStyle='#ff0000';cx.stroke();cx.fillStyle='#fff';cx.font='900 20px Montserrat,Arial';cx.textAlign='center';cx.fillText('TOMA',320,318);cx.fillStyle='#f00';cx.fillText('UNO',320,342)}
+function ruDrawW(cx,entries,rot){var N=entries.length,seg=2*Math.PI/N,CL=[['#ff3b30','#fff'],['#ff9500','#fff'],['#ffcc00','#3a2a00'],['#34c759','#fff'],['#00b4e6','#fff'],['#7b4dff','#fff'],['#ff2d87','#fff']],R=284,g;cx.clearRect(0,0,640,640);
+  g=cx.createLinearGradient(40,40,600,600);g.addColorStop(0,'#fff3b0');g.addColorStop(.35,'#e8b23a');g.addColorStop(.7,'#9a6410');g.addColorStop(1,'#f7d774');
+  cx.beginPath();cx.arc(320,320,316,0,7);cx.fillStyle=g;cx.fill();cx.beginPath();cx.arc(320,320,290,0,7);cx.fillStyle='#5a0a2a';cx.fill();
+  cx.save();cx.translate(320,320);cx.rotate(rot);
+  for(var i=0;i<N;i++){var c=CL[(i===N-1&&i%CL.length===0)?1:i%CL.length];cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R,i*seg,(i+1)*seg);cx.closePath();cx.fillStyle=c[0];cx.fill();cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=N>60?0:1.5;cx.stroke();
+    if(N<=40){cx.save();cx.rotate(i*seg+seg/2);cx.fillStyle=c[1];cx.font='800 '+(N>24?13:17)+'px Montserrat,Arial';cx.textAlign='right';cx.fillText(String(entries[i].name||entries[i]).slice(0,20),R-14,6);cx.restore()}
+    if(N<=60){cx.beginPath();cx.arc(R*.95*Math.cos(i*seg),R*.95*Math.sin(i*seg),3.5,0,7);cx.fillStyle='#e8b23a';cx.fill()}}
+  cx.restore();
+  var ph=Math.floor(Date.now()/350)%2;for(var k=0;k<24;k++){var t=k*Math.PI/12;cx.beginPath();cx.arc(320+303*Math.cos(t),320+303*Math.sin(t),6,0,7);cx.fillStyle=(k+ph)%2?'#fff6c9':'#ff5a3c';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#7a4a00';cx.stroke()}
+  g=cx.createRadialGradient(305,305,4,320,320,50);g.addColorStop(0,'#fff6c9');g.addColorStop(.5,'#e8b23a');g.addColorStop(1,'#8a5a0a');
+  cx.beginPath();cx.arc(320,320,48,0,7);cx.fillStyle=g;cx.fill();cx.lineWidth=4;cx.strokeStyle='#7a4a00';cx.stroke();
+  cx.fillStyle='#5a0a2a';cx.font='900 15px Montserrat,Arial';cx.textAlign='center';cx.fillText('TOMA',320,318);cx.fillStyle='#c4175f';cx.fillText('UNO',320,336)}
 function openExt(u){try{var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);copyText(u).catch(function(){});toast('📁 Abriendo Drive… (si no se abre, el link quedó copiado: pegalo en el navegador)',5000)}catch(e){copyText(u);toast('Link de Drive copiado: pegalo en el navegador.',5000)}}
 var LV_EM=['🦊','🐼','🦄','🐯','🐸','🐙','🦋','🐝','🦁','🐧','🐬','🌈','⭐','🔥','🍀','🌸','🍒','🎈','🎀','💎','🌟','🐰','🦜','🐢'];
 function lvH(n){var h=0;n=String(n);for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return h}
@@ -20265,7 +20283,7 @@ function ruLiveLink(gid){return location.origin+location.pathname.replace(/index
 function ruLiveStop(){try{if(LV.wl){LV.wl.release();LV.wl=null}}catch(e){}clearInterval(LV.t);clearInterval(LV.hb);LV.hb=0;cancelAnimationFrame(LV.raf);LV.t=0;LV.raf=0}
 function ruLiveOpen(gid,admin){
   if(LV.o){ruLiveStop();LV.o.remove()}
-  var o=document.createElement('div');o.className='ru-w ru-lv';LV.o=o;LV.gid=gid;LV.admin=!!admin;LV.ver='';LV.st=null;LV.spinId='';LV.seen={};LV.joined=false;LV.busy=false;
+  var o=document.createElement('div');o.className='ru-w ru-lv';if(admin)wkHold(o);LV.o=o;LV.gid=gid;LV.admin=!!admin;LV.ver='';LV.st=null;LV.spinId='';LV.seen={};LV.joined=false;LV.busy=false;
   o.innerHTML='<div class="lv-brand">TOMA<span>UNO</span> MODELS</div><div class="ru-ttl" id="lvT">🎡 RULETA EN VIVO</div><div class="lv-sub" id="lvS">Conectando…</div><div class="lv-body" id="lvB"></div><div class="lv-bar" id="lvBar"></div><button type="button" class="ru-x" title="Salir (Esc)">✕</button>';
   document.body.appendChild(o);var qd=document.createElement('div');qd.className='lv-qr'+(admin?'':' pt');qd.title='Tocá para agrandar o achicar el QR';qd.innerHTML='<canvas width="150" height="150"></canvas><small>ESCANEÁ Y PARTICIPÁ</small>';qd.onclick=function(ev){ev.stopPropagation();qd.classList.toggle('big')};o.appendChild(qd);try{qrToCanvas(qd.querySelector('canvas'),ruLiveLink(gid),520)}catch(e){}
   o._stop=function(){ruLiveStop();if(LV.admin)try{ruWsPaint()}catch(e){}};
