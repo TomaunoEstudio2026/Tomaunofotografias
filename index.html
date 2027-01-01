@@ -1371,7 +1371,7 @@ input, textarea, select { font-size: 16px !important; min-height: 48px !importan
 </head>
 <body oncontextmenu="return false;">
 
-<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 437</small></div>
+<div id="loading"><i class="fa fa-camera-retro fa-spin fa-3x" style="color:var(--rojo)"></i><p id="loadingTxt" style="margin-top:15px; font-size:10px">CARGANDO...</p><small id="loadingVer" style="margin-top:6px;font-size:9px;color:#888;letter-spacing:1px">Versión 438</small></div>
 
 <!-- MODAL ALERTA -->
 <div id="modalAlert" class="modal" style="z-index:11000"><div class="modal-box"><h3 id="alertTitle" style="color:var(--rojo)">AVISO</h3><p id="alertBody"></p><button class="btn-order" onclick="closeAlert()" id="alertBtn">ACEPTAR</button></div></div>
@@ -14022,7 +14022,7 @@ if(typeof api23==='function'&&!api23.__v109fix23){
 #eventList .v109-public-meta a:hover{color:#fff!important;background:transparent!important;box-shadow:none!important;text-shadow:0 0 11px currentColor!important;transform:translateY(-1px)}
 @media(max-width:700px){.v110-welcome{margin-top:10px;padding:23px 13px 20px;border-radius:18px}.v110-welcome h1{letter-spacing:-.7px}.v110-trust{gap:6px}.v110-trust span,.v110-more{padding:0 9px;font-size:8px}#v110Version{font-size:7px;right:5px;bottom:3px}}
 </style>
-<div id="v110Version">TOMAUNO FOTOS · V437</div>
+<div id="v110Version">TOMAUNO FOTOS · V438</div>
 <script id="tomauno-v110-js">
 (function(){
 'use strict';
@@ -17028,7 +17028,7 @@ body:has(.ru-w) #spDialog:not(.lv-on){visibility:hidden!important}
 #spDialog{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px) + 28px)}
 #spDialog .box,#spDialog.wide .box{max-height:calc(100vh - 70px)!important;max-height:calc(100dvh - 70px - env(safe-area-inset-bottom,0px))!important;overflow-y:auto}
 .ru-big{gap:10px}.ru-big .sp-btn{font-size:16px;padding:14px 26px}.ru-big .ru-ya{color:#8f8;font-weight:800}
-.ru-fx{position:fixed;left:50%;top:50%;z-index:2147483647;pointer-events:none}.ru-fx i{position:absolute;font-style:normal;font-size:26px;opacity:0;animation:ruFx 1.1s ease-out forwards}
+.ru-fxb{position:fixed;left:50%;top:50%;z-index:2147483647;pointer-events:none}.ru-fxb i{position:absolute;font-style:normal;font-size:26px;opacity:0;animation:ruFx 1.1s ease-out forwards}
 @keyframes ruFx{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.3) rotate(40deg);opacity:0}}
 
 .sp-wk{outline:2px solid #fff!important;box-shadow:0 0 14px 2px rgba(255,255,255,.75)!important;animation:spwk .6s ease-in-out infinite alternate;pointer-events:none}@keyframes spwk{from{filter:brightness(1)}to{filter:brightness(1.7)}}
@@ -17037,6 +17037,26 @@ body:has(.ru-w) #spDialog:not(.lv-on){visibility:hidden!important}
 
 .ru-tg{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;opacity:.6}.ru-tg.on{opacity:1;text-decoration:underline}
 .ru-test.on{background:#fff!important;color:#000!important}
+
+/* V438 */
+.sp-seg button.on{background:#1b1b1d!important;border:2px solid #fff!important;color:#fff!important;box-shadow:inset 0 3px 9px rgba(0,0,0,.95)!important;transform:translateY(1px)}.sp-seg button.on::before{content:'✓ '}
+.sp-g3r{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.sp-gm1{display:grid;grid-template-columns:minmax(230px,1.6fr) 1fr 1fr;gap:10px}
+@media(max-width:700px){.sp-gm1{grid-template-columns:1fr 1fr}.sp-gm1>.sp-field:first-child{grid-column:1/-1}}
+.sp-gsm{grid-template-columns:repeat(3,minmax(0,120px))!important}
+#spUpload .sp-field{font-size:13px}
+#spUpload .sp-box .sp-field input:not([type=checkbox]):not([type=file]),#spUpload .sp-box .sp-field textarea,#spUpload .sp-box .sp-field select{font-size:16px!important;min-height:44px!important;padding:10px 12px!important}
+#spUpload .sp-box .sp-field textarea{min-height:80px!important}
+#spUpload .sp-seg button,#spUpload #spuModel .sp-seg button{min-height:44px;font-size:14px}
+#spUpload .sp-field{margin-bottom:12px}
+#spuNote,.spu-pw{display:none}#spUpload.has-files #spuNote{display:block}#spUpload.has-files .spu-pw{display:block}
+.spu-ft{justify-content:flex-end;position:sticky;bottom:0;background:#0b0b0d;padding:10px 0;margin-top:10px;z-index:3}
+.cmpb.cston{border-color:#2ecc71!important;box-shadow:0 0 14px #2ecc7155;animation:cstg 1.6s ease-in-out infinite alternate}@keyframes cstg{from{box-shadow:0 0 6px #2ecc7144}to{box-shadow:0 0 18px #2ecc71aa}}
+.cmpb .qn{position:absolute;top:-4px;right:-10px;min-width:17px;height:17px;border-radius:9px;background:#2ecc71;color:#04150a;font:800 11px/17px Montserrat,Arial;font-style:normal;text-align:center;padding:0 4px}
+.ru-big .ru-nv{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);color:#fff;border:1px solid #666;border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer;z-index:2}.ru-big .ru-nv.l{left:8px}.ru-big .ru-nv.r{right:8px}
+.ru-big .ru-on{background:#1b1b1d;border:2px solid #fff;color:#fff;box-shadow:inset 0 3px 9px rgba(0,0,0,.9)}
+.ru-big .ru-ini{width:160px;height:160px;border-radius:50%;background:#1a1a1c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:64px;font-style:normal}
+.cmpb .cmpi{position:relative}
 </style>
 <!-- ============ TOMAUNO V235 · GALERÍAS ESPECIALES (módulo único) ============ -->
 <div id="spWait" aria-live="polite"><div class="box"><span class="sp-hg">⌛</span><span id="spWaitTxt">ABRIENDO GALERÍA…</span></div></div>
@@ -17146,24 +17166,23 @@ body:has(.ru-w) #spDialog:not(.lv-on){visibility:hidden!important}
     <div class="sp-muted" id="spuAgainTx" style="margin-bottom:8px">¿Ya te registraste antes? Escribí tu WhatsApp y no tenés que completar todo de nuevo.</div>
     <div class="sp-grid2"><input id="spuAgainWa" inputmode="tel" placeholder="Tu WhatsApp (el de la primera vez)"><button type="button" class="sp-btn sm" data-act="uagain">BUSCARME</button></div>
   </div>
-  <div class="sp-grid2" id="spuRow1">
+  <div class="sp-g3r" id="spuRow1">
     <label class="sp-field">Tu nombre<input id="spuName" placeholder="Nombre y apellido" maxlength="80"></label>
     <label class="sp-field" id="spuLblIg">Instagram<input id="spuIg" placeholder="@usuario" maxlength="60"></label>
+    <label class="sp-field" id="spuLblWa">WhatsApp (opcional)<input id="spuWa" inputmode="tel" placeholder="3764…"></label>
   </div>
   <div id="spuModel" style="display:none">
-    <div class="sp-field"><span>Sexo</span><div class="sp-seg" data-for="spmSex"><button type="button" data-v="MUJER">♀ Mujer</button><button type="button" data-v="HOMBRE">♂ Hombre</button></div><select id="spmSex" style="display:none"><option value=""></option><option value="MUJER">Mujer</option><option value="HOMBRE">Hombre</option></select></div>
-    <div class="sp-grid2"><label class="sp-field">Edad<input id="spmAge" inputmode="numeric" maxlength="2" placeholder="Ej. 19"></label><label class="sp-field">Altura (cm)<input id="spmHeight" inputmode="decimal" maxlength="6" placeholder="Ej. 172"></label></div>
-    <div class="sp-grid3"><label class="sp-field">Busto (cm)<input id="spmBust" inputmode="decimal" maxlength="5" placeholder="86"></label><label class="sp-field">Cintura (cm)<input id="spmWaist" inputmode="decimal" maxlength="5" placeholder="62"></label><label class="sp-field">Cadera (cm)<input id="spmHip" inputmode="decimal" maxlength="5" placeholder="90"></label></div>
-    <div class="sp-field"><span>País</span><div class="sp-seg" data-for="spmCountry"><button type="button" data-v="Argentina">🇦🇷 Argentina</button><button type="button" data-v="Paraguay">🇵🇾 Paraguay</button><button type="button" data-v="Brasil">🇧🇷 Brasil</button><button type="button" data-v="__OTRO__">Otro</button></div><select id="spmCountry" style="display:none"><option value=""></option><option>Argentina</option><option>Paraguay</option><option>Brasil</option><option value="__OTRO__">Otro</option></select><input id="spmCountryTx" maxlength="40" placeholder="¿Qué país?" style="display:none;margin-top:6px"></div>
+    <div class="sp-gm1"><div class="sp-field"><span>Sexo</span><div class="sp-seg" data-for="spmSex"><button type="button" data-v="MUJER">♀ Mujer</button><button type="button" data-v="HOMBRE">♂ Hombre</button></div><select id="spmSex" style="display:none"><option value=""></option><option value="MUJER">Mujer</option><option value="HOMBRE">Hombre</option></select></div><label class="sp-field">Edad<input id="spmAge" inputmode="numeric" maxlength="2" placeholder="Ej. 19"></label><label class="sp-field">Altura (cm)<input id="spmHeight" inputmode="decimal" maxlength="6" placeholder="Ej. 172"></label></div>
+    <div class="sp-grid3 sp-gsm"><label class="sp-field">Busto (cm)<input id="spmBust" inputmode="decimal" maxlength="5" placeholder="86"></label><label class="sp-field">Cintura (cm)<input id="spmWaist" inputmode="decimal" maxlength="5" placeholder="62"></label><label class="sp-field">Cadera (cm)<input id="spmHip" inputmode="decimal" maxlength="5" placeholder="90"></label></div>
+    <div class="sp-field"><span>País</span><div class="sp-seg" data-for="spmCountry"><button type="button" data-v="Argentina">🇦🇷 Argentina</button><button type="button" data-v="Paraguay">🇵🇾 Paraguay</button><button type="button" data-v="__OTRO__">Otro</button></div><select id="spmCountry" style="display:none"><option value=""></option><option>Argentina</option><option>Paraguay</option><option>Brasil</option><option value="__OTRO__">Otro</option></select><input id="spmCountryTx" maxlength="40" placeholder="¿Qué país?" style="display:none;margin-top:6px"></div>
     <div class="sp-grid2"><label class="sp-field">Provincia / departamento<input id="spmProv" maxlength="60" autocomplete="off" placeholder="Tocá para elegir o escribí"><div id="spmProvC" class="sp-provc" style="display:none"></div></label><label class="sp-field">Localidad<input id="spmLoc" maxlength="60" placeholder="Ej. Posadas"></label></div>
     <div class="sp-field" id="spmPrivBox"><label class="pv-sw"><input type="checkbox" id="spmPriv"><span class="pv-tg"></span><span id="spmPrivT">🌐 Perfil público</span></label><small id="spmPrivH">Todos los que entran a la galería ven tus fotos. Es lo que más alcance te da.</small></div>
     <div id="spmTutor" class="sp-grid2" style="display:none"><label class="sp-field">Madre, padre o tutor<input id="spmTutN" maxlength="80" placeholder="Nombre y apellido"></label><label class="sp-field">WhatsApp del tutor<input id="spmTutW" inputmode="tel" maxlength="20" placeholder="3764…"></label></div>
     <label class="sp-field">Formada en<select id="spmAgSel" class="sp-sm"><option value="">Elegí una opción…</option><option value="Sin agencia / Freelance">Ninguna / Freelance</option><option value="__OTRA__">Otra agencia (escribila)…</option><option value="Tomauno Models">Tomauno Models</option><option value="Vanguardia">Vanguardia</option><option value="Vidal Fashion Rivas">Vidal Fashion Rivas</option><option value="Ipdea">Ipdea</option><option value="Angel Models">Angel Models</option><option value="Alta Models">Alta Models</option></select><input id="spmAgency" maxlength="60" placeholder="Nombre de la agencia o escuela" style="display:none;margin-top:6px"></label>
-    <div class="sp-field"><span>Experiencia como modelo</span><div class="sp-seg" data-for="spmExp"><button type="button" data-v="SI">Con experiencia</button><button type="button" data-v="NO">Sin experiencia</button></div><select id="spmExp" style="display:none"><option value="NO">No</option><option value="SI">Sí</option></select></div>
+    <div class="sp-field"><span>¿Tenés experiencia como modelo?</span><div class="sp-seg" data-for="spmExp"><button type="button" data-v="SI">Sí</button><button type="button" data-v="NO">No</button></div><select id="spmExp" style="display:none"><option value="NO">No</option><option value="SI">Sí</option></select></div>
     <label class="sp-field">Contanos sobre vos <small style="color:#888;font-weight:400">(opcional)</small><textarea id="spmBio" maxlength="500" rows="3" placeholder="Tu experiencia, tus anhelos, qué te gustaría hacer como modelo…"></textarea></label>
   </div>
   <div class="sp-grid2" id="spuRow2">
-    <label class="sp-field" id="spuLblWa">WhatsApp (opcional)<input id="spuWa" inputmode="tel" placeholder="3764…"></label>
     <label class="sp-field" id="spuLblLogo">Logo (opcional)<input id="spuLogo" type="file" accept="image/*"></label>
   </div>
   <label class="sp-field" id="spuLblKey">Clave de carga<input id="spuKey" type="text" autocomplete="off" placeholder="Si la galería tiene clave, ingresala"></label>
@@ -17171,9 +17190,9 @@ body:has(.ru-w) #spDialog:not(.lv-on){visibility:hidden!important}
   <div class="sp-field" id="spuLblFiles"><label class="sp-btn" for="spuFiles" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer" title="Elegí tus fotos (JPG, PNG o WebP)">📷 ELEGIR FOTOGRAFÍAS</label><input id="spuFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none"></div>
   <input id="spuCam" type="file" accept="image/*" capture="environment" style="display:none">
   <div id="spuList" class="sp-muted"></div>
-  <div style="height:6px;background:#1a1a1c;border-radius:6px;overflow:hidden;margin:10px 0"><i id="spuProg" style="display:block;height:100%;width:0;background:var(--rojo,#ff0000);transition:width .25s"></i></div>
+  <div class="spu-pw" style="height:6px;background:#1a1a1c;border-radius:6px;overflow:hidden;margin:10px 0"><i id="spuProg" style="display:block;height:100%;width:0;background:var(--rojo,#ff0000);transition:width .25s"></i></div>
   <div class="sp-muted" id="spuNote"></div>
-  <div class="sp-row" style="margin-top:8px"><button type="button" class="sp-btn red" id="spuGo" data-act="ugo" disabled>SUBIR FOTOGRAFÍAS</button><button type="button" class="sp-btn" data-act="uclose">CERRAR</button></div>
+  <div class="sp-row spu-ft" style="margin-top:8px"><button type="button" class="sp-btn" data-act="uclose">CERRAR</button><button type="button" class="sp-btn red" id="spuGo" data-act="ugo" disabled>SUBIR FOTOGRAFÍAS</button></div>
   <div class="sp-status" id="spuStatus"></div>
 </div></div>
 
@@ -17397,7 +17416,7 @@ body:has(.ru-w) #spDialog:not(.lv-on){visibility:hidden!important}
 'use strict';
 if(window.__tomaunoSP)return;window.__tomaunoSP=true;
 
-var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V437';
+var PIN='3233',LS_VOTE='TOMAUNO_VOTER_TOKEN_V189',LS_REACT='TOMAUNO_SPECIAL_REACTION_V189',VERSION='TOMAUNO FOTOS · V438';
 var REACTS=[['heart','❤️'],['clap','👏'],['like','👍']];
 var SORTS={taken:'Orden: fecha y hora de la foto',recent:'Orden: más recientes primero',name:'Orden: nombre de archivo',votes:'Orden: más votadas',reacts:'Orden: más reacciones'};
 function sortDefault(){var g=S.gallery||{},v='';try{v=localStorage.getItem('TOMAUNO_SP_SORT2_'+(g.modelsMode?'m':'e'))||''}catch(e){}if(g.shopMode)return 'recent';return SORTS[v]?v:(g.modelsMode?'recent':'taken')}
@@ -18031,12 +18050,11 @@ function renderMeBar0(inFlt){
   var _gr=GR[S.greetI%GR.length],_nw=String(me.name||'').trim().split(/\s+/).slice(0,2),_pnm=esc(_nw[0]||'')+(_nw[1]?' <span>'+esc(_nw[1])+'</span>':'');
   var _pf=_rv&&_rv.pf?String(_rv.pf):'',_pic=mine.filter(function(p){return String(p.id)===_pf})[0]||mine.slice().sort(function(a,b){return String(a.date||'')<String(b.date||'')?-1:String(a.date||'')>String(b.date||'')?1:String(a.id)<String(b.id)?-1:1})[0]||mine[0];
   var _pu='',_pk2='TOMAUNO_PFU_'+g.id+'_'+me.pid;if(_pic){_pu=thumb(_pic,240);try{localStorage.setItem(_pk2,_pu)}catch(e){}}else{try{_pu=localStorage.getItem(_pk2)||''}catch(e){}}
-  el.innerHTML=(_pu?'<span class="pfw" data-act="mypf" title="Cambiar mi foto de perfil" role="button"><img alt="" src="'+esc(_pu)+'"><i>📷</i></span>':'<span class="nof">👤</span>')+'<div class="tx"><div class="pnm">'+_pnm+'</div><div class="pgr">'+esc(_gr)+'</div><div class="grt">'+(un?' <button type="button" class="sp-ib bell" data-act="mymsgs" title="Tenés '+un+' mensaje'+(un===1?'':'s')+' sin leer: tocá para leerlo" aria-label="Mensajes">🔔<b>'+un+'</b></button>':'')+(PX.devN?' <button type="button" class="sp-ib bell" data-act="myent" title="Tenés una devolución nueva de Tomauno: tocá para verla" aria-label="Devolución nueva">💬<b>'+PX.devN+'</b></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="mycomp" title="Tu composite: tarjeta de presentación para descargar, imprimir o compartir" aria-label="Mi composite"><span class="cmpi">🧩</span><small>MI COMPOSITE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="compo" title="Historias y posts: armá una imagen con tus fotos para compartir" aria-label="Historias y posts"><span class="cmpi">🎨</span><small>HISTORIAS Y POSTS</small></button>':'')+((S.gallery&&S.gallery.ruletaOn)?' <button type="button" class="sp-ib cmpb" data-act="myru" title="MATCH: elegí con qué modelos te gustaría hacer una sesión; si ellas también te eligen, hay match" aria-label="Match"><span class="cmpi">💞'+((S.mmN||0)>(S.mmSeen||0)?'<i class="qstar" title="Tenés un match nuevo">⭐</i>':'')+'</span><small>MATCH</small></button>':'')+(PX.entrena?' <button type="button" class="sp-ib cmpb" data-act="myent" title="ENTRÉNATE: practicá tus poses con la cámara y mandale tus mejores fotos a Tomauno" aria-label="Entrénate"><span class="cmpi">📷'+(PX.devN?'<i class="qdot"></i>':'')+'</span><small>ENTRÉNATE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb qlb" data-act="myql" title="Sumá chances: completá tu perfil con tus cualidades y subí de nivel" aria-label="Completar mi perfil"><span class="cmpi">✨'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'':'<i class="qdot"></i>')+'</span><small>'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'MI PERFIL':'SUMÁ CHANCES')+'</small></button>':'')+' '+castBtnHtml(' xs')+'</div><small>'+mine.length+' foto'+(mine.length===1?'':'s')+' tuya'+(mine.length===1?'':'s')+(_rv&&_rv.jobs?' · 💼 '+_rv.jobs+' trabajo'+(_rv.jobs===1?'':'s')+' realizado'+(_rv.jobs===1?'':'s'):'')+(_rv&&_rv.count?' · <span role="button" data-act="myrev" title="Ver tus reseñas" style="color:#f5c518;cursor:pointer;text-decoration:underline">★ '+String(_rv.avg).replace('.',',')+' ('+_rv.count+' reseña'+(_rv.count===1?'':'s')+')</span>':'')+'</small></div>'
-   +'<div class="bt"><button type="button" class="sp-btn sm" data-act="mepids" title="'+(own?'Ver a todos los modelos de la galería':'Volver a ver solo tus fotos')+'">'+(own?'👥 VER MODELOS':'📷 MIS FOTOS')+'</button>'
-   +'<button type="button" class="sp-btn sm" data-act="testi" title="'+TIPS.testi+'">💬 TESTIMONIOS</button><button type="button" class="sp-btn sm" data-act="mydata" title="'+TIPS.mydata+'">✏️ MIS DATOS</button>'
+  el.innerHTML=(_pu?'<span class="pfw" data-act="mypf" title="Cambiar mi foto de perfil" role="button"><img alt="" src="'+esc(_pu)+'"><i>📷</i></span>':'<span class="nof">👤</span>')+'<div class="tx"><div class="pnm">'+_pnm+'</div><div class="pgr">'+esc(_gr)+'</div><div class="grt">'+(un?' <button type="button" class="sp-ib bell" data-act="mymsgs" title="Tenés '+un+' mensaje'+(un===1?'':'s')+' sin leer: tocá para leerlo" aria-label="Mensajes">🔔<b>'+un+'</b></button>':'')+(PX.devN?' <button type="button" class="sp-ib bell" data-act="myent" title="Tenés una devolución nueva de Tomauno: tocá para verla" aria-label="Devolución nueva">💬<b>'+PX.devN+'</b></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="mycomp" title="Tu composite: tarjeta de presentación para descargar, imprimir o compartir" aria-label="Mi composite"><span class="cmpi">🧩</span><small>MI COMPOSITE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb" data-act="compo" title="Historias y posts: armá una imagen con tus fotos para compartir" aria-label="Historias y posts"><span class="cmpi">🎨</span><small>HISTORIAS Y POSTS</small></button>':'')+((S.gallery&&S.gallery.ruletaOn)?' <button type="button" class="sp-ib cmpb" data-act="myru" title="MATCH: elegí con qué modelos te gustaría hacer una sesión; si ellas también te eligen, hay match" aria-label="Match"><span class="cmpi">💞'+((S.mmN||0)>(S.mmSeen||0)?'<i class="qstar" title="Tenés un match nuevo">⭐</i>':'')+'</span><small>MATCH</small></button>':'')+(PX.entrena?' <button type="button" class="sp-ib cmpb" data-act="myent" title="ENTRÉNATE: practicá tus poses con la cámara y mandale tus mejores fotos a Tomauno" aria-label="Entrénate"><span class="cmpi">📷'+(PX.devN?'<i class="qdot"></i>':'')+'</span><small>ENTRÉNATE</small></button>':'')+(mine.length?' <button type="button" class="sp-ib cmpb qlb" data-act="myql" title="Sumá chances: completá tu perfil con tus cualidades y subí de nivel" aria-label="Completar mi perfil"><span class="cmpi">✨'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'':'<i class="qdot"></i>')+'</span><small>'+((mine.some(function(p){return p.model&&p.model.ql})||S.myQl)?'MI PERFIL':'SUMÁ CHANCES')+'</small></button>':'')+' '+castTile()+'</div><small>'+mine.length+' foto'+(mine.length===1?'':'s')+' tuya'+(mine.length===1?'':'s')+(_rv&&_rv.jobs?' · 💼 '+_rv.jobs+' trabajo'+(_rv.jobs===1?'':'s')+' realizado'+(_rv.jobs===1?'':'s'):'')+(_rv&&_rv.count?' · <span role="button" data-act="myrev" title="Ver tus reseñas" style="color:#f5c518;cursor:pointer;text-decoration:underline">★ '+String(_rv.avg).replace('.',',')+' ('+_rv.count+' reseña'+(_rv.count===1?'':'s')+')</span>':'')+'</small></div>'
+   +'<div class="bt"><button type="button" class="sp-btn sm" data-act="testi" title="'+TIPS.testi+'">💬 TESTIMONIOS</button><button type="button" class="sp-btn sm" data-act="mydata" title="'+TIPS.mydata+'">✏️ MIS DATOS</button>'
    +'<button type="button" class="sp-btn sm'+(un?' red':'')+'" data-act="mymsgs" title="'+TIPS.mymsgs+'">'+(un?'🔔':'💬')+' MENSAJES'+(un?' · <b>'+un+'</b>':'')+'</button>'
-   +'<button type="button" class="sp-btn sm red" data-act="mysv" title="Sesiones y servicios para modelos, con 30% de descuento para vos">💼 SERVICIOS −30%</button>'
-   +'<button type="button" class="sp-btn sm" data-act="memenu" title="Más opciones: privacidad, pedir baja y cerrar sesión" aria-label="Más opciones">⋯</button></div>';
+   +'<button type="button" class="sp-btn sm" data-act="mysv" title="Sesiones y servicios para modelos, con 30% de descuento para vos">💼 SERVICIOS −30%</button>'
+   +(window.innerWidth>=900?(mine.length?'<button type="button" class="sp-btn sm" data-act="mypriv" title="Elegí si tus fotos las ve todo el mundo o solo Tomauno y los profesionales de tus castings">'+(mine.some(function(p){return p.privateProfile})?'🌐 PASAR A PÚBLICO':'🔒 PONER EN PRIVADO')+'</button><button type="button" class="sp-btn sm" data-act="rmreq" title="Le pedís a Tomauno que oculte o elimine tus fotos de esta galería">🗑 ELIMINAR MIS FOTOS</button>':'')+'<button type="button" class="sp-btn sm" data-act="mebye" title="Salís de tu perfil solo en este dispositivo">CERRAR SESIÓN</button>':'<button type="button" class="sp-btn sm" data-act="memenu" title="Más opciones: privacidad, pedir baja y cerrar sesión" aria-label="Más opciones">⋯</button>')+'</div>';
   if(_rv&&((_rv.badges&&_rv.badges.length)||(_rv.goals&&_rv.goals.length)))el.innerHTML+='<div class="me-bd"><b>🏅 MIS INSIGNIAS</b>'+(_rv.badges||[]).map(function(x){return '<span class="mc-bg">'+x.e+' '+esc(x.l)+'</span>'}).join('')+(_rv.goals||[]).map(function(x){return '<small class="me-goal">'+x.e+' '+esc(x.t)+'</small>'}).join('')+'</div>';
   var _nd=false;try{_nd=!!(_rv&&_rv.jobs)&&!localStorage.getItem('TOMAUNO_TSNUDGE_'+me.pid)}catch(e){}
   if(_nd)el.innerHTML+='<div class="ts-nudge"><span>💬 ¿Querés contarnos cómo fue tu experiencia con Tomauno? <small>(es opcional)</small></span><button type="button" class="sp-btn sm red" data-act="tsnew">CONTAR</button><button type="button" class="sp-btn sm" data-act="tsno" title="No mostrar más">✕</button></div>';
@@ -18080,6 +18098,7 @@ function castOrd(arr){var l=(arr||[]).map(function(c,i){return {c:c,i:i,t:Date.p
 function castAllList(){return castOrd(CAST.list||[])}
 function castBtnHtml(cls){var l=castAllList(),na=l.filter(function(c){return c.status==='ACTIVO'}).length;if(!l.length)return '';
   return '<button type="button" class="sp-btn sm cstb '+(na?'on':'off')+(cls||'')+'" data-act="castp" title="'+(na?'Hay castings activos: tocá para verlos':'No hay castings activos. Tocá para ver los anteriores')+'">🎬 '+(na?'CASTINGS ACTIVOS <b>'+na+'</b>':'CASTINGS ANTERIORES')+'</button>'}
+function castTile(){var l=castAllList(),na=l.filter(function(c){return c.status==='ACTIVO'}).length;if(!l.length)return '';return '<button type="button" class="sp-ib cmpb'+(na?' cston':'')+'" data-act="castp" title="'+(na?'Hay castings activos: tocá para verlos':'No hay castings activos. Tocá para ver los anteriores')+'" aria-label="Castings"><span class="cmpi">🎬'+(na?'<i class="qn">'+na+'</i>':'')+'</span><small>CASTINGS</small></button>'}
 function renderCastStrip(){
   try{renderMeBar(0)}catch(e){}
   var info=document.querySelector('#spGallery .sp-info');if(!info)return;var el=$('spCastStrip');
@@ -18363,7 +18382,9 @@ function renderContest(){
   el.innerHTML=txt;el.style.display='';
 }
 function setPerson(name){if(pLock())return;S.filter=name;S.q='';S.flt='';S.mf=null;S.pidSet=null;var i=$('spSearch');if(i)i.value='';try{renderFlt()}catch(e){}}
-function chip(v,l,n){return '<button type="button" class="sp-chip'+(S.filter===v?' on':'')+'" data-filter="'+esc(v)+'">'+esc(l)+'<small>'+n+'</small></button>'}
+function meOwn(){try{var me=getMe();return !!(me&&S.pidSet&&S.pidSet.length===1&&String(S.pidSet[0])===String(me.pid))}catch(e){return false}}
+function meChip(){try{var g=S.gallery,me=getMe();if(!g||!g.modelsMode||admView()||!me||CAST.key||CAST.pro)return '';var on=meOwn();return '<button type="button" class="sp-chip'+(on?' on':'')+'" data-act="mepids" title="'+(on?'Estás viendo solo tus fotos: tocá TODOS para ver a los demás':'Ver solo tus fotos')+'" aria-pressed="'+(on?'true':'false')+'">📷 MIS FOTOS</button>'}catch(e){return ''}}
+function chip(v,l,n){return '<button type="button" class="sp-chip'+(S.filter===v&&!(v===''&&meOwn())?' on':'')+'" data-filter="'+esc(v)+'">'+esc(l)+'<small>'+n+'</small></button>'}
 function peopleMap(){
   var names={};
   if(authorsVisible())S.photos.forEach(function(p){var n=String(p.author||'').trim();if(!n)return;var o=names[n]||(names[n]={n:0,p:p});o.n++});
@@ -18374,12 +18395,12 @@ function tmChip(){var g=S.gallery;if(!g||!g.modelsMode)return '';var n=tmModels(
   return '<button type="button" class="sp-chip tmc'+(on?' on':'')+'" data-act="tmf" title="'+(on?'Filtro activo: tocá para volver a ver todas':'Ver solo las modelos confirmadas de Tomauno Models')+'" aria-pressed="'+(on?'true':'false')+'">✓ MODELOS TOMAUNO <small>'+n+'</small>'+(on?' <b>✕</b>':'')+'</button>'}
 function renderFilters(){
   var bar=$('spFilters'),names=peopleMap(),keys=Object.keys(names).sort(function(a,b){return a.localeCompare(b,'es')});
-  if(keys.length<2){S.filter='';var _tc=tmChip();bar.innerHTML=_tc?'<span class="lb">FILTRO:</span>'+_tc:'';bar.classList.toggle('on',!!_tc);return}
+  if(keys.length<2){S.filter='';var _tc=tmChip();var _mc=meChip();bar.innerHTML=(_tc||_mc)?'<span class="lb">PERSONAS:</span>'+_mc+_tc:'';bar.classList.toggle('on',!!(_tc||_mc));return}
   if(S.filter&&!names[S.filter])S.filter='';
   if(keys.length<=6){
-    bar.innerHTML='<span class="lb">'+(S.gallery&&S.gallery.shopMode?'👥 VENDEDORES/AS:':'FOTÓGRAFOS:')+'</span>'+chip('','TODOS',S.photos.length)+keys.map(function(k){return chip(k,k,names[k].n)}).join('')+tmChip();
+    bar.innerHTML='<span class="lb">'+(S.gallery&&S.gallery.shopMode?'👥 VENDEDORES/AS:':'FOTÓGRAFOS:')+'</span>'+meChip()+chip('','TODOS',S.photos.length)+keys.map(function(k){return chip(k,k,names[k].n)}).join('')+tmChip();
   }else{
-    bar.innerHTML='<span class="lb">'+(S.gallery&&S.gallery.shopMode?'👥 VENDEDORES/AS:':'PERSONAS:')+'</span>'+chip('','TODOS',S.photos.length)+(S.filter?chip(S.filter,S.filter,names[S.filter].n):'')+'<button type="button" class="sp-chip" data-act="people" title="Ver la lista completa con buscador">👥 LISTA DE PERSONAS <small>'+keys.length+'</small></button>'+tmChip();
+    bar.innerHTML='<span class="lb">'+(S.gallery&&S.gallery.shopMode?'👥 VENDEDORES/AS:':'PERSONAS:')+'</span>'+meChip()+chip('','TODOS',S.photos.length)+(S.filter?chip(S.filter,S.filter,names[S.filter].n):'')+'<button type="button" class="sp-chip" data-act="people" title="Ver la lista completa con buscador">👥 LISTA DE PERSONAS <small>'+keys.length+'</small></button>'+tmChip();
   }
   bar.classList.add('on');
 }
@@ -18505,7 +18526,7 @@ function agEditInit(cur){
 }
 function agLoad(){var s=$('spmAgSel');if(!s||s.dataset.dyn)return;s.dataset.dyn='1';get({action:'specialAgenciesV279'},1).then(function(r){var ref=[].slice.call(s.options).filter(function(x){return x.value==='__OTRA__'})[0],cur=s.value;((r&&r.agencies)||[]).forEach(function(a){if([].slice.call(s.options).some(function(x){return x.value.toLowerCase()===a.toLowerCase()}))return;var o=document.createElement('option');o.value=a;o.textContent=a;s.appendChild(o)});s.value=cur}).catch(function(){s.dataset.dyn=''})}
 function cntRead(){var c=$('spmCountry');if(!c)return '';return c.value==='__OTRO__'?$('spmCountryTx').value.trim():c.value}
-function cntFill(v){var c=$('spmCountry'),t=$('spmCountryTx');if(!c||!t)return;v=String(v||'').trim();if(!v){c.value='';t.value='';t.style.display='none';return}var o=[].slice.call(c.options).filter(function(x){return x.value&&x.value!=='__OTRO__'&&x.value.toLowerCase()===v.toLowerCase()})[0];if(o){c.value=o.value;t.value='';t.style.display='none'}else{c.value='__OTRO__';t.value=v;t.style.display=''}}
+function cntFill(v){var c=$('spmCountry'),t=$('spmCountryTx');if(!c||!t)return;v=String(v||'').trim();if(!v){c.value='';t.value='';t.style.display='none';return}var o=[].slice.call(c.options).filter(function(x){return x.value&&x.value!=='__OTRO__'&&x.value!=='Brasil'&&x.value.toLowerCase()===v.toLowerCase()})[0];if(o){c.value=o.value;t.value='';t.style.display='none'}else{c.value='__OTRO__';t.value=v;t.style.display=''}}
 function privPaint(){var c=$('spmPriv');if(!c)return;var p=c.checked;$('spmPrivT').textContent=p?'🔒 Perfil privado':'🌐 Perfil público';$('spmPrivH').innerHTML=p?'<b>Qué implica:</b> el público ve solo tu foto en círculo y tu nombre. Tus fotos las ve Tomauno y los profesionales de los castings a los que te postules. Tenés menos alcance. Lo podés cambiar cuando quieras desde tu portal.':'Todos los que entran a la galería ven tus fotos. Es lo que más alcance te da.'}
 function drChPaint(){[].forEach.call(document.querySelectorAll('#spDrCh button'),function(b){var sel=$(b.dataset.for);b.classList.toggle('on',!!sel&&sel.value===b.dataset.v)})}
 function tutorPaint(sc){var a=parseInt(($('spmAge')||{}).value,10),t=$('spmTutor'),mn=(a>0&&a<18);if(t){var was=t.style.display!=='none';t.style.display=mn?'':'none';if(mn&&sc===true){try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}}}
@@ -19090,7 +19111,7 @@ function renderFlt(){
   if(adm){var _nb=P.filter(function(p){return p.broken}).length;if(_nb)d.push(['broken','⚠️ ROTAS',_nb])}
   if(mkOK()){mkEnsure();var _mt=mkCnt();var _ks=Object.keys(_mt);if(_ks.length){d.push(['mkmenu','🏷 MARCAS',_ks.length]);if(String(S.flt).indexOf('mk:')===0){var _fs=S.flt.slice(3).split('||');d.push([S.flt,_fs.map(function(t){return MKE[mkCi(t)]+' '+esc(t)}).join(' + ')+' ✕',P.filter(fltOK).length])}}}
   if(!d.some(function(x){return x[0]===S.flt})&&String(S.flt).indexOf('mkp:')!==0)S.flt='';
-  el.innerHTML=d.length<2?'':'<span class="lb">MOSTRAR:</span>'+d.map(function(x){return fchip(x[0],x[1],(S.loading&&x[0]!==''?x[2]+'+':x[2]))}).join('')+((adm&&MK.list.length)?'<button type="button" class="sp-chip" data-f="mksum" title="Resumen de las marcas de cada persona, listo para copiar y compartir">📋 RESUMEN</button>':'')+(S.loading?'<span class="sp-wait3" title="Faltan fotos por cargar: los números pueden crecer">⏳ cargando…</span>':'');
+  el.innerHTML=d.length<2?'':'<span class="lb">FOTOS:</span>'+d.map(function(x){return fchip(x[0],x[1],(S.loading&&x[0]!==''?x[2]+'+':x[2]))}).join('')+((adm&&MK.list.length)?'<button type="button" class="sp-chip" data-f="mksum" title="Resumen de las marcas de cada persona, listo para copiar y compartir">📋 RESUMEN</button>':'')+(S.loading?'<span class="sp-wait3" title="Faltan fotos por cargar: los números pueden crecer">⏳ cargando…</span>':'');
   try{mkSelPaint()}catch(e){}
   var names=nameList(),si=$('spSearch');
   var _fm=!(S.gallery&&S.gallery.modelsMode);si.style.display=(names.length||S.q||(_fm&&S.photos.length>12)||(S.gallery&&S.gallery.shopMode))?'':'none';si.placeholder=(S.gallery&&S.gallery.shopMode)?'🔎 Buscar producto o vendedor/a…':_fm?(names.length?'🔎 Buscar persona o n.º de foto…':'🔎 Buscar n.º de foto…'):'🔎 Buscar persona…';
@@ -20277,7 +20298,7 @@ async function ruMine(){
   var m=getMe(),g=S.gallery;if(!m||!m.pid||!g)return;var d;try{d=await get({action:'ruletaMiV412',galleryId:g.id,pid:m.pid,token:m.token})}catch(e){toast(e.message||e,4000);return}
   try{localStorage.setItem('TOMAUNO_MSEEN_'+g.id+'_'+m.pid,String((d.matches||[]).length));S.mmSeen=(d.matches||[]).length;S.mmN=(d.matches||[]).length}catch(e){}
   RU.m=d;RU.sug=null;RU.pk=d.picks.map(function(p){return p.pid});RU.pn={};d.picks.forEach(function(p){RU.pn[p.pid]=p.name});d.cands.forEach(function(p){RU.pn[p.pid]=p.name});
-  dlg({title:'💞 MATCH',html:ruMeHtml(d),buttons:[{t:'CERRAR',v:'x',ttl:'Cerrar'}],wide:false});
+  dlg({title:'💞 MATCH',html:ruMeHtml(d),x:true,buttons:[{t:'CERRAR',v:'x',ttl:'Cerrar'}],wide:false});
   setTimeout(function(){var b=$('spDlgB');if(b){b.onclick=ruMeClick;b.oninput=function(e){if(e.target.id==='ruQ')ruCands()}}ruCands()},40)}
 function ruMeHtml(d){
   return '<div class="ru-me">'+(d.on?'':'<div class="ru-off">El match no está activo por ahora.</div>')
@@ -20292,11 +20313,28 @@ function ruCands(){var q=String(($('ruQ')||{}).value||'').toLowerCase().trim(),a
   var cl=$('ruCl');if(cl)cl.innerHTML=l.map(function(x){var u=ruPh(x.pid,480);return '<button type="button" class="ru-cd" data-ru="add" data-p="'+esc(x.pid)+'" title="Tocá para ver a '+esc(x.name)+' en grande y elegirla">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':'<i>'+esc(x.name.charAt(0))+'</i>')+'<span>'+esc(x.name)+'</span></button>'}).join('')||'<small>No hay nadie con ese comienzo.</small>';
   var pk=$('ruPk');if(pk)pk.innerHTML=RU.pk.length?RU.pk.map(function(p){return '<span>💞 <button type="button" class="ru-nb" data-ru="add" data-p="'+esc(p)+'" title="Ver en grande o quitar">'+esc(RU.pn[p]||'')+'</button> <button type="button" data-ru="rm" data-p="'+esc(p)+'" title="Quitar">✕</button></span>'}).join('')+'<small>'+RU.pk.length+'/3</small>':'<small>Todavía no elegiste a nadie (hasta 3).</small>'}
 function ruAdd(pid){if(RU.pk.indexOf(pid)>=0)return;if(RU.pk.length>=3){var st=$('ruSt');if(st)st.innerHTML='<span style="color:#ffb3b3;font-weight:800">Ya elegiste a 3. Quitá una (✕) para cambiar.</span>';return}RU.pk.push(pid);var q=$('ruQ');if(q)q.value='';ruCands();ruSaveSoon()}
-function ruBig(pid){var u=ruPh(pid,1000),o=document.createElement('div');o.className='ru-big';var ya=RU.pk.indexOf(pid)>=0;o.innerHTML=(u?'<img alt="" src="'+esc(u)+'">':'')+'<b>'+esc(RU.pn[pid]||'')+'</b>'+(ya?'<span class="ru-ya">✓ Ya la elegiste</span><button type="button" class="sp-btn" data-unpick="'+esc(pid)+'" title="Sacarla de tu elección">QUITAR</button>':'<button type="button" class="sp-btn red" data-pick="'+esc(pid)+'">💞 ELEGIRLA</button>')+'<small>Tocá la foto para volver</small>';o.onclick=function(e){var ub=e.target.closest&&e.target.closest('[data-unpick]');if(ub){RU.pk=RU.pk.filter(function(x){return x!==ub.dataset.unpick});ruCands();ruSaveSoon();o.remove();return}var b=e.target.closest&&e.target.closest('[data-pick]');if(b){ruAdd(b.dataset.pick);o.remove();ruFx();return}o.remove()};document.body.appendChild(o)}
-function ruFx(){try{var o=document.createElement('div');o.className='ru-fx';var E=['⭐','💞','✨','💖','🌟'],h='';for(var i=0;i<16;i++){var an=Math.random()*6.28,d=90+Math.random()*130;h+='<i style="--x:'+Math.round(Math.cos(an)*d)+'px;--y:'+Math.round(Math.sin(an)*d)+'px;animation-delay:'+(Math.random()*.15).toFixed(2)+'s">'+E[i%E.length]+'</i>'}o.innerHTML=h;document.body.appendChild(o);setTimeout(function(){o.remove()},1400);if(lvAc()){lvTone(784,.12,.1);setTimeout(function(){lvTone(1046,.18,.1)},110)}}catch(e){}}
+function ruBig(pid){
+  var L=(RU.m.cands||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name,'es')}),ix=0;
+  L.forEach(function(x,k){if(x.pid===pid)ix=k});if(!L.length)L=[{pid:pid,name:RU.pn[pid]||''}];
+  var o=document.createElement('div');o.className='ru-big';var msg='',tx=0,ty=0,sw=0;
+  function paint(){var c=L[ix],p=c.pid,u=ruPh(p,1000),ya=RU.pk.indexOf(p)>=0;
+    o.innerHTML=(L.length>1?'<button type="button" class="ru-nv l" data-nav="-1" aria-label="Anterior">‹</button><button type="button" class="ru-nv r" data-nav="1" aria-label="Siguiente">›</button>':'')+(u?'<img alt="" src="'+esc(u)+'">':'<i class="ru-ini">'+esc(c.name.charAt(0))+'</i>')+'<b>'+esc(c.name)+'</b>'
+    +(ya?'<button type="button" class="sp-btn ru-on" data-unpick="'+esc(p)+'" title="Tocá para sacarla de tu elección">✓ ELEGIDA · QUITAR</button>':'<button type="button" class="sp-btn red" data-pick="'+esc(p)+'">💞 ELEGIR</button>')
+    +(msg?'<span class="ru-ya">'+esc(msg)+'</span>':'')+'<small>Deslizá para ver otra · tocá la foto para volver</small>'}
+  function nav(d){ix=(ix+d+L.length)%L.length;msg='';paint()}
+  function close(){o.remove();document.removeEventListener('keydown',kd,true)}
+  function kd(e){if(e.key==='ArrowRight'){e.preventDefault();nav(1)}else if(e.key==='ArrowLeft'){e.preventDefault();nav(-1)}}
+  o.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  o.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){sw=Date.now();nav(dx<0?1:-1)}},{passive:true});
+  o.onclick=function(e){if(Date.now()-sw<400)return;var nv=e.target.closest&&e.target.closest('[data-nav]');if(nv){nav(Number(nv.dataset.nav));return}
+    var ub=e.target.closest&&e.target.closest('[data-unpick]');if(ub){RU.pk=RU.pk.filter(function(x){return x!==ub.dataset.unpick});ruCands();ruSaveSoon();msg='';paint();return}
+    var b=e.target.closest&&e.target.closest('[data-pick]');if(b){if(RU.pk.length>=3){msg='Ya elegiste a 3. Quitá una para cambiar.';paint();return}ruAdd(b.dataset.pick);msg='';paint();ruFx();return}
+    close()};
+  document.addEventListener('keydown',kd,true);paint();document.body.appendChild(o)}
+function ruFx(){try{var o=document.createElement('div');o.className='ru-fxb';var E=['⭐','💞','✨','💖','🌟'],h='';for(var i=0;i<16;i++){var an=Math.random()*6.28,d=90+Math.random()*130;h+='<i style="--x:'+Math.round(Math.cos(an)*d)+'px;--y:'+Math.round(Math.sin(an)*d)+'px;animation-delay:'+(Math.random()*.15).toFixed(2)+'s">'+E[i%E.length]+'</i>'}o.innerHTML=h;document.body.appendChild(o);setTimeout(function(){o.remove()},1400);if(lvAc()){lvTone(784,.12,.1);setTimeout(function(){lvTone(1046,.18,.1)},110)}}catch(e){}}
 function ruSaveSoon(){clearTimeout(RU.t);var st=$('ruSt');if(st)st.textContent='Guardando…';RU.t=setTimeout(ruSaveNow,500)}
 async function ruSaveNow(){var m=getMe();if(!m||!m.pid)return;var sn=RU.pk.slice();
-  try{var r=await post({action:'ruletaPickV412',galleryId:S.gallery.id,pid:m.pid,token:m.token,picks:sn});var st=$('ruSt');if(st)st.innerHTML='✓ <b>Guardado</b> automáticamente';var d=$('ruMt');if(d)d.innerHTML=ruMtHtml(r.matches||[])}
+  try{var r=await post({action:'ruletaPickV412',galleryId:S.gallery.id,pid:m.pid,token:m.token,picks:sn});var st=$('ruSt');if(st){st.innerHTML='✓ <b>Guardado</b>';setTimeout(function(){var z=$('ruSt');if(z&&/Guardado/.test(z.textContent)&&!/Guardando/.test(z.textContent))z.textContent=''},1800)}var d=$('ruMt');if(d)d.innerHTML=ruMtHtml(r.matches||[])}
   catch(x){var st2=$('ruSt');if(st2)st2.innerHTML='<span style="color:#f66">No se pudo guardar: '+esc(x.message||x)+'</span>';toast(x.message||x,4500)}}
 async function ruMeClick(e){var el=e.target.closest('[data-ru]');if(!el)return;var a=el.dataset.ru;
   if(a==='add'){ruBig(el.dataset.p);return}
@@ -23333,21 +23371,21 @@ function compress(file,maxBytes,force){
   });
 }
 function openUpload(g,opts){
-  opts=opts||{};var U=A.upl;U.g=g;U.dataOnly=!!opts.dataOnly&&!!g.modelsMode;try{var _pc=$('spmPriv');if(_pc){_pc.checked=false;privPaint();_pc.onchange=privPaint;$('spmPrivBox').style.display=U.dataOnly?'none':''}}catch(e){}U.prepared=[];var models=!!g.modelsMode,quick=!!g.quickUpload&&!models;U.quick=quick;
+  opts=opts||{};var U=A.upl;U.g=g;U.recog=false;U.dataOnly=!!opts.dataOnly&&!!g.modelsMode;try{var _pc=$('spmPriv');if(_pc){_pc.checked=false;privPaint();_pc.onchange=privPaint;$('spmPrivBox').style.display=U.dataOnly?'none':''}}catch(e){}U.prepared=[];var models=!!g.modelsMode,quick=!!g.quickUpload&&!models;U.quick=quick;
   ['spuName','spuIg','spuWa','spuKey','spmAge','spmHeight','spmBust','spmWaist','spmHip','spmLoc','spmAgency','spmProv','spmTutN','spmTutW','spmCountryTx'].forEach(function(id){var e=$(id);if(e)e.value=''});agFill('');cntFill('');tutorPaint();if(g.shopSolo&&g.shopWa&&!opts.dataOnly)$('spuWa').value=g.shopWa;$('spmExp').value='NO';if($('spmSex'))$('spmSex').value='';$('spuFiles').value='';$('spuLogo').value='';$('spuCam').value='';
   var needKey=isAdm()?!!g.uploadKey:!!g.uploadKeyRequired,kl=$('spuLblKey');
   if(kl)kl.style.display=needKey?'':'none';
   if(isAdm()&&g.uploadKey)$('spuKey').value=g.uploadKey;
   U.keyOk=false;keyGate();try{var _an=$('spuAprNote');if(!_an){_an=document.createElement('small');_an.id='spuAprNote';_an.style.cssText='display:block;margin:4px 0 8px;color:#e8b84a;font-weight:700;line-height:1.35';var _gl=$('spuGallery');_gl.parentNode.insertBefore(_an,_gl.nextSibling)}_an.textContent=(g.shopMode&&g.shopApprove&&!isAdm())?'ℹ En esta galería cada vendedor/a se verifica antes de publicar: tus productos se muestran como “Próximamente” hasta que se apruebe tu perfil.':'';}catch(e){}try{var _km=$('spuKeyMsg');if(!_km){_km=document.createElement('small');_km.id='spuKeyMsg';_km.style.cssText='display:block;margin-top:3px;font-weight:700';kl.appendChild(_km)}_km.textContent='';var _nl=$('spuName').parentNode.firstChild;if(_nl)_nl.nodeValue=g.shopMode?'Nombre del vendedor/a ':'Tu nombre ';
     if(!isAdm())post({action:'uploadKeyCheckV374',id:g.id,uploadKey:''}).then(function(r){if(U.g!==g)return;g.uploadKeyRequired=!!r.required;if(kl)kl.style.display=r.required?'':'none';if(!r.required)U.keyOk=true;keyGate()}).catch(function(){})}catch(e){}
-  $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=quick?'none':'';$('spuLblLogo').style.display=(quick||models||g.shopMode)?'none':'';try{var _fl=$('spuLblFiles').querySelector('label');if(_fl)_fl.textContent=g.shopMode?'📷 CARGAR FOTOS':'📷 ELEGIR FOTOGRAFÍAS'}catch(e){}
+  $('spuLblIg').style.display=quick?'none':'';$('spuRow2').style.display=(quick||models)?'none':'';$('spuLblWa').style.display=quick?'none':'';try{$('spUpload').classList.remove('has-files')}catch(e){}$('spuLblLogo').style.display=(quick||models||g.shopMode)?'none':'';try{var _fl=$('spuLblFiles').querySelector('label');if(_fl)_fl.textContent=g.shopMode?'📷 CARGAR FOTOS':'📷 ELEGIR FOTOGRAFÍAS'}catch(e){}
   if(models)agLoad();try{var _wl=$('spuLblWa');if(_wl&&_wl.firstChild)_wl.firstChild.nodeValue=(models&&!isAdm())?'WhatsApp ':((S.gallery&&S.gallery.shopMode&&!S.gallery.shopSolo&&!isAdm())?'WhatsApp de ventas (lo ven quienes quieran comprarte) ':'WhatsApp (opcional)');var _il=$('spuLblIg');if(_il&&_il.firstChild)_il.firstChild.nodeValue='Instagram'}catch(e){}
   $('spuModel').style.display=models?'':'none';$('spuQuick').style.display=quick?'':'none';$('spuLblFiles').style.display=(quick||U.dataOnly)?'none':'';$('spuGo').style.display=quick?'none':'';
   $('spuTitle').textContent=U.dataOnly?'MIS DATOS':models?'COMPLETÁ TUS DATOS':(quick?'SUBIR FOTOS':(g.shopMode?'SUBIR PRODUCTOS':'SUBIR FOTOGRAFÍAS'));
-  $('spuLblWa').firstChild.textContent=models?'WhatsApp (para que Tomauno pueda contactarte) ':'WhatsApp (opcional) ';
-  $('spuGallery').textContent=(g.name||'')+(models?' — completá tus datos y subí tus mejores fotos':(quick?' — escribí tu nombre y tocá “Subir fotos”':''));$('spuList').innerHTML='';$('spuProg').style.width='0';$('spuStatus').textContent='';$('spuGo').disabled=!U.dataOnly;$('spuGo').textContent=U.dataOnly?'GUARDAR MIS DATOS':'SUBIR FOTOGRAFÍAS';
+  $('spuLblWa').firstChild.textContent=models?'WhatsApp ':'WhatsApp (opcional) ';
+  $('spuGallery').textContent=(g.name||'')+(models?(U.dataOnly?'':' — completá tus datos y subí tus mejores fotos'):(quick?' — escribí tu nombre y tocá “Subir fotos”':''));$('spuList').innerHTML='';$('spuProg').style.width='0';$('spuStatus').textContent='';$('spuGo').disabled=!U.dataOnly;$('spuGo').textContent=U.dataOnly?'GUARDAR MIS DATOS':'SUBIR FOTOGRAFÍAS';
   $('spuNote').textContent=quick?'':((g.compressOnUpload!==false?'Compresión automática activada.':'Compresión desactivada; se conserva el archivo hasta '+Number(g.maxFileMB||25)+' MB.')+((g.uploadEnabled===false&&isAdm())?' Las subidas están cerradas al público: como administrador podés subir igual.':''));
-  var ag=$('spuAgain');if(ag){ag.style.display=(models&&!isAdm())?'':'none';var tx=$('spuAgainTx');if(tx)tx.textContent='¿Ya te registraste antes? Escribí tu WhatsApp y no tenés que completar todo de nuevo.';var aw=$('spuAgainWa');if(aw){aw.value='';aw.parentNode.style.display=''}}
+  var ag=$('spuAgain');if(ag){ag.style.display='none';var tx=$('spuAgainTx');if(tx)tx.textContent='¿Ya te registraste antes? Escribí tu WhatsApp y no tenés que completar todo de nuevo.';var aw=$('spuAgainWa');if(aw){aw.value='';aw.parentNode.style.display=''}}
   openLayer('spUpload');setTimeout(function(){$('spuName').focus()},60);
   if((models||g.shopMode)&&!isAdm())autoFillMe(g);
   segPaint();
@@ -23356,7 +23394,7 @@ function openUpload(g,opts){
 function fillModelForm(r){
   var m=r.model||{};function V(id,v){var e=$(id);if(e&&v!==undefined&&v!==null&&v!=='')e.value=v}
   V('spuName',r.name);V('spuIg',r.instagram);V('spuWa',r.whatsapp);V('spmAge',m.age);V('spmHeight',m.height);V('spmBust',m.bust);V('spmWaist',m.waist);V('spmHip',m.hip);V('spmLoc',m.locality);V('spmProv',m.province);V('spmTutN',m.tutorName);V('spmTutW',m.tutorWa);cntFill(m.country);agFill(m.agency);V('spmExp',m.experience);V('spmBio',m.bio);V('spmSex',m.sex);
-  var ag0=$('spuAgain');if(ag0)ag0.style.display='';var t=$('spuAgainTx');if(t)t.innerHTML='👋 ¡Hola, <b>'+esc(r.name||'')+'</b>! Ya estás registrado/a. '+(A.upl.dataOnly?'Revisá tus datos y tocá GUARDAR.':(A.upl.g&&A.upl.g.shopMode?'Elegí tus productos y tocá SUBIR.':'Elegí tus fotos nuevas y tocá SUBIR.'))+' <button type="button" class="sp-btn sm" data-act="unme" title="Si no sos esta persona, entrá con otros datos">¿No sos vos?</button>';segPaint();
+  segPaint();
   var w=$('spuAgainWa');if(w)w.parentNode.style.display='none';
 }
 async function uploadAgain(){
@@ -23424,6 +23462,7 @@ async function dupMark(pid){
   renderPrep();
 }
 function renderPrep(){
+  try{$('spUpload').classList.toggle('has-files',A.upl.prepared.length>0)}catch(e){}
   var U=A.upl,l=$('spuList'),n=U.prepared.length,skip=U.prepared.filter(function(x){return x.dup&&!x.keep}).length;
   if(!n){l.innerHTML='';return}
   l.innerHTML='<div class="sp-prephead">'+(n-skip)+' foto'+((n-skip)===1?'':'s')+' para subir'+(skip?' · <span class="warn">'+skip+' repetida'+(skip===1?'':'s')+' se omite'+(skip===1?'':'n')+'</span>':'')+'</div><div class="sp-prep">'+U.prepared.map(function(x,i){
@@ -23665,6 +23704,7 @@ if(a==='qual'){var m0=p.model||{};qEditModel(p.photographerId,String(p.author||'
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement&&S.play)stopPlay()})});
   $('spcCredits').addEventListener('input',credCnt);
   $('spConfig').addEventListener('change',cfgRules);
+  $('spuWa').addEventListener('input',function(){var U=A.upl,g=U.g;clearTimeout(U.wt);if(!g||!g.modelsMode||isAdm()||U.recog)return;var v=this.value;if(v.replace(/\D/g,'').length<10)return;U.wt=setTimeout(async function(){try{if(U.g!==g||U.recog||getMe())return;var r=await post({action:'identifyCastingModel',galleryId:g.id,whatsapp:v});U.recog=true;setMe(g.id,{pid:r.pid,token:r.token,name:r.name});var _f=String(r.name||'').trim().split(/\s+/)[0]||'';toast('✓ ¡Hola'+(_f?', '+_f:'')+'! Te reconocimos.',3000);autoFillMe(g)}catch(e){}},800)});
   $('spuFiles').addEventListener('click',function(e){var U=A.upl,g=U.g;if(g&&!isAdm()&&g.uploadKeyRequired&&!U.keyOk){e.preventDefault();toast('🔑 Primero escribí la clave de carga.',4000);var k=$('spuKey');if(k)k.focus()}});document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='shP'){var v=t.value.replace(/\D/g,'');if(t.value!==v)t.value=v}});var _kt=0;$('spuKey').addEventListener('input',function(){var U=A.upl;U.keyOk=false;keyGate();clearTimeout(_kt);var m=$('spuKeyMsg');if(!this.value.trim()){if(m)m.textContent='';return}if(m){m.style.color='#ddd';m.textContent='⏳ Verificando clave…'}_kt=setTimeout(function(){if(U.g)keyCheck(U.g)},650)});$('spuFiles').addEventListener('change',prepareFiles);$('spuList').addEventListener('click',prepAct);$('spuList').addEventListener('input',function(e){var t=e.target,U=A.upl;if(t.dataset.sn!==undefined&&U.prepared[t.dataset.sn])U.prepared[t.dataset.sn].shopName=t.value;else if(t.dataset.spr!==undefined&&U.prepared[t.dataset.spr]){var _pv=t.value.replace(/\D/g,'');if(t.value!==_pv)t.value=_pv;U.prepared[t.dataset.spr].shopPrice=_pv}else if(t.dataset.sd!==undefined&&U.prepared[t.dataset.sd])U.prepared[t.dataset.sd].shopDesc=t.value});
   window.addEventListener('keydown',function(e){
     var top=layers[layers.length-1];if(!top)return;
@@ -23706,6 +23746,7 @@ function handleAct(a,el,e){
     case 'cast':openCast();break;
     case 'rmreq':requestRemoval();break;
     case 'memenu':openMeMenu();break;
+    case 'mepids':{var _m=getMe();if(!_m)break;S.pidSet=meOwn()?null:[String(_m.pid)];S.meInit=S.gallery.id;try{renderFilters();renderFlt();renderGrid()}catch(x){}break}
     case 'mycomp':myComposite();break;
     case 'myru':ruMine();break;
     case 'ruadm':ruAdmin();break;
